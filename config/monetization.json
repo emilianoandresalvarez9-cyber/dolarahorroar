@@ -54,7 +54,7 @@
     "description": "Plantilla lista para Google Sheets & Excel con conexión automática a cotizaciones del dólar, simulador de licuación de gastos en cuotas y calculadora de rendimiento real contra inflación.",
     "priceArs": 3500,
     "ctaText": "Descargar Planilla Pro Completa ($3.500 ARS - Entrega Instantánea)",
-    "checkoutUrl": "https://cafecito.app/tu_usuario_cafecito",
+    "checkoutUrl": "https://cafecito.app/dolarahorrarar",
     "freePreviewUrl": "/descargas/planilla-control-financiero-base.csv"
   },
   "adNetwork": {

@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "updatedAt": "2026-11-23T13:57:35.875Z",
+  "updatedAt": "2026-11-23T17:24:25.560Z",
   "fecha": "2026-11-23",
   "fuente": "dolarapi-live",
   "monedaBase": "USD",
@@ -26,9 +26,9 @@
     },
     "cripto": {
       "nombre": "Dólar Cripto (USDT / USDC)",
-      "compra": 1748.56,
-      "venta": 1762.55,
-      "brechaVsOficialPct": 10.16
+      "compra": 1761.22,
+      "venta": 1775.06,
+      "brechaVsOficialPct": 10.94
     },
     "blue": {
       "nombre": "Dólar Blue",
@@ -44,32 +44,32 @@
     }
   },
   "analisisAhorro": {
-    "ahorroCriptoVsTarjetaPct": 15.26,
-    "ahorroCriptoVsTarjetaPorUsdArs": 317.45,
+    "ahorroCriptoVsTarjetaPct": 14.66,
+    "ahorroCriptoVsTarjetaPorUsdArs": 304.94,
     "ahorroMepVsTarjetaPct": 16.2,
     "ahorroMepVsTarjetaPorUsdArs": 336.9,
-    "ahorroCada100UsdConCriptoArs": 31745,
+    "ahorroCada100UsdConCriptoArs": 30494,
     "ahorroCada100UsdConMepArs": 33690,
-    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1762.55 ARS) o Dólar MEP ($1743.1 ARS) en lugar de Dólar Tarjeta ($2080 ARS), ahorrando 15.26% en el acto."
+    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1775.06 ARS) o Dólar MEP ($1743.1 ARS) en lugar de Dólar Tarjeta ($2080 ARS), ahorrando 14.66% en el acto."
   },
   "ejemplosConsumoHoy": {
     "steam50Usd": {
       "montoUsd": 50,
       "costoTarjetaArs": 104000,
-      "costoCriptoArs": 88128,
-      "ahorroArs": 15873
+      "costoCriptoArs": 88753,
+      "ahorroArs": 15247
     },
     "netflix16Usd": {
       "montoUsd": 15.99,
       "costoTarjetaArs": 33259,
-      "costoCriptoArs": 28183,
-      "ahorroAnualArs": 60912
+      "costoCriptoArs": 28383,
+      "ahorroAnualArs": 58512
     },
     "chatgpt20Usd": {
       "montoUsd": 20,
       "costoTarjetaArs": 41600,
-      "costoCriptoArs": 35251,
-      "ahorroAnualArs": 76188
+      "costoCriptoArs": 35501,
+      "ahorroAnualArs": 73186
     },
     "resumen300Usd": {
       "montoUsd": 300,
