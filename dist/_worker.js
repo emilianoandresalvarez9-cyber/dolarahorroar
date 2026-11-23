@@ -709,25 +709,40 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const p = url.pathname;
-    const market = await getLiveMarketData();
-    const htmlH = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" };
 
-    if (p === "/googleb64393016b817b96.html") return new Response("google-site-verification: googleb64393016b817b96.html", { headers: { "Content-Type": "text/html; charset=utf-8" } });
-    if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain" } });
-    if (p === "/api/cotizaciones.json") return new Response(JSON.stringify({ source: SITE_URL, ...market }, null, 2), { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } });
-    if (p === "/feed.xml") {
-      const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${MON.siteName}</title><link>${SITE_URL}</link><description>${MON.tagline}</description><item><title>Dólar Cripto ${fmtArs(market.rates.cripto.venta)} · Top TNA ${market.wallets[0].tna}%</title><link>${SITE_URL}/index.html</link><description>Tasas y cotizaciones reales en vivo.</description></item></channel></rss>`;
-      return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
+    // Rutas instantáneas para Googlebot / SEO (0 ms de espera en APIs externas)
+    if (p === "/googleb64393016b817b96.html") {
+      return new Response("google-site-verification: googleb64393016b817b96.html", {
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=86400" }
+      });
+    }
+    if (p === "/robots.txt") {
+      return new Response(`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, {
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" }
+      });
     }
     if (p === "/sitemap.xml") {
       const today = new Date().toISOString().split("T")[0];
-      const all = ["/index.html","/billeteras-virtuales-hoy.html","/calculadora-aguinaldo-sac.html","/calculadora-alquiler-icl-ipc.html","/calculadora-monotributo-categorias.html","/calculadora-plazo-fijo-vs-dolar.html","/kit-financiero-pro.html","/panel-ingresos.html","/marketing/centro-distribucion.html","/latam/index.html",
-        ...Object.keys(market.latam).map(k=>`/latam/dolar-${k}-usdt.html`),
+      const latamKeys = ["mexico", "colombia", "chile", "uruguay"];
+      const all = ["/", "/index.html","/billeteras-virtuales-hoy.html","/calculadora-aguinaldo-sac.html","/calculadora-alquiler-icl-ipc.html","/calculadora-monotributo-categorias.html","/calculadora-plazo-fijo-vs-dolar.html","/kit-financiero-pro.html","/panel-ingresos.html","/marketing/centro-distribucion.html","/latam/index.html",
+        ...latamKeys.map(k=>`/latam/dolar-${k}-usdt.html`),
         ...SERVICES.map(s=>`/calculadora/${s[0]}.html`),
         ...FREELANCE.map(f=>`/freelance/${f[0]}.html`),
         ...USD_AMOUNTS.map(a=>`/cuanto-es/${a}-dolares-a-pesos.html`)
       ];
-      return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${all.map(u=>`<url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod></url>`).join("")}</urlset>`, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+      const xmlBody = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u=>`  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+      return new Response(xmlBody, {
+        headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" }
+      });
+    }
+
+    const market = await getLiveMarketData();
+    const htmlH = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" };
+
+    if (p === "/api/cotizaciones.json") return new Response(JSON.stringify({ source: SITE_URL, ...market }, null, 2), { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } });
+    if (p === "/feed.xml") {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${MON.siteName}</title><link>${SITE_URL}</link><description>${MON.tagline}</description><item><title>Dólar Cripto ${fmtArs(market.rates.cripto.venta)} · Top TNA ${market.wallets[0].tna}%</title><link>${SITE_URL}/index.html</link><description>Tasas y cotizaciones reales en vivo.</description></item></channel></rss>`;
+      return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
     }
     if (p === "/descargas/planilla-pro-completa-2026.csv") {
       const csv = "\uFEFFServicio,USD,Dolar_Cripto,Dolar_Tarjeta,Ahorro_ARS\n" + SERVICES.slice(0,15).map(s=>`${s[1]},${s[3]},${market.rates.cripto.venta},${market.rates.tarjeta.venta},${Math.round(s[3]*(market.rates.tarjeta.venta-market.rates.cripto.venta))}`).join("\n");
