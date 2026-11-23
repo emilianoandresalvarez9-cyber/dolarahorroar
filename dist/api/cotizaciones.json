@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "updatedAt": "2026-11-23T02:22:14.721Z",
+  "updatedAt": "2026-11-23T12:52:44.548Z",
   "fecha": "2026-11-23",
   "fuente": "dolarapi-live",
   "monedaBase": "USD",
@@ -26,9 +26,9 @@
     },
     "cripto": {
       "nombre": "Dólar Cripto (USDT / USDC)",
-      "compra": 1757.58,
-      "venta": 1769.64,
-      "brechaVsOficialPct": 10.6
+      "compra": 1767.13,
+      "venta": 1771,
+      "brechaVsOficialPct": 10.69
     },
     "blue": {
       "nombre": "Dólar Blue",
@@ -44,32 +44,32 @@
     }
   },
   "analisisAhorro": {
-    "ahorroCriptoVsTarjetaPct": 14.92,
-    "ahorroCriptoVsTarjetaPorUsdArs": 310.36,
+    "ahorroCriptoVsTarjetaPct": 14.86,
+    "ahorroCriptoVsTarjetaPorUsdArs": 309,
     "ahorroMepVsTarjetaPct": 16.2,
     "ahorroMepVsTarjetaPorUsdArs": 336.9,
-    "ahorroCada100UsdConCriptoArs": 31036,
+    "ahorroCada100UsdConCriptoArs": 30900,
     "ahorroCada100UsdConMepArs": 33690,
-    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1769.64 ARS) o Dólar MEP ($1743.1 ARS) en lugar de Dólar Tarjeta ($2080 ARS), ahorrando 14.92% en el acto."
+    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1771 ARS) o Dólar MEP ($1743.1 ARS) en lugar de Dólar Tarjeta ($2080 ARS), ahorrando 14.86% en el acto."
   },
   "ejemplosConsumoHoy": {
     "steam50Usd": {
       "montoUsd": 50,
       "costoTarjetaArs": 104000,
-      "costoCriptoArs": 88482,
-      "ahorroArs": 15518
+      "costoCriptoArs": 88550,
+      "ahorroArs": 15450
     },
     "netflix16Usd": {
       "montoUsd": 15.99,
       "costoTarjetaArs": 33259,
-      "costoCriptoArs": 28297,
-      "ahorroAnualArs": 59552
+      "costoCriptoArs": 28318,
+      "ahorroAnualArs": 59291
     },
     "chatgpt20Usd": {
       "montoUsd": 20,
       "costoTarjetaArs": 41600,
-      "costoCriptoArs": 35393,
-      "ahorroAnualArs": 74486
+      "costoCriptoArs": 35420,
+      "ahorroAnualArs": 74160
     },
     "resumen300Usd": {
       "montoUsd": 300,
