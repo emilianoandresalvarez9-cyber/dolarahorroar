@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Centro de Distribución Viral, RSS y API Pública (2026-11-23) | DólarAhorro AR</title>
+  <meta name="description" content="Panel automatizado de distribución viral con hilos de X/Twitter, mensajes de WhatsApp/Telegram, posts para Reddit, guiones de TikTok/Reels y conexión RSS/API en piloto automático.">
+  <link rel="canonical" href="https://dolarahorro-ar.pages.dev/marketing/centro-distribucion.html">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-elevated: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --border: #283548;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-elevated: #f1f5f9;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --primary: #059669;
+        --primary-hover: #047857;
+        --accent: #0284c7;
+        --warning: #d97706;
+        --border: #e2e8f0;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 0.55rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .hero {
+      padding: 2.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 0.95rem 1.1rem;
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+    .section {
+      margin-top: 2.5rem;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .post-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.4rem;
+      text-transform: uppercase;
+    }
+    pre.copy-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .automation-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 1.15rem;
+      padding: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    .endpoint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      border-radius: 0.65rem;
+      margin-bottom: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+    .steps-list {
+      margin-top: 1.2rem;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1.35rem;
+      border-radius: 0.65rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="brand">🚀 DólarAhorro AR • <span>Motor de Tráfico & RSS</span></a>
+      <div class="nav-links">
+        <a href="/api/cotizaciones.json" class="btn btn-outline">🔌 API JSON</a>
+        <a href="/feed.xml" class="btn btn-outline">📡 Feed RSS 2.0</a>
+        <a href="/marketing/autopost-pack.json" class="btn btn-outline">📦 Pack JSON</a>
+        <a href="/kit-financiero-pro.html" class="btn btn-primary">📊 Kit Financiero Pro</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">⚡ Autopublicación & Distribución Viral • Actualizado 2026-11-23</span>
+      <h1>Centro de Distribución Viral Automatizado y Conexión RSS / API</h1>
+      <p style="color: var(--text-muted); max-width: 820px;">
+        Todos los textos de abajo se regeneran automáticamente con las cotizaciones exactas del día, enlaces a las calculadoras y links de afiliado integrados. Copiá y publicá en 1 clic o conectá el Feed RSS a Make.com / Telegram para operar 100% en piloto automático.
+      </p>
+
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-label">Dólar Tarjeta Hoy</div>
+          <div class="stat-val" style="color: #f43f5e;">$2080 ARS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dólar Cripto Hoy</div>
+          <div class="stat-val">$1769.64 ARS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dólar MEP Hoy</div>
+          <div class="stat-val" style="color: var(--accent);">$1743.1 ARS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ahorro Cripto vs Tarjeta</div>
+          <div class="stat-val">14.92% ($31.036 c/100 USD)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. X / TWITTER THREADS -->
+    <section class="section">
+      <h2 class="section-title">🐦 1. Hilos Virales para X / Twitter (Listos para Copiar)</h2>
+      <p class="section-desc">Optimizados para alto CTR y guardados (bookmarks) en comunidades de gaming, finanzas y tecnología.</p>
+      <div class="cards-grid">
+        
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Hilo Viral #1: Ahorro en Steam, Netflix y Tarjeta (Números de Hoy)</h3>
+              <span class="post-tag">X / Twitter</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin: 0.35rem 0 0.75rem;">Audiencia: Gamers, Usuarios de Streaming y Compras en USD</p>
+            <pre class="copy-box" id="twBox0">🚨 Si hoy (2026-11-23) pagás Netflix, Steam, Spotify o ChatGPT con tarjeta bancaria estás pagando el dólar a $2080 ARS.
+
+Con Dólar Cripto lo pagás a $1769.64 ARS (-14.92% en el acto).
+
+Abro hilo corto con la matemática exacta de hoy y cómo activarlo en 2 minutos 🧵👇
+
+---
+
+1/ 🎮 Ejemplo real hoy en STEAM / PlayStation (Compra de USD 50):
+
+❌ Con tarjeta del banco: $104.000 ARS
+✅ Comprando Gift Card USD con pesos en Belo: $88.482 ARS
+
+💰 Te quedan $15.518 ARS limpios en el bolsillo:
+https://belo.app/?ref=TU_CODIGO_BELO
+
+---
+
+2/ 🎬 ¿Y para Netflix, Spotify, YouTube Premium o ChatGPT Plus?
+
+Ponés como tarjeta principal una Visa internacional cripto (como Lemon Cash). Se debita directo en USDT a $1769.64 ARS, sin el 30% bancario y encima te devuelve hasta 2% en Bitcoin:
+https://lemon.me/?ref=TU_CODIGO_LEMON
+
+---
+
+3/ 📊 Armamos una calculadora interactiva + una Planilla de Google Sheets/Excel gratuita que se conecta sola a las cotizaciones del día para que veas cuánto ahorrás al año:
+
+👉 Calculadora + Planilla Gratis: https://dolarahorro-ar.pages.dev/kit-financiero-pro.html
+👉 Guía de 7 Atajos Legales: https://dolarahorro-ar.pages.dev/descargas/guia-ahorro-impositivo-2026.html</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('twBox0', 'Hilo de X/Twitter copiado')">📋 Copiar Hilo Completo en 1 Clic</button>
+            <a href="https://twitter.com/intent/tweet?text=%F0%9F%9A%A8%20Si%20hoy%20(2026-11-23)%20pag%C3%A1s%20Netflix%2C%20Steam%2C%20Spotify%20o%20ChatGPT%20con%20tarjeta%20bancaria%20est%C3%A1s%20pagando%20el%20d%C3%B3lar%20a%20%242080%20ARS.%0A%0ACon%20D%C3%B3lar%20Cripto%20lo%20pag%C3%A1s%20a%20%241769.64%20ARS%20(-14.92%25%20en%20el%20acto).%0A%0AAbro%20hilo%20corto%20con%20la%20matem%C3%A1tica%20exacta%20de%20hoy%20y%20c%C3%B3mo%20activarlo%20en%202%20minutos%20%F0%9F%A7%B5%F0%9F%91%87" target="_blank" rel="noopener" class="btn btn-outline">🐦 Postear 1er Tweet</a>
+          </div>
+        </article>
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Hilo Viral #2: Ruta Óptima Freelancers (Deel, Payoneer, Upwork, PayPal)</h3>
+              <span class="post-tag">X / Twitter</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin: 0.35rem 0 0.75rem;">Audiencia: Developers, Diseñadores, Contractors y Exportadores de Servicios</p>
+            <pre class="copy-box" id="twBox1">🌎 Freelancers en Argentina (2026-11-23):
+
+Si seguís perdiendo 6% a 9% para traer tus dólares de Deel, Payoneer, Upwork o PayPal, estás regalando más de USD 1.000 al año.
+
+Hoy el Dólar Cripto cotiza a $1769.64 ARS y el MEP a $1743.1 ARS. Así funciona la ruta de menor comisión hoy 🧵👇
+
+---
+
+1/ Ruta directa ACH EE.UU. → USDT o Pesos en 5 minutos:
+
+Abrís tu cuenta en USD en EE.UU. gratis en Takenos o Wallbit. Recibís desde Deel, Wise, Payoneer o Upwork y retirás directo a pesos o cripto al mejor tipo de cambio:
+👉 Takenos: https://takenos.com/?ref=TU_CODIGO_TAKENOS
+👉 Wallbit (0% desde Deel/Wise): https://wallbit.io/?ref=TU_CODIGO_WALLBIT
+
+---
+
+2/ 📈 ¿Y los dólares que no gastás en el mes?
+
+En vez de dejarlos al 0% anual, en USDT Simple Earn Flexible de Binance están rindiendo hasta 12% anual con liquidez inmediata 24/7:
+https://accounts.binance.com/register?ref=TU_ID_BINANCE
+
+---
+
+3/ 📥 Descargá gratis la Calculadora CSV de Freelancers y Control de Monotributo 2026 (con todas las fórmulas listas para Excel y Google Sheets):
+
+👉 https://dolarahorro-ar.pages.dev/kit-financiero-pro.html</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('twBox1', 'Hilo de X/Twitter copiado')">📋 Copiar Hilo Completo en 1 Clic</button>
+            <a href="https://twitter.com/intent/tweet?text=%F0%9F%8C%8E%20Freelancers%20en%20Argentina%20(2026-11-23)%3A%0A%0ASi%20segu%C3%ADs%20perdiendo%206%25%20a%209%25%20para%20traer%20tus%20d%C3%B3lares%20de%20Deel%2C%20Payoneer%2C%20Upwork%20o%20PayPal%2C%20est%C3%A1s%20regalando%20m%C3%A1s%20de%20USD%201.000%20al%20a%C3%B1o.%0A%0AHoy%20el%20D%C3%B3lar%20Cripto%20cotiza%20a%20%241769.64%20ARS%20y%20el%20MEP%20a%20%241743.1%20ARS.%20As%C3%AD%20funciona%20la%20ruta%20de%20menor%20comisi%C3%B3n%20hoy%20%F0%9F%A7%B5%F0%9F%91%87" target="_blank" rel="noopener" class="btn btn-outline">🐦 Postear 1er Tweet</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. WHATSAPP & TELEGRAM -->
+    <section class="section">
+      <h2 class="section-title">💬 2. Mensajes para Grupos de WhatsApp y Canales de Telegram</h2>
+      <p class="section-desc">Formato con negritas y emojis listo para reenviar en canales propios o grupos de finanzas.</p>
+      <div class="cards-grid">
+        
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>WhatsApp / Canal de Telegram (Reporte Matutino)</h3>
+              <span class="post-tag">WhatsApp / Telegram</span>
+            </div>
+            <pre class="copy-box" id="waBox0" style="margin-top:0.75rem;">⚡ *REPORTE DÓLAR Y AHORRO HOY (2026-11-23)*
+
+💵 *Dólar Oficial:* $1600 ARS
+🏦 *Dólar MEP:* $1743.1 ARS (Brecha 8.94%)
+🟢 *Dólar Cripto (USDT):* $1769.64 ARS
+🔵 *Dólar Blue:* $1675 ARS
+🔴 *Dólar Tarjeta (+30%):* $2080 ARS
+
+💡 *Dato clave de hoy:* Pagando Steam, Netflix, Spotify o compras en USD con *Dólar Cripto* en vez de tarjeta bancaria ahorrás *14.92%* ($31.036 ARS cada USD 100).
+
+💳 *Pagar sin impuestos (Belo):* https://belo.app/?ref=TU_CODIGO_BELO
+⚡ *Tarjeta Visa + Cashback BTC (Lemon):* https://lemon.me/?ref=TU_CODIGO_LEMON
+🌎 *Cobrar del exterior (Takenos):* https://takenos.com/?ref=TU_CODIGO_TAKENOS
+
+📊 *Calculadora y Planilla Excel Gratis:* https://dolarahorro-ar.pages.dev/kit-financiero-pro.html</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('waBox0', 'Mensaje copiado al portapapeles')">📋 Copiar en 1 Clic</button>
+            <a href="https://api.whatsapp.com/send?text=%E2%9A%A1%20*REPORTE%20D%C3%93LAR%20Y%20AHORRO%20HOY%20(2026-11-23)*%0A%0A%F0%9F%92%B5%20*D%C3%B3lar%20Oficial%3A*%20%241600%20ARS%0A%F0%9F%8F%A6%20*D%C3%B3lar%20MEP%3A*%20%241743.1%20ARS%20(Brecha%208.94%25)%0A%F0%9F%9F%A2%20*D%C3%B3lar%20Cripto%20(USDT)%3A*%20%241769.64%20ARS%0A%F0%9F%94%B5%20*D%C3%B3lar%20Blue%3A*%20%241675%20ARS%0A%F0%9F%94%B4%20*D%C3%B3lar%20Tarjeta%20(%2B30%25)%3A*%20%242080%20ARS%0A%0A%F0%9F%92%A1%20*Dato%20clave%20de%20hoy%3A*%20Pagando%20Steam%2C%20Netflix%2C%20Spotify%20o%20compras%20en%20USD%20con%20*D%C3%B3lar%20Cripto*%20en%20vez%20de%20tarjeta%20bancaria%20ahorr%C3%A1s%20*14.92%25*%20(%2431.036%20ARS%20cada%20USD%20100).%0A%0A%F0%9F%92%B3%20*Pagar%20sin%20impuestos%20(Belo)%3A*%20https%3A%2F%2Fbelo.app%2F%3Fref%3DTU_CODIGO_BELO%0A%E2%9A%A1%20*Tarjeta%20Visa%20%2B%20Cashback%20BTC%20(Lemon)%3A*%20https%3A%2F%2Flemon.me%2F%3Fref%3DTU_CODIGO_LEMON%0A%F0%9F%8C%8E%20*Cobrar%20del%20exterior%20(Takenos)%3A*%20https%3A%2F%2Ftakenos.com%2F%3Fref%3DTU_CODIGO_TAKENOS%0A%0A%F0%9F%93%8A%20*Calculadora%20y%20Planilla%20Excel%20Gratis%3A*%20https%3A%2F%2Fdolarahorro-ar.pages.dev%2Fkit-financiero-pro.html" target="_blank" rel="noopener" class="btn btn-outline">🟢 Enviar a WhatsApp</a>
+            <a href="https://t.me/share/url?url=https%3A%2F%2Fdolarahorro-ar.pages.dev&text=%E2%9A%A1%20*REPORTE%20D%C3%93LAR%20Y%20AHORRO%20HOY%20(2026-11-23)*%0A%0A%F0%9F%92%B5%20*D%C3%B3lar%20Oficial%3A*%20%241600%20ARS%0A%F0%9F%8F%A6%20*D%C3%B3lar%20MEP%3A*%20%241743.1%20ARS%20(Brecha%208.94%25)%0A%F0%9F%9F%A2%20*D%C3%B3lar%20Cripto%20(USDT)%3A*%20%241769.64%20ARS%0A%F0%9F%94%B5%20*D%C3%B3lar%20Blue%3A*%20%241675%20ARS%0A%F0%9F%94%B4%20*D%C3%B3lar%20Tarjeta%20(%2B30%25)%3A*%20%242080%20ARS%0A%0A%F0%9F%92%A1%20*Dato%20clave%20de%20hoy%3A*%20Pagando%20Steam%2C%20Netflix%2C%20Spotify%20o%20compras%20en%20USD%20con%20*D%C3%B3lar%20Cripto*%20en%20vez%20de%20tarjeta%20bancaria%20ahorr%C3%A1s%20*14.92%25*%20(%2431.036%20ARS%20cada%20USD%20100).%0A%0A%F0%9F%92%B3%20*Pagar%20sin%20impuestos%20(Belo)%3A*%20https%3A%2F%2Fbelo.app%2F%3Fref%3DTU_CODIGO_BELO%0A%E2%9A%A1%20*Tarjeta%20Visa%20%2B%20Cashback%20BTC%20(Lemon)%3A*%20https%3A%2F%2Flemon.me%2F%3Fref%3DTU_CODIGO_LEMON%0A%F0%9F%8C%8E%20*Cobrar%20del%20exterior%20(Takenos)%3A*%20https%3A%2F%2Ftakenos.com%2F%3Fref%3DTU_CODIGO_TAKENOS%0A%0A%F0%9F%93%8A%20*Calculadora%20y%20Planilla%20Excel%20Gratis%3A*%20https%3A%2F%2Fdolarahorro-ar.pages.dev%2Fkit-financiero-pro.html" target="_blank" rel="noopener" class="btn btn-outline">✈️ Enviar a Telegram</a>
+          </div>
+        </article>
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Grupos de Finanzas / Amigos (Tip Stop Debit)</h3>
+              <span class="post-tag">WhatsApp / Telegram</span>
+            </div>
+            <pre class="copy-box" id="waBox1" style="margin-top:0.75rem;">🛑 *Recordatorio antes de que venza la tarjeta de crédito:*
+
+Si tenés consumos en dólares en el resumen, NO dejes que se debiten en pesos a *Dólar Tarjeta ($2080 ARS)*.
+
+1️⃣ Hacé *Stop Debit* en el homebanking.
+2️⃣ Pagá los dólares con *Dólar MEP ($1743.1 ARS)* o usá directamente tarjeta cripto (*$1769.64 ARS*).
+
+En un resumen de USD 300 te ahorrás *$101.070 ARS*.
+
+📖 Guía paso a paso + Planilla gratis: https://dolarahorro-ar.pages.dev/descargas/guia-ahorro-impositivo-2026.html</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('waBox1', 'Mensaje copiado al portapapeles')">📋 Copiar en 1 Clic</button>
+            <a href="https://api.whatsapp.com/send?text=%F0%9F%9B%91%20*Recordatorio%20antes%20de%20que%20venza%20la%20tarjeta%20de%20cr%C3%A9dito%3A*%0A%0ASi%20ten%C3%A9s%20consumos%20en%20d%C3%B3lares%20en%20el%20resumen%2C%20NO%20dejes%20que%20se%20debiten%20en%20pesos%20a%20*D%C3%B3lar%20Tarjeta%20(%242080%20ARS)*.%0A%0A1%EF%B8%8F%E2%83%A3%20Hac%C3%A9%20*Stop%20Debit*%20en%20el%20homebanking.%0A2%EF%B8%8F%E2%83%A3%20Pag%C3%A1%20los%20d%C3%B3lares%20con%20*D%C3%B3lar%20MEP%20(%241743.1%20ARS)*%20o%20us%C3%A1%20directamente%20tarjeta%20cripto%20(*%241769.64%20ARS*).%0A%0AEn%20un%20resumen%20de%20USD%20300%20te%20ahorr%C3%A1s%20*%24101.070%20ARS*.%0A%0A%F0%9F%93%96%20Gu%C3%ADa%20paso%20a%20paso%20%2B%20Planilla%20gratis%3A%20https%3A%2F%2Fdolarahorro-ar.pages.dev%2Fdescargas%2Fguia-ahorro-impositivo-2026.html" target="_blank" rel="noopener" class="btn btn-outline">🟢 Enviar a WhatsApp</a>
+            <a href="https://t.me/share/url?url=https%3A%2F%2Fdolarahorro-ar.pages.dev&text=%F0%9F%9B%91%20*Recordatorio%20antes%20de%20que%20venza%20la%20tarjeta%20de%20cr%C3%A9dito%3A*%0A%0ASi%20ten%C3%A9s%20consumos%20en%20d%C3%B3lares%20en%20el%20resumen%2C%20NO%20dejes%20que%20se%20debiten%20en%20pesos%20a%20*D%C3%B3lar%20Tarjeta%20(%242080%20ARS)*.%0A%0A1%EF%B8%8F%E2%83%A3%20Hac%C3%A9%20*Stop%20Debit*%20en%20el%20homebanking.%0A2%EF%B8%8F%E2%83%A3%20Pag%C3%A1%20los%20d%C3%B3lares%20con%20*D%C3%B3lar%20MEP%20(%241743.1%20ARS)*%20o%20us%C3%A1%20directamente%20tarjeta%20cripto%20(*%241769.64%20ARS*).%0A%0AEn%20un%20resumen%20de%20USD%20300%20te%20ahorr%C3%A1s%20*%24101.070%20ARS*.%0A%0A%F0%9F%93%96%20Gu%C3%ADa%20paso%20a%20paso%20%2B%20Planilla%20gratis%3A%20https%3A%2F%2Fdolarahorro-ar.pages.dev%2Fdescargas%2Fguia-ahorro-impositivo-2026.html" target="_blank" rel="noopener" class="btn btn-outline">✈️ Enviar a Telegram</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. REDDIT POSTS -->
+    <section class="section">
+      <h2 class="section-title">👽 3. Posts Educativos para Reddit (r/merval, r/argaming, r/devsarg)</h2>
+      <p class="section-desc">Redactados con formato nativo Markdown aportando valor real, datos del día y enlaces a las herramientas gratuitas.</p>
+      <div class="cards-grid">
+        
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Comunidad: r/merval</h3>
+              <span class="post-tag">r/merval</span>
+            </div>
+            <pre class="copy-box" id="rdBox0" style="margin-top:0.75rem;">TÍTULO:
+[Guía + Planilla CSV] Comparativa actualizada (2026-11-23): Stop Debit con MEP ($1743.1) vs Dólar Cripto ($1769.64) vs Tarjeta ($2080) + API JSON gratuita para Google Sheets
+
+CUERPO DEL POST:
+Buenas comunidad! Les comparto los números actualizados al día de hoy (2026-11-23) y una herramienta pública que armamos para automatizar las planillas de seguimiento en Google Sheets.
+
+### 1. Brecha y Ahorro Impositivo Hoy
+- **Dólar Tarjeta (+30%):** $2080 ARS
+- **Dólar Cripto (USDT):** $1769.64 ARS (Ahorro directo del **14.92%** / $310.36 ARS por dólar)
+- **Dólar MEP:** $1743.1 ARS (Ahorro del **16.2%** haciendo Stop Debit)
+
+### 2. Endpoint JSON gratuito para sus propias planillas
+Si usan Google Sheets para seguir su cartera, dejamos un endpoint estático sin límites ni API keys:
+`https://dolarahorro-ar.pages.dev/api/cotizaciones.json`
+
+### 3. Plantilla CSV de muestra y Guía de 7 Atajos
+Dejamos también dos CSV con las fórmulas listas (Control de Suscripciones/Tarjetas y Calculadora Freelance/Monotributo 2026):
+- Calculadora y descarga gratis: https://dolarahorro-ar.pages.dev/kit-financiero-pro.html
+- Guía imprimible de los 7 atajos: https://dolarahorro-ar.pages.dev/descargas/guia-ahorro-impositivo-2026.html
+
+¿Qué ruta están priorizando este mes para gastos corrientes en USD y reserva de liquidez?</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('rdBox0', 'Post de Reddit copiado')">📋 Copiar Título + Cuerpo en 1 Clic</button>
+          </div>
+        </article>
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Comunidad: r/argaming</h3>
+              <span class="post-tag">r/argaming</span>
+            </div>
+            <pre class="copy-box" id="rdBox1" style="margin-top:0.75rem;">TÍTULO:
+[PSA 2026-11-23] Cuánto estás pagando hoy en Steam/PSN con tarjeta del banco ($2080) vs Gift Cards Cripto ($1769.64) - Ahorrás $15.518 ARS en un juego de USD 50
+
+CUERPO DEL POST:
+Para los que estén por gatillar algún juego en oferta hoy (2026-11-23), acuérdense de no pagar directo con débito/crédito bancario porque les entra a **Dólar Tarjeta ($2080 ARS)**.
+
+**Comparativa rápida de hoy para un juego o carga de USD 50:**
+- Con tarjeta bancaria tradicional: **$104.000 ARS**
+- Con Dólar Cripto (Gift Cards de Steam en Belo o pagando con Visa de Lemon): **$88.482 ARS**
+- **Diferencia a favor:** **$15.518 ARS menos** (-14.92%)
+
+Acá pueden simular cualquier monto en dólares y bajar la planilla con todas las suscripciones (Netflix, Spotify, Game Pass, Steam): https://dolarahorro-ar.pages.dev/kit-financiero-pro.html</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('rdBox1', 'Post de Reddit copiado')">📋 Copiar Título + Cuerpo en 1 Clic</button>
+          </div>
+        </article>
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Comunidad: r/devsarg</h3>
+              <span class="post-tag">r/devsarg</span>
+            </div>
+            <pre class="copy-box" id="rdBox2" style="margin-top:0.75rem;">TÍTULO:
+[Recurso Contractors 2026-11-23] Planilla CSV gratuita para simular rutas Deel/Payoneer/Wise → USDT/ARS ($1769.64) + Semáforo Monotributo 2026 y API JSON
+
+CUERPO DEL POST:
+Hola devs! Armamos una calculadora abierta y un par de plantillas CSV para contractors/freelancers que cobran desde Deel, Payoneer, Upwork, Wise o Stripe.
+
+**Qué incluye la descarga gratuita:**
+1. Comparativa real de comisiones recibiendo en cuenta USD de EE.UU. (Takenos / Wallbit) vs rutas tradicionales al tipo de cambio cripto de hoy (**$1769.64 ARS**).
+2. Control de facturación acumulada 12 meses de Monotributo 2026 para no pasarse de categoría.
+3. Descuento de herramientas dev en USD (ChatGPT Plus, Claude Pro, Cursor, AWS, Vercel) pagando sin el 30% de recargo.
+4. API JSON pública (`https://dolarahorro-ar.pages.dev/api/cotizaciones.json`) y RSS (`https://dolarahorro-ar.pages.dev/feed.xml`) por si quieren enchufar sus propios scripts o bots.
+
+Link a la calculadora y descarga de los CSV: https://dolarahorro-ar.pages.dev/kit-financiero-pro.html</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('rdBox2', 'Post de Reddit copiado')">📋 Copiar Título + Cuerpo en 1 Clic</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. REELS / TIKTOK SCRIPTS -->
+    <section class="section">
+      <h2 class="section-title">🎬 4. Guiones de 30 Segundos para Reels, TikTok y YouTube Shorts</h2>
+      <p class="section-desc">Estructura de alta retención (Gancho 0-4s + Matemática Real + Llamado a la Acción hacia el Link en Bio).</p>
+      <div class="cards-grid">
+        
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Guion 30s #1: El error del 30% en Steam, Netflix y ChatGPT</h3>
+              <span class="post-tag">30 segundos</span>
+            </div>
+            <pre class="copy-box" id="vidBox0" style="margin-top:0.75rem;">[00s - 04s] (Mostrar resumen de tarjeta en pantalla) "¿Todavía estás pagando Netflix, Steam o ChatGPT con la tarjeta de tu banco? Hoy estás regalando $310.36 pesos por cada dólar."
+
+[04s - 20s] "Mirá los números de hoy (2026-11-23): el banco te cobra el Dólar Tarjeta a $2080 pesos. Pero si transferís tus pesos a una billetera cripto como Belo o Lemon, pagás a Dólar Cripto: $1769.64 pesos. En una compra de 50 dólares en Steam te ahorrás $15.518 pesos en dos clics."
+
+[20s - 30s] "Subí una calculadora gratis y una planilla de Excel que te calcula exactamente cuánto te ahorrás al año. Entrá al link de mi perfil (https://dolarahorro-ar.pages.dev/kit-financiero-pro.html) y descargala gratis."
+
+DESCRIPCIÓN / CAPTION:
+Dejá de pagar Dólar Tarjeta a $2080 ARS 🚨 Con Dólar Cripto ($1769.64 ARS) ahorrás 14.92% hoy mismo en Steam, Netflix y compras en USD. Planilla gratis en https://dolarahorro-ar.pages.dev/kit-financiero-pro.html #DolarArgentina #FinanzasPersonales #SteamArgentina #DolarCripto</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('vidBox0', 'Guion de TikTok/Reels copiado')">📋 Copiar Guion + Caption en 1 Clic</button>
+          </div>
+        </article>
+        <article class="post-card">
+          <div>
+            <div class="post-header">
+              <h3>Guion 30s #2: Cómo cobrar del exterior en Argentina sin perder 8% en comisiones</h3>
+              <span class="post-tag">30 segundos</span>
+            </div>
+            <pre class="copy-box" id="vidBox1" style="margin-top:0.75rem;">[00s - 04s] "Si trabajás para el exterior y cobrás por Deel, Payoneer o PayPal, probablemente estés perdiendo más de mil dólares al año en comisiones evitables."
+
+[04s - 20s] "En vez de triangular por tres plataformas, abrís gratis una cuenta en dólares en Estados Unidos con Takenos o Wallbit. Recibís tu pago por ACH casi sin comisión y lo retirás en minutos a USDT o pesos al cambio de hoy: $1769.64 pesos por dólar."
+
+[20s - 30s] "En el link de mi perfil te dejé gratis la Planilla de Excel 2026 para Freelancers y Monotributo con todas las rutas comparadas. Descargala ahora."
+
+DESCRIPCIÓN / CAPTION:
+Ruta actualizada 2026 para freelancers y contractors en Argentina 🌎 Cobrá de Deel, Wise y Payoneer al mejor cambio ($1769.64 ARS). Planilla CSV gratis en https://dolarahorro-ar.pages.dev/kit-financiero-pro.html #DevsArg #FreelanceArgentina #DolarCripto #Monotributo</pre>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="copyFromId('vidBox1', 'Guion de TikTok/Reels copiado')">📋 Copiar Guion + Caption en 1 Clic</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. RSS & MAKE.COM / TELEGRAM AUTOMATION INSTRUCTIONS -->
+    <section class="automation-box">
+      <span class="pill">🤖 Piloto Automático 100% Sin Intervención Humana</span>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.6rem;">Cómo Conectar feed.xml y la API Pública a Make.com, IFTTT y Telegram</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+        Cada vez que el proyecto se compila o actualiza cotizaciones, el feed RSS y el endpoint JSON se regeneran con los valores del día. Conectalos una sola vez y distribuí tráfico todos los días automáticamente:
+      </p>
+
+      <div class="endpoint-row">
+        <span>📡 <strong>Feed RSS 2.0 Oficial:</strong> <code id="rssUrlCode">https://dolarahorro-ar.pages.dev/feed.xml</code></span>
+        <button class="btn btn-primary" onclick="copyFromId('rssUrlCode', 'URL del Feed RSS copiada')">📋 Copiar URL RSS</button>
+      </div>
+
+      <div class="endpoint-row">
+        <span>🔌 <strong>API JSON Pública (Desarrolladores & Google Sheets):</strong> <code id="apiUrlCode">https://dolarahorro-ar.pages.dev/api/cotizaciones.json</code></span>
+        <button class="btn btn-primary" onclick="copyFromId('apiUrlCode', 'URL de la API JSON copiada')">📋 Copiar URL API</button>
+      </div>
+
+      <div class="endpoint-row">
+        <span>📊 <strong>Fórmula para Google Sheets (Backlinks Automáticos):</strong> <code id="sheetsFormulaCode">=IMPORTDATA("https://dolarahorro-ar.pages.dev/api/cotizaciones.json")</code></span>
+        <button class="btn btn-outline" onclick="copyFromId('sheetsFormulaCode', 'Fórmula de Google Sheets copiada')">📋 Copiar Fórmula</button>
+      </div>
+
+      <ol class="steps-list">
+        <li><strong>Autopublicación en Canal de Telegram (vía Make.com o IFTTT):</strong> Creá un escenario gratuito en Make.com con el módulo <em>"RSS → Watch RSS Feed Items"</em> apuntando a <code>https://dolarahorro-ar.pages.dev/feed.xml</code> y conectalo al módulo <em>"Telegram Bot → Send a Text Message"</em> con <code>Parse Mode: HTML</code>.</li>
+        <li><strong>Autopublicación en X/Twitter, LinkedIn y Facebook Page:</strong> En Make.com o Buffer, conectá la URL <code>https://dolarahorro-ar.pages.dev/feed.xml</code> o consumí directamente <code>https://dolarahorro-ar.pages.dev/marketing/autopost-pack.json</code> mediante un módulo <em>HTTP → Get a file</em> para publicar el hilo diario a las 09:30 AM (hora Argentina).</li>
+        <li><strong>Atracción de Backlinks Orgánicos con la API Pública:</strong> Compartí el endpoint gratuito <code>https://dolarahorro-ar.pages.dev/api/cotizaciones.json</code> en foros de desarrolladores y plantillas de Google Sheets. Cada consulta incluye atribución hacia <strong>DólarAhorro AR</strong> y enlaces hacia el <a href="/kit-financiero-pro.html" style="color:var(--primary);font-weight:700;">Kit Financiero Pro ($3500 ARS)</a>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">✅ Copiado al portapapeles</div>
+
+  <script>
+    window.copyFromId = async function(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText || el.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      const toast = document.getElementById('toast');
+      toast.textContent = '✅ ' + (message || 'Copiado al portapapeles');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    };
+  </script>
+</body>
+</html>

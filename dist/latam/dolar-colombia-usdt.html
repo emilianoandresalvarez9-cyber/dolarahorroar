@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora Dólar a Pesos Colombianos (COP) y Ruta USDT sin Comisiones Bancarias | DólarAhorro AR LATAM</title>
+  <meta name="description" content="Calculadora en vivo Dólar USD y USDT a Pesos Colombianos (COP - TRM). Compará retiros a Bancolombia y Nequi con Binance, Takenos y Wallbit vs bancos y PayPal en Colombia.">
+  <link rel="canonical" href="https://dolarahorro-ar.pages.dev/latam/dolar-colombia-usdt.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto se pierde al retirar de PayPal a Nequi en Colombia?","acceptedAnswer":{"@type":"Answer","text":"Retirar de PayPal directamente en Colombia implica hasta un 5% de comisión (con tope en USD + IVA) más una tasa de cambio inferior a la TRM del día. Saliendo vía cuenta ACH en EE.UU. (Takenos) y USDT recuperás la mayor parte de ese diferencial."}},{"@type":"Question","name":"¿Puedo recibir pagos de Deel o Payoneer en Bancolombia sin pagar $30 USD de SWIFT?","acceptedAnswer":{"@type":"Answer","text":"Sí. En lugar de retirar por transferencia SWIFT internacional, enviás tus dólares por ACH a Takenos o Wallbit y luego retirás en pesos colombianos o USDT en pocos minutos."}},{"@type":"Question","name":"¿Cómo proteger mis ahorros en Colombia de la devaluación del peso (COP)?","acceptedAnswer":{"@type":"Answer","text":"Podés mantener tu saldo dolarizado en USDT generando rendimientos diarios en Binance Simple Earn o en una cuenta en EE.UU. con Wallbit, y convertir a COP únicamente tus gastos semanales."}}]}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-input: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26324d;
+      --accent-green: #10b981;
+      --accent-green-hover: #059669;
+      --accent-green-soft: rgba(16, 185, 129, 0.14);
+      --accent-blue: #3b82f6;
+      --accent-blue-soft: rgba(59, 130, 246, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-red: #ef4444;
+      --accent-red-soft: rgba(239, 68, 68, 0.15);
+      --accent-purple: #8b5cf6;
+      --accent-purple-soft: rgba(139, 92, 246, 0.15);
+      --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #f1f5f9;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f8fafc;
+        --bg-input: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --accent-green: #059669;
+        --accent-green-hover: #047857;
+        --accent-green-soft: rgba(5, 150, 105, 0.1);
+        --accent-blue: #2563eb;
+        --accent-blue-soft: rgba(37, 99, 235, 0.1);
+        --accent-amber: #d97706;
+        --accent-amber-soft: rgba(217, 119, 6, 0.12);
+        --accent-red: #dc2626;
+        --accent-red-soft: rgba(220, 38, 38, 0.1);
+        --accent-purple: #7c3aed;
+        --accent-purple-soft: rgba(124, 58, 237, 0.1);
+        --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-green: #059669;
+      --accent-green-hover: #047857;
+      --accent-green-soft: rgba(5, 150, 105, 0.1);
+      --accent-blue: #2563eb;
+      --accent-blue-soft: rgba(37, 99, 235, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-red: #dc2626;
+      --accent-red-soft: rgba(220, 38, 38, 0.1);
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Topbar & Navigation */
+    .topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-logo:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .theme-toggle {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.38rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 2.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+      background: radial-gradient(circle at top right, var(--accent-green-soft), transparent 55%),
+                  radial-gradient(circle at top left, var(--accent-blue-soft), transparent 50%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 840px;
+    }
+
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .section {
+      padding: 2.25rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .card-highlight {
+      border: 2px solid var(--accent-green);
+      background: linear-gradient(180deg, var(--accent-green-soft) 0%, var(--bg-card) 35%);
+    }
+
+    /* Form Controls & Sliders */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .form-value-badge {
+      font-family: var(--font-mono);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .input-field,
+    .select-field {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+
+    .input-field:focus,
+    .select-field:focus {
+      outline: 2px solid var(--accent-blue);
+      border-color: transparent;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Metric Boxes */
+    .kpi-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      color: var(--accent-green);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+    }
+
+    .badge-warn {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+
+    .badge-info {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+
+    .badge-purple {
+      background: var(--accent-purple-soft);
+      color: var(--accent-purple);
+      border: 1px solid var(--accent-purple);
+    }
+
+    /* Buttons & CTAs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+    }
+
+    .btn-secondary {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-block {
+      display: flex;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.winner-row {
+      background: var(--accent-green-soft);
+    }
+
+    /* Progress bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Preset pills */
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 3rem;
+      padding: 2rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      color: var(--accent-blue);
+      word-break: break-all;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .faq-a {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.75rem 0 1.25rem;
+      }
+      .card {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="brand-logo">
+        <span>⚡ DólarAhorro AR</span>
+        <span class="brand-badge">Autopilot 24/7</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación Principal">
+        <a href="/index.html">🇦🇷 Hub Argentina</a>
+        <a href="/latam/index.html" class="">🌎 Hub LATAM</a>
+        <a href="/latam/dolar-mexico-usdt.html" class="">🇲🇽 México</a>
+        <a href="/latam/dolar-colombia-usdt.html" class="active">🇨🇴 Colombia</a>
+        <a href="/latam/dolar-chile-usdt.html" class="">🇨🇱 Chile</a>
+        <a href="/latam/dolar-uruguay-usdt.html" class="">🇺🇾 Uruguay</a>
+        <a href="/panel-ingresos.html" class="">📊 Panel Ingresos</a>
+      </nav>
+      <button type="button" id="themeToggleBtn" class="theme-toggle" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">🇨🇴 GUÍA & CALCULADORA EN VIVO • COLOMBIA (COP)</div>
+      <h1>Calculadora Dólar a Pesos Colombianos (COP) y Ruta USDT sin Comisiones Bancarias</h1>
+      <p>Calculá cuántos Pesos Colombianos (COP) recibís hoy por tus dólares de Payoneer, Deel, Upwork o PayPal y descubrí cómo retirar a Bancolombia, Nequi o Daviplata con USDT ahorrando hasta un 8%.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- CALCULADORA INTERACTIVA USD A MONEDA LOCAL -->
+    <section class="section" id="calculadora-pais">
+      <div class="section-header">
+        <h2 class="section-title">🧮 Calculadora en Vivo: Dólar (USD / USDT) a Pesos Colombianos (COP)</h2>
+        <p class="section-subtitle">
+          Rieles locales soportados: <strong>Nequi, Daviplata, Bancolombia y PSE al instante</strong>. Ajustá el monto en USD para comparar cuánto recibís limpio en tu cuenta.
+        </p>
+      </div>
+
+      <div class="preset-group" role="group" aria-label="Montos rápidos en USD">
+        <button type="button" class="preset-btn" data-usd="500">$500 USD</button>
+        <button type="button" class="preset-btn active" data-usd="1000">$1.000 USD</button>
+        <button type="button" class="preset-btn" data-usd="2500">$2.500 USD</button>
+        <button type="button" class="preset-btn" data-usd="5000">$5.000 USD</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="countryUsdInput">
+              <span>Monto a Cobrar o Convertir (USD / USDT)</span>
+              <span class="form-value-badge" id="countryUsdBadge">$1.000 USD</span>
+            </label>
+            <input type="number" id="countryUsdInput" class="input-field" value="1000" min="10" max="200000" step="50">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="countryRateInput">
+              <span>Cotización 1 USDT en Pesos Colombianos (COP)</span>
+              <span class="badge badge-ok" id="countryRateStatus">Tasa de mercado</span>
+            </label>
+            <input type="number" id="countryRateInput" class="input-field" value="4280" step="0.01">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.25rem;">
+              Podés editar la cotización manualmente o usar el valor actualizado automáticamente.
+            </div>
+          </div>
+
+          <div style="padding:1rem;background:var(--bg-secondary);border-radius:var(--radius-md);font-size:0.88rem;">
+            <strong>📌 Plataformas de origen compatibles:</strong> Deel, Payoneer, Upwork, PayPal, Wise, Remote, Ontop, Gusto, Stripe y transferencias ACH de clientes en EE.UU.
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+            <h3 style="font-size:1.15rem;">💰 Resultado Neto en Colombia</h3>
+            <span class="badge badge-ok">Ruta Óptima USDT</span>
+          </div>
+
+          <div class="grid-2" style="gap:0.9rem;margin-bottom:1rem;">
+            <div class="kpi-box">
+              <div class="kpi-label">Recibís por Ruta USDT (Binance / Takenos)</div>
+              <div class="kpi-value" id="outBestLocal">$0</div>
+              <div class="kpi-sub">Equivalente neto: <strong id="outBestUsd">$0 USD</strong></div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Recibís por Banco SWIFT / PayPal</div>
+              <div class="kpi-value" id="outWorstLocal" style="color:var(--accent-red);">$0</div>
+              <div class="kpi-sub">Pérdida en comisiones: <strong id="outLostUsd">$0 USD</strong></div>
+            </div>
+          </div>
+
+          <div style="padding:0.95rem;background:var(--accent-green-soft);border:1px solid var(--accent-green);border-radius:var(--radius-md);margin-bottom:1.1rem;">
+            <div style="font-weight:800;font-size:1.1rem;color:var(--accent-green);" id="outCountrySavings">
+              Ahorrás $0 COP en este cobro
+            </div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.2rem;" id="outCountryAnnualSavings">
+              Si cobrás este monto todos los meses, ganás +$0 USD extra por año.
+            </div>
+          </div>
+
+          <div style="display:grid;gap:0.6rem;">
+            <a href="https://accounts.binance.com/register?ref=TU_ID_BINANCE" target="_blank" rel="noopener sponsored" class="btn btn-primary btn-block">
+              🚀 Comprar USDT sin comisión bancaria en Binance (Descuento 20% vitalicio)
+            </a>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener sponsored" class="btn btn-secondary" style="flex:1;">
+                🌎 Abrir Cuenta USD Takenos
+              </a>
+              <a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener sponsored" class="btn btn-outline" style="flex:1;">
+                🏦 Cuenta EE.UU. Wallbit
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLA COMPARATIVA DE RUTAS EN VIVO -->
+      <div class="card" style="margin-top:1.5rem;padding:0;overflow:hidden;">
+        <div style="padding:1.1rem 1.25rem;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <h3 style="font-size:1.1rem;">📊 Tabla Comparativa de Rutas para Cobrar Dólares en Colombia</h3>
+          <span class="badge badge-info">Cálculo automático según tu monto</span>
+        </div>
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Ruta / Plataforma en Colombia</th>
+                <th>Recibís Neto (COP)</th>
+                <th>Equivalente Neto (USD)</th>
+                <th>Tiempo de Acreditación</th>
+                <th>Acción Recomendada</th>
+              </tr>
+            </thead>
+            <tbody id="routesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO A PASO PARA COBRAR EN EL PAÍS -->
+    <section class="section" id="paso-a-paso">
+      <div class="section-header">
+        <h2 class="section-title">🛠️ Paso a Paso: Cómo Cobrar del Exterior en Colombia sin Perder en Comisiones</h2>
+        <p class="section-subtitle">
+          El circuito legal, rápido y de menor costo utilizado por freelancers, developers y agencias en Colombia.
+        </p>
+      </div>
+      <div class="grid-3">
+        
+      <div class="card">
+        <h3 style="font-size:1.08rem;margin-bottom:0.45rem;color:var(--accent-green);">1. Cobrá tus honorarios en USD sin pasar por SWIFT directo a Colombia</h3>
+        <p style="font-size:0.92rem;color:var(--text-secondary);">Abrí tu cuenta en USD en EE.UU. con Takenos o Wallbit y recibí pagos de Deel, Upwork, Payoneer, PayPal o clientes directos mediante transferencia ACH sin costo de recepción.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.08rem;margin-bottom:0.45rem;color:var(--accent-green);">2. Convertí a USDT 1:1 o mantené tu ahorro en Dólares Digitales</h3>
+        <p style="font-size:0.92rem;color:var(--text-secondary);">Evitá que el banco local liquide tus dólares a una tasa inferior a la TRM oficial. Pasá solo lo que necesites gastar a USDT en Binance.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.08rem;margin-bottom:0.45rem;color:var(--accent-green);">3. Retirá a Bancolombia, Nequi o Daviplata en minutos</h3>
+        <p style="font-size:0.92rem;color:var(--text-secondary);">Vendé tus USDT en Binance P2P Colombia a la tasa completa del mercado y recibí los Pesos Colombianos (COP) al instante en tu cuenta de ahorros o billetera digital.</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ) -->
+    <section class="section" id="preguntas-frecuentes">
+      <div class="section-header">
+        <h2 class="section-title">💬 Preguntas Frecuentes sobre Dólar, USDT y Cobros en Colombia</h2>
+      </div>
+      <div class="card">
+        
+      <div class="faq-item">
+        <div class="faq-q">❓ ¿Cuánto se pierde al retirar de PayPal a Nequi en Colombia?</div>
+        <div class="faq-a">Retirar de PayPal directamente en Colombia implica hasta un 5% de comisión (con tope en USD + IVA) más una tasa de cambio inferior a la TRM del día. Saliendo vía cuenta ACH en EE.UU. (Takenos) y USDT recuperás la mayor parte de ese diferencial.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">❓ ¿Puedo recibir pagos de Deel o Payoneer en Bancolombia sin pagar $30 USD de SWIFT?</div>
+        <div class="faq-a">Sí. En lugar de retirar por transferencia SWIFT internacional, enviás tus dólares por ACH a Takenos o Wallbit y luego retirás en pesos colombianos o USDT en pocos minutos.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">❓ ¿Cómo proteger mis ahorros en Colombia de la devaluación del peso (COP)?</div>
+        <div class="faq-a">Podés mantener tu saldo dolarizado en USDT generando rendimientos diarios en Binance Simple Earn o en una cuenta en EE.UU. con Wallbit, y convertir a COP únicamente tus gastos semanales.</div>
+      </div>
+      </div>
+    </section>
+
+    <!-- INTERLINKING A OTROS PAÍSES LATAM -->
+    <section class="section">
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin-bottom:0.8rem;">🌎 Explorar Calculadoras de Otros Países de Latinoamérica:</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a href="/latam/index.html" class="btn btn-secondary">🌎 Hub Regional LATAM</a>
+          
+      <a href="/latam/dolar-mexico-usdt.html" class="btn btn-outline">
+        🇲🇽 Calculadora México (USD → MXN)
+      </a>
+
+      <a href="/latam/dolar-chile-usdt.html" class="btn btn-outline">
+        🇨🇱 Calculadora Chile (USD → CLP)
+      </a>
+
+      <a href="/latam/dolar-uruguay-usdt.html" class="btn btn-outline">
+        🇺🇾 Calculadora Uruguay (USD → UYU)
+      </a>
+          <a href="/index.html" class="btn btn-outline">🇦🇷 Calculadoras Argentina (ARS)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <strong>DólarAhorro AR — Módulo Colombia (COP)</strong>
+      </div>
+      <div>
+        <a href="/latam/index.html">Hub LATAM</a> •
+        <a href="/index.html">Hub Argentina</a> •
+        <a href="/panel-ingresos.html">Panel de Ingresos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+    (function() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      const root = document.documentElement;
+      const saved = localStorage.getItem('fa_theme');
+      if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+      }
+      btn.addEventListener('click', function() {
+        const current = root.getAttribute('data-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = current ? current === 'dark' : systemDark;
+        const next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('fa_theme', next);
+      });
+    })();
+  
+
+    (function() {
+      const currencyCode = "COP";
+      const routes = [{"name":"Binance P2P Colombia (USDT → Bancolombia / Nequi / Daviplata)","feePct":0.25,"fixedFeeUsd":0,"fxSpreadPct":0,"payoutTime":"5 a 12 minutos directo a Nequi o Bancolombia","ctaLabel":"Cambiar USDT a COP en Binance (Descuento 20%)","ctaUrl":"https://accounts.binance.com/register?ref=TU_ID_BINANCE","isWinner":true},{"name":"Takenos (Cuenta USD en EE.UU. → Retiro COP / USDT)","feePct":1,"fixedFeeUsd":0,"fxSpreadPct":0.25,"payoutTime":"Instantáneo desde PayPal / Payoneer / Deel","ctaLabel":"Abrir Cuenta USD Gratis en Takenos","ctaUrl":"https://takenos.com/?ref=TU_CODIGO_TAKENOS","isWinner":false},{"name":"Wallbit (Checking USD en EE.UU. + Tarjeta Internacional)","feePct":1.2,"fixedFeeUsd":0,"fxSpreadPct":0.35,"payoutTime":"En el día vía ACH","ctaLabel":"Abrir Cuenta USD en Wallbit Gratis","ctaUrl":"https://wallbit.io/?ref=TU_CODIGO_WALLBIT","isWinner":false},{"name":"Retiro PayPal a Nequi / Banco en Colombia","feePct":5,"fixedFeeUsd":10,"fxSpreadPct":3.5,"payoutTime":"1 a 3 días hábiles","ctaLabel":"Evitar comisión de Nequi/PayPal con Takenos →","ctaUrl":"https://takenos.com/?ref=TU_CODIGO_TAKENOS","isWinner":false},{"name":"Giros Internacionales / Transferencia SWIFT Bancaria (Colombia)","feePct":1.8,"fixedFeeUsd":30,"fxSpreadPct":3.9,"payoutTime":"2 a 5 días hábiles","ctaLabel":"Cambiar a Ruta USDT Bancolombia/Nequi →","ctaUrl":"https://accounts.binance.com/register?ref=TU_ID_BINANCE","isWinner":false}];
+      const inUsd = document.getElementById('countryUsdInput');
+      const inRate = document.getElementById('countryRateInput');
+      const tbody = document.getElementById('routesTableBody');
+
+      const digits = (currencyCode === 'COP' || currencyCode === 'CLP') ? 0 : 2;
+      const fmtLocal = (n) => new Intl.NumberFormat('es-AR', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n) + ' ' + currencyCode;
+      const fmtUsd = (n) => '$' + new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' USD';
+
+      function recalculate() {
+        const usd = Math.max(0, Number(inUsd.value) || 0);
+        const rate = Math.max(0.01, Number(inRate.value) || 1);
+
+        document.getElementById('countryUsdBadge').textContent = '$' + usd.toLocaleString('es-AR') + ' USD';
+
+        const computed = routes.map((r) => {
+          const afterFixed = Math.max(0, usd - (r.fixedFeeUsd || 0));
+          const afterFeeUsd = afterFixed * (1 - (r.feePct || 0) / 100);
+          const effectiveRate = rate * (1 - (r.fxSpreadPct || 0) / 100);
+          const netLocal = afterFeeUsd * effectiveRate;
+          const netEffectiveUsd = netLocal / rate;
+          return { ...r, netLocal, netEffectiveUsd };
+        });
+
+        const best = computed[0];
+        const worst = computed[computed.length - 1];
+        const diffLocal = Math.max(0, best.netLocal - worst.netLocal);
+        const diffUsd = Math.max(0, best.netEffectiveUsd - worst.netEffectiveUsd);
+
+        document.getElementById('outBestLocal').textContent = fmtLocal(best.netLocal);
+        document.getElementById('outBestUsd').textContent = fmtUsd(best.netEffectiveUsd);
+        document.getElementById('outWorstLocal').textContent = fmtLocal(worst.netLocal);
+        document.getElementById('outLostUsd').textContent = '-' + fmtUsd(usd - worst.netEffectiveUsd);
+
+        document.getElementById('outCountrySavings').textContent =
+          'Ahorrás +' + fmtLocal(diffLocal) + ' (+' + fmtUsd(diffUsd) + ') por operación';
+        document.getElementById('outCountryAnnualSavings').textContent =
+          'En 12 cobros mensuales recuperás +' + fmtUsd(diffUsd * 12) + ' (' + fmtLocal(diffLocal * 12) + '/año).';
+
+        tbody.innerHTML = computed.map((r) => {
+          return '<tr class="' + (r.isWinner ? 'winner-row' : '') + '">' +
+            '<td><strong>' + (r.isWinner ? '🏆 ' : '') + r.name + '</strong></td>' +
+            '<td style="font-family:var(--font-mono);font-weight:800;color:' + (r.isWinner ? 'var(--accent-green)' : 'var(--text-primary)') + ';">' + fmtLocal(r.netLocal) + '</td>' +
+            '<td style="font-family:var(--font-mono);">' + fmtUsd(r.netEffectiveUsd) + '</td>' +
+            '<td>' + r.payoutTime + '</td>' +
+            '<td><a href="' + r.ctaUrl + '" target="_blank" rel="noopener sponsored" class="btn ' + (r.isWinner ? 'btn-primary' : 'btn-outline') + '" style="padding:0.45rem 0.8rem;font-size:0.82rem;">' + r.ctaLabel + '</a></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          inUsd.value = btn.getAttribute('data-usd');
+          recalculate();
+        });
+      });
+
+      inUsd.addEventListener('input', recalculate);
+      inRate.addEventListener('input', recalculate);
+
+      // Actualizar cotización en vivo si hay conexión
+      fetch('https://open.er-api.com/v6/latest/USD')
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => {
+          if (data && data.rates && data.rates[currencyCode]) {
+            const liveVal = Number(data.rates[currencyCode].toFixed(digits));
+            if (liveVal > 0) {
+              inRate.value = liveVal;
+              document.getElementById('countryRateStatus').textContent = '🟢 Tasa en Vivo Actualizada';
+              recalculate();
+            }
+          }
+        })
+        .catch(() => {});
+
+      recalculate();
+    })();
+  </script>
+</body>
+</html>

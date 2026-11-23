@@ -1,0 +1,1528 @@
+{
+  "services": [
+    {
+      "slug": "dolar-steam",
+      "name": "Steam",
+      "category": "Gaming",
+      "defaultUsd": 19.99,
+      "plans": [
+        {
+          "name": "Juego Indie / DLC",
+          "usd": 4.99
+        },
+        {
+          "name": "Juego Estándar LATAM",
+          "usd": 19.99
+        },
+        {
+          "name": "Juego AAA Lanzamiento",
+          "usd": 59.99
+        },
+        {
+          "name": "Carga Wallet $10 USD",
+          "usd": 10
+        }
+      ],
+      "tip": "Comprando Gift Cards de Steam en Belo con Dólar Cripto evitás el 100% de las percepciones impositivas de tarjetas bancarias y pagás exactamente al valor USDT."
+    },
+    {
+      "slug": "dolar-netflix",
+      "name": "Netflix",
+      "category": "Streaming",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "Plan Básico",
+          "usd": 5.99
+        },
+        {
+          "name": "Plan Estándar",
+          "usd": 9.99
+        },
+        {
+          "name": "Plan Premium 4K",
+          "usd": 13.99
+        },
+        {
+          "name": "Miembro Extra",
+          "usd": 3.5
+        }
+      ],
+      "tip": "Podés pagar tu suscripción de Netflix debitando directamente desde una cuenta en USD con dólar MEP o usando una tarjeta prepaga cripto para evitar percepciones adicionales."
+    },
+    {
+      "slug": "dolar-spotify",
+      "name": "Spotify Premium",
+      "category": "Streaming",
+      "defaultUsd": 5.99,
+      "plans": [
+        {
+          "name": "Individual",
+          "usd": 3.99
+        },
+        {
+          "name": "Duo",
+          "usd": 5.49
+        },
+        {
+          "name": "Familiar",
+          "usd": 6.99
+        },
+        {
+          "name": "Estudiantes",
+          "usd": 2.49
+        }
+      ],
+      "tip": "Asociando tu tarjeta internacional cripto o pagando el resumen con Dólar MEP antes del vencimiento reducís el costo mensual de Spotify hasta un 22%."
+    },
+    {
+      "slug": "dolar-chatgpt-plus",
+      "name": "ChatGPT Plus / OpenAI",
+      "category": "Inteligencia Artificial",
+      "defaultUsd": 20,
+      "plans": [
+        {
+          "name": "ChatGPT Plus Mensual",
+          "usd": 20
+        },
+        {
+          "name": "Recarga API OpenAI $10",
+          "usd": 10
+        },
+        {
+          "name": "ChatGPT Team (por usuario)",
+          "usd": 30
+        },
+        {
+          "name": "ChatGPT Pro",
+          "usd": 200
+        }
+      ],
+      "tip": "Los profesionales y programadores que pagan ChatGPT Plus con tarjeta en USD (Wallbit, Takenos o Dólar Cripto) ahorran más de $45.000 ARS al año en impuestos bancarios."
+    },
+    {
+      "slug": "dolar-playstation",
+      "name": "PlayStation Store (PSN)",
+      "category": "Gaming",
+      "defaultUsd": 29.99,
+      "plans": [
+        {
+          "name": "PS Plus Essential (1 mes)",
+          "usd": 7.99
+        },
+        {
+          "name": "PS Plus Extra (1 mes)",
+          "usd": 11.99
+        },
+        {
+          "name": "Juego en Oferta PSN",
+          "usd": 29.99
+        },
+        {
+          "name": "Estreno PS5 AAA",
+          "usd": 69.99
+        }
+      ],
+      "tip": "La tienda de PlayStation cobra en dólares puros. Si pagás con tarjeta de crédito tradicional se aplica Dólar Tarjeta; con Gift Cards cripto o stop-debit + MEP ahorrás hasta $20.000 ARS por juego."
+    },
+    {
+      "slug": "dolar-xbox-game-pass",
+      "name": "Xbox Game Pass / Microsoft Store",
+      "category": "Gaming",
+      "defaultUsd": 11.99,
+      "plans": [
+        {
+          "name": "PC Game Pass",
+          "usd": 7.99
+        },
+        {
+          "name": "Game Pass Standard",
+          "usd": 9.99
+        },
+        {
+          "name": "Game Pass Ultimate",
+          "usd": 14.99
+        }
+      ],
+      "tip": "Aun cuando la tienda muestre precios pesificados, el cobro entra como consumo internacional en moneda extranjera. Usá tarjeta cripto para pagar sin percepciones de ganancias."
+    },
+    {
+      "slug": "dolar-youtube-premium",
+      "name": "YouTube Premium",
+      "category": "Streaming",
+      "defaultUsd": 4.99,
+      "plans": [
+        {
+          "name": "Individual",
+          "usd": 3.99
+        },
+        {
+          "name": "Familiar (hasta 5 miembros)",
+          "usd": 6.99
+        }
+      ],
+      "tip": "YouTube Premium y YouTube Music facturan desde el exterior en USD. Con tarjeta cripto (Lemon o Belo) además recibís cashback en Bitcoin por cada débito automático."
+    },
+    {
+      "slug": "dolar-apple-icloud",
+      "name": "Apple App Store & iCloud+",
+      "category": "Tecnología",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "iCloud+ 50 GB",
+          "usd": 0.99
+        },
+        {
+          "name": "iCloud+ 200 GB",
+          "usd": 2.99
+        },
+        {
+          "name": "iCloud+ 2 TB",
+          "usd": 9.99
+        },
+        {
+          "name": "Apple One Individual",
+          "usd": 12.95
+        }
+      ],
+      "tip": "Cargando saldo en tu Apple ID mediante tarjetas internacionales en USD o Dólar Cripto evitás pagar el recargo del Dólar Tarjeta mes a mes."
+    },
+    {
+      "slug": "dolar-airbnb",
+      "name": "Airbnb",
+      "category": "Viajes y Turismo",
+      "defaultUsd": 250,
+      "plans": [
+        {
+          "name": "Escapada Fin de Semana",
+          "usd": 150
+        },
+        {
+          "name": "Estadía 5 Noches",
+          "usd": 350
+        },
+        {
+          "name": "Vacaciones 10 Noches",
+          "usd": 800
+        }
+      ],
+      "tip": "En reservas de Airbnb de $300 a $1.000 USD, la diferencia entre pagar con Dólar Tarjeta vs. Dólar MEP o Cripto puede superar los $150.000 ARS de ahorro directo."
+    },
+    {
+      "slug": "dolar-amazon",
+      "name": "Amazon Puerta a Puerta",
+      "category": "Compras Exterior",
+      "defaultUsd": 150,
+      "plans": [
+        {
+          "name": "Compra Envío Gratis / Pequeña",
+          "usd": 75
+        },
+        {
+          "name": "Tecnología / Accesorios",
+          "usd": 180
+        },
+        {
+          "name": "Monitor / Notebook (Franquicia $400)",
+          "usd": 390
+        }
+      ],
+      "tip": "Con la franquicia libre de aranceles hasta $400 USD en courier privado, pagar tu compra de Amazon con Dólar MEP o tarjeta en USD de Takenos/Wallbit te ahorra decenas de miles de pesos."
+    },
+    {
+      "slug": "dolar-aliexpress",
+      "name": "AliExpress / Tiendamia",
+      "category": "Compras Exterior",
+      "defaultUsd": 50,
+      "plans": [
+        {
+          "name": "Gadget / Repuesto",
+          "usd": 25
+        },
+        {
+          "name": "Pedido Mediano",
+          "usd": 60
+        },
+        {
+          "name": "Pedido Tech",
+          "usd": 150
+        }
+      ],
+      "tip": "Para compras en AliExpress, pagar directamente en USD con una tarjeta cripto o cuenta en EE.UU. evita el doble spread de conversión de moneda."
+    },
+    {
+      "slug": "dolar-disney-plus",
+      "name": "Disney+ & ESPN",
+      "category": "Streaming",
+      "defaultUsd": 10.99,
+      "plans": [
+        {
+          "name": "Disney+ Estándar",
+          "usd": 7.99
+        },
+        {
+          "name": "Disney+ Premium (con ESPN)",
+          "usd": 11.99
+        }
+      ],
+      "tip": "Reducí el costo de tu abono mensual configurando el débito en una tarjeta financiada con USDT/MEP."
+    },
+    {
+      "slug": "dolar-canva-pro",
+      "name": "Canva Pro",
+      "category": "Software & Diseño",
+      "defaultUsd": 12.99,
+      "plans": [
+        {
+          "name": "Canva Pro Mensual",
+          "usd": 12.99
+        },
+        {
+          "name": "Canva Equipos",
+          "usd": 25
+        },
+        {
+          "name": "Canva Pro Anual",
+          "usd": 119.99
+        }
+      ],
+      "tip": "Las herramientas de trabajo como Canva Pro se descuentan como consumo en el exterior. Pagalas con tarjeta internacional cripto sin percepciones."
+    },
+    {
+      "slug": "dolar-cursor-ai",
+      "name": "Cursor AI / Claude Pro",
+      "category": "Inteligencia Artificial",
+      "defaultUsd": 20,
+      "plans": [
+        {
+          "name": "Suscripción Pro Mensual",
+          "usd": 20
+        },
+        {
+          "name": "Plan Business / Max",
+          "usd": 40
+        }
+      ],
+      "tip": "Si usás Cursor AI, Claude Pro o GitHub Copilot para programar, pagalos con Wallbit, Takenos o Belo para ahorrar más de un 20% todos los meses."
+    },
+    {
+      "slug": "dolar-roblox",
+      "name": "Roblox (Robux)",
+      "category": "Gaming",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "400 Robux",
+          "usd": 4.99
+        },
+        {
+          "name": "800 Robux",
+          "usd": 9.99
+        },
+        {
+          "name": "1.700 Robux",
+          "usd": 19.99
+        },
+        {
+          "name": "Roblox Premium",
+          "usd": 9.99
+        }
+      ],
+      "tip": "Comprá Gift Cards de Roblox con Dólar Cripto desde Belo en segundos y evitá sorpresas en el resumen de la tarjeta de crédito."
+    },
+    {
+      "slug": "dolar-midjourney",
+      "name": "Midjourney",
+      "category": "Inteligencia Artificial",
+      "defaultUsd": 10,
+      "plans": [
+        {
+          "name": "Basic Plan",
+          "usd": 10
+        },
+        {
+          "name": "Standard Plan",
+          "usd": 30
+        },
+        {
+          "name": "Pro Plan",
+          "usd": 60
+        }
+      ],
+      "tip": "Pagá tu suscripción a Midjourney directamente en USD desde una tarjeta prepaga internacional sin recargo de Dólar Tarjeta."
+    },
+    {
+      "slug": "dolar-adobe",
+      "name": "Adobe Creative Cloud",
+      "category": "Software & Diseño",
+      "defaultUsd": 29.99,
+      "plans": [
+        {
+          "name": "Plan Fotografía (Lightroom + PS)",
+          "usd": 9.99
+        },
+        {
+          "name": "Aplicación Individual",
+          "usd": 22.99
+        },
+        {
+          "name": "Todas las Aplicaciones CC",
+          "usd": 54.99
+        }
+      ],
+      "tip": "Aunque Adobe muestre valores de referencia en pesos, el cargo entra en dólares desde el exterior. Pagando con MEP o Cripto evitás el 30% de percepción."
+    },
+    {
+      "slug": "dolar-nintendo-eshop",
+      "name": "Nintendo eShop (Switch)",
+      "category": "Gaming",
+      "defaultUsd": 39.99,
+      "plans": [
+        {
+          "name": "Nintendo Switch Online Individual",
+          "usd": 3.99
+        },
+        {
+          "name": "Switch Online + Paquete Expansión",
+          "usd": 19.99
+        },
+        {
+          "name": "Juego Exclusivo Nintendo",
+          "usd": 59.99
+        }
+      ],
+      "tip": "Cambiá la región o usá Gift Cards de Nintendo eShop compradas con USDT en Belo para pagar siempre al dólar más bajo."
+    },
+    {
+      "slug": "dolar-google-one",
+      "name": "Google One / Google Workspace",
+      "category": "Tecnología",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "Google One 100 GB",
+          "usd": 1.99
+        },
+        {
+          "name": "Google One 2 TB",
+          "usd": 9.99
+        },
+        {
+          "name": "Google One AI Premium (Gemini)",
+          "usd": 19.99
+        }
+      ],
+      "tip": "Ahorrá en tu almacenamiento en la nube de Google vinculando una tarjeta Visa/Mastercard cripto."
+    },
+    {
+      "slug": "dolar-world-of-warcraft",
+      "name": "Battle.net / World of Warcraft",
+      "category": "Gaming",
+      "defaultUsd": 14.99,
+      "plans": [
+        {
+          "name": "Suscripción Mensual WoW",
+          "usd": 14.99
+        },
+        {
+          "name": "Pase de Batalla CoD / Diablo",
+          "usd": 9.99
+        },
+        {
+          "name": "Expansión Completa",
+          "usd": 49.99
+        }
+      ],
+      "tip": "Cargá saldo Battle.net con tarjetas prepagas cripto y ahorrá hasta un 22% frente a tarjetas bancarias tradicionales."
+    },
+    {
+      "slug": "dolar-starlink",
+      "name": "Starlink Argentina (Internet Satelital)",
+      "category": "Tecnología & Conectividad",
+      "defaultUsd": 50,
+      "plans": [
+        {
+          "name": "Abono Residencial Lite",
+          "usd": 38
+        },
+        {
+          "name": "Abono Residencial Estándar",
+          "usd": 56
+        },
+        {
+          "name": "Kit Antena Starlink Mini",
+          "usd": 199
+        }
+      ],
+      "tip": "Pagando la factura mensual de Starlink con Dólar MEP o tarjeta cripto internacional ahorrás decenas de miles de pesos cada mes."
+    },
+    {
+      "slug": "dolar-fortnite-epic-games",
+      "name": "Fortnite (Pavos / V-Bucks) & Epic Games",
+      "category": "Gaming",
+      "defaultUsd": 8.99,
+      "plans": [
+        {
+          "name": "1.000 Pavos (V-Bucks)",
+          "usd": 8.99
+        },
+        {
+          "name": "2.800 Pavos",
+          "usd": 22.99
+        },
+        {
+          "name": "5.000 Pavos",
+          "usd": 36.99
+        },
+        {
+          "name": "Club de Fortnite",
+          "usd": 11.99
+        }
+      ],
+      "tip": "Comprá Pavos de Fortnite o juegos en Epic Games Store con tarjeta prepaga cripto (Belo o Lemon) para evitar el 60% de recargo del Dólar Tarjeta."
+    },
+    {
+      "slug": "dolar-valorant-riot",
+      "name": "Valorant Points (VP) & League of Legends (RP)",
+      "category": "Gaming",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "Paquete Básico VP/RP",
+          "usd": 4.99
+        },
+        {
+          "name": "Pase de Batalla (1.000 VP)",
+          "usd": 9.99
+        },
+        {
+          "name": "Skin Pack Premium",
+          "usd": 34.99
+        }
+      ],
+      "tip": "Usá Gift Cards o tarjeta Mastercard cripto en el cliente de Riot Games para pagar al valor USDT sin percepciones bancarias."
+    },
+    {
+      "slug": "dolar-crunchyroll",
+      "name": "Crunchyroll Anime",
+      "category": "Streaming",
+      "defaultUsd": 4.99,
+      "plans": [
+        {
+          "name": "Plan Fan Mensual",
+          "usd": 3.99
+        },
+        {
+          "name": "Plan Mega Fan",
+          "usd": 4.99
+        },
+        {
+          "name": "Mega Fan Anual",
+          "usd": 49.99
+        }
+      ],
+      "tip": "Suscribite a Crunchyroll pagando con tarjeta cripto y recibí cashback en Bitcoin además de ahorrar impuestos."
+    },
+    {
+      "slug": "dolar-max-hbo",
+      "name": "Max (ex HBO Max)",
+      "category": "Streaming",
+      "defaultUsd": 7.99,
+      "plans": [
+        {
+          "name": "Básico con Anuncios",
+          "usd": 5.99
+        },
+        {
+          "name": "Estándar Full HD",
+          "usd": 7.99
+        },
+        {
+          "name": "Platino 4K",
+          "usd": 9.99
+        }
+      ],
+      "tip": "Debitando el abono de Max desde una tarjeta en USD o cripto evitás pagar las percepciones de ganancias del resumen bancario."
+    },
+    {
+      "slug": "dolar-figma-notion",
+      "name": "Notion & Figma Pro",
+      "category": "Software & Diseño",
+      "defaultUsd": 12,
+      "plans": [
+        {
+          "name": "Notion Plus Mensual",
+          "usd": 10
+        },
+        {
+          "name": "Figma Professional",
+          "usd": 15
+        },
+        {
+          "name": "Notion AI Add-on",
+          "usd": 10
+        }
+      ],
+      "tip": "Los equipos y freelancers que pagan Notion y Figma con tarjeta en USD (Wallbit / Takenos / Belo) reducen un 22% sus costos fijos de software."
+    },
+    {
+      "slug": "dolar-shopify",
+      "name": "Shopify Argentina",
+      "category": "E-Commerce & SaaS",
+      "defaultUsd": 25,
+      "plans": [
+        {
+          "name": "Plan Basic Shopify",
+          "usd": 25
+        },
+        {
+          "name": "Plan Shopify Grow",
+          "usd": 65
+        },
+        {
+          "name": "Apps & Themes",
+          "usd": 15
+        }
+      ],
+      "tip": "El abono en USD de Shopify y sus apps no llevan percepciones si los pagás directamente con tarjeta internacional en dólares de Wallbit o Takenos."
+    },
+    {
+      "slug": "dolar-meta-google-ads",
+      "name": "Meta Ads (Instagram/Facebook) & Google Ads",
+      "category": "Publicidad Digital",
+      "defaultUsd": 100,
+      "plans": [
+        {
+          "name": "Campaña Inicial",
+          "usd": 50
+        },
+        {
+          "name": "Campaña PyME Mensual",
+          "usd": 200
+        },
+        {
+          "name": "Escala E-commerce",
+          "usd": 500
+        }
+      ],
+      "tip": "En publicidad digital cada punto de tipo de cambio impacta tu ROAS. Pagando tus pautas en USD con tarjeta de Wallbit, Takenos o Dólar MEP ahorrás hasta un 25% del presupuesto publicitario."
+    },
+    {
+      "slug": "dolar-discord-nitro",
+      "name": "Discord Nitro",
+      "category": "Gaming & Comunidad",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "Nitro Basic Mensual",
+          "usd": 2.99
+        },
+        {
+          "name": "Discord Nitro Full",
+          "usd": 9.99
+        },
+        {
+          "name": "Impulso de Servidor (2 Boosts)",
+          "usd": 6.98
+        },
+        {
+          "name": "Discord Nitro Anual",
+          "usd": 99.99
+        }
+      ],
+      "tip": "Pagá Discord Nitro y los Server Boosts con tarjeta prepaga cripto (Belo o Lemon) para ahorrar el 30% de percepciones y recibir cashback en BTC."
+    },
+    {
+      "slug": "dolar-twitch-suscripciones",
+      "name": "Twitch Suscripciones & Bits",
+      "category": "Streaming",
+      "defaultUsd": 4.99,
+      "plans": [
+        {
+          "name": "Suscripción Nivel 1 (Tier 1)",
+          "usd": 2.99
+        },
+        {
+          "name": "Suscripción Nivel 2 / Regalo",
+          "usd": 4.99
+        },
+        {
+          "name": "Paquete 1.500 Bits",
+          "usd": 19.95
+        },
+        {
+          "name": "Twitch Turbo Sin Anuncios",
+          "usd": 11.99
+        }
+      ],
+      "tip": "Apoyá a tus streamers favoritos pagando subs y Bits con tarjeta cripto en lugar de tarjeta bancaria tradicional para evitar recargos impositivos."
+    },
+    {
+      "slug": "dolar-telegram-premium",
+      "name": "Telegram Premium",
+      "category": "Tecnología & Mensajería",
+      "defaultUsd": 4.99,
+      "plans": [
+        {
+          "name": "Telegram Premium Mensual",
+          "usd": 4.99
+        },
+        {
+          "name": "Telegram Premium Anual",
+          "usd": 35.99
+        },
+        {
+          "name": "Paquete Estrellas (Telegram Stars)",
+          "usd": 9.99
+        }
+      ],
+      "tip": "Suscribiéndote desde el bot oficial `@PremiumBot` y pagando con tarjeta cripto internacional obtenés el precio más bajo sin comisión de tiendas móviles ni Dólar Tarjeta."
+    },
+    {
+      "slug": "dolar-onlyfans",
+      "name": "OnlyFans",
+      "category": "Suscripciones Digitales",
+      "defaultUsd": 15,
+      "plans": [
+        {
+          "name": "Suscripción Estándar",
+          "usd": 9.99
+        },
+        {
+          "name": "Suscripción Premium / PPV",
+          "usd": 19.99
+        },
+        {
+          "name": "Recarga Wallet OnlyFans",
+          "usd": 50
+        }
+      ],
+      "tip": "Pagá suscripciones en OnlyFans con total privacidad y sin percepciones bancarias usando tarjetas virtuales internacionales en USD de Takenos, Wallbit o Belo."
+    },
+    {
+      "slug": "dolar-patreon",
+      "name": "Patreon",
+      "category": "Suscripciones Digitales",
+      "defaultUsd": 10,
+      "plans": [
+        {
+          "name": "Membresía Supporter",
+          "usd": 5
+        },
+        {
+          "name": "Membresía Pro / VIP",
+          "usd": 10
+        },
+        {
+          "name": "Nivel Exclusivo Creador",
+          "usd": 25
+        }
+      ],
+      "tip": "Los cargos de Patreon entran en dólares puros. Configurá tu pago con tarjeta cripto para ahorrar más de un 20% cada mes."
+    },
+    {
+      "slug": "dolar-tinder-gold",
+      "name": "Tinder Gold / Plus",
+      "category": "Apps & Estilo de Vida",
+      "defaultUsd": 14.99,
+      "plans": [
+        {
+          "name": "Tinder Plus Mensual",
+          "usd": 7.99
+        },
+        {
+          "name": "Tinder Gold Mensual",
+          "usd": 14.99
+        },
+        {
+          "name": "Tinder Platinum Mensual",
+          "usd": 19.99
+        }
+      ],
+      "tip": "Contratando Tinder Gold desde la versión web con tarjeta prepaga cripto evitás tanto el recargo de App Store/Google Play como el recargo del Dólar Tarjeta."
+    },
+    {
+      "slug": "dolar-linkedin-premium",
+      "name": "LinkedIn Premium",
+      "category": "Trabajo & Negocios",
+      "defaultUsd": 39.99,
+      "plans": [
+        {
+          "name": "LinkedIn Premium Career",
+          "usd": 29.99
+        },
+        {
+          "name": "LinkedIn Premium Business",
+          "usd": 59.99
+        },
+        {
+          "name": "Sales Navigator Core",
+          "usd": 99.99
+        }
+      ],
+      "tip": "Si buscás trabajo remoto en USD o prospectás clientes B2B, pagá LinkedIn Premium desde tu tarjeta internacional de Wallbit o Takenos sin impuestos bancarios."
+    },
+    {
+      "slug": "dolar-udemy",
+      "name": "Udemy",
+      "category": "Educación Online",
+      "defaultUsd": 14.99,
+      "plans": [
+        {
+          "name": "Curso en Oferta Flash",
+          "usd": 11.99
+        },
+        {
+          "name": "Curso Estándar",
+          "usd": 14.99
+        },
+        {
+          "name": "Suscripción Personal Plan",
+          "usd": 20
+        }
+      ],
+      "tip": "Los cursos de Udemy se facturan en dólares desde EE.UU. Pagalos con Dólar Cripto en Belo o Lemon para ahorrar el 30% de percepciones."
+    },
+    {
+      "slug": "dolar-coursera",
+      "name": "Coursera",
+      "category": "Educación Online",
+      "defaultUsd": 49,
+      "plans": [
+        {
+          "name": "Certificado Profesional (Mes)",
+          "usd": 39
+        },
+        {
+          "name": "Coursera Plus Mensual",
+          "usd": 59
+        },
+        {
+          "name": "Coursera Plus Anual",
+          "usd": 399
+        }
+      ],
+      "tip": "En suscripciones educativas como Coursera Plus, pagar con Dólar MEP o tarjeta en USD de Takenos/Wallbit te ahorra hasta $120.000 ARS en el plan anual."
+    },
+    {
+      "slug": "dolar-duolingo-super",
+      "name": "Duolingo Super",
+      "category": "Educación Online",
+      "defaultUsd": 12.99,
+      "plans": [
+        {
+          "name": "Super Duolingo Individual",
+          "usd": 12.99
+        },
+        {
+          "name": "Super Plan Familiar (Anual)",
+          "usd": 119.99
+        },
+        {
+          "name": "Duolingo Max con IA",
+          "usd": 29.99
+        }
+      ],
+      "tip": "Evitá el recargo del Dólar Tarjeta en tu suscripción anual de Duolingo Super pagando con saldo USDT desde Belo o Lemon."
+    },
+    {
+      "slug": "dolar-chess-com",
+      "name": "Chess.com",
+      "category": "Gaming & Educación",
+      "defaultUsd": 10.99,
+      "plans": [
+        {
+          "name": "Membresía Oro (Gold)",
+          "usd": 4.99
+        },
+        {
+          "name": "Membresía Platino",
+          "usd": 7.99
+        },
+        {
+          "name": "Membresía Diamante",
+          "usd": 10.99
+        }
+      ],
+      "tip": "Pagá tu membresía Diamante de Chess.com con tarjeta internacional cripto para analizar partidas ilimitadas sin pagar percepciones bancarias."
+    },
+    {
+      "slug": "dolar-apple-music",
+      "name": "Apple Music",
+      "category": "Streaming",
+      "defaultUsd": 6.49,
+      "plans": [
+        {
+          "name": "Plan Estudiantes",
+          "usd": 3.49
+        },
+        {
+          "name": "Plan Individual Lossless",
+          "usd": 6.49
+        },
+        {
+          "name": "Plan Familiar (hasta 6 personas)",
+          "usd": 9.99
+        }
+      ],
+      "tip": "Asociá una tarjeta prepaga cripto a tu Apple ID para que el cobro mensual de Apple Music se debite en USDT al tipo de cambio más bajo."
+    },
+    {
+      "slug": "dolar-audible",
+      "name": "Audible (Amazon Audiolibros)",
+      "category": "Streaming & Lectura",
+      "defaultUsd": 14.95,
+      "plans": [
+        {
+          "name": "Audible Plus",
+          "usd": 7.95
+        },
+        {
+          "name": "Audible Premium Plus (1 Crédito)",
+          "usd": 14.95
+        },
+        {
+          "name": "Premium Plus (2 Créditos)",
+          "usd": 22.95
+        }
+      ],
+      "tip": "Pagá Audible con la misma tarjeta en USD o cripto que usás en Amazon para evitar el 30% de recargo del Dólar Tarjeta."
+    },
+    {
+      "slug": "dolar-dropbox",
+      "name": "Dropbox",
+      "category": "Software & Cloud",
+      "defaultUsd": 11.99,
+      "plans": [
+        {
+          "name": "Dropbox Plus (2 TB)",
+          "usd": 11.99
+        },
+        {
+          "name": "Dropbox Essentials (3 TB)",
+          "usd": 19.99
+        },
+        {
+          "name": "Dropbox Business Standard",
+          "usd": 18
+        }
+      ],
+      "tip": "Ahorrá más de un 20% anual en el almacenamiento cloud de Dropbox facturando directamente sobre tu tarjeta en USD de Wallbit, Takenos o Belo."
+    },
+    {
+      "slug": "dolar-zoom-pro",
+      "name": "Zoom Pro",
+      "category": "Software & Trabajo Remoto",
+      "defaultUsd": 15.99,
+      "plans": [
+        {
+          "name": "Zoom Workplace Pro Mensual",
+          "usd": 15.99
+        },
+        {
+          "name": "Zoom Workplace Business",
+          "usd": 21.99
+        },
+        {
+          "name": "Zoom Pro Anual",
+          "usd": 159.9
+        }
+      ],
+      "tip": "Los profesionales independientes que pagan Zoom Pro con Dólar Cripto o cuenta en EE.UU. deducen el gasto limpio en USD sin percepciones impositivas."
+    },
+    {
+      "slug": "dolar-slack-pro",
+      "name": "Slack Pro",
+      "category": "Software & Trabajo Remoto",
+      "defaultUsd": 8.75,
+      "plans": [
+        {
+          "name": "Slack Pro (por usuario/mes)",
+          "usd": 8.75
+        },
+        {
+          "name": "Slack Business+ (por usuario)",
+          "usd": 15
+        },
+        {
+          "name": "Equipo 5 Usuarios Slack Pro",
+          "usd": 43.75
+        }
+      ],
+      "tip": "En equipos remotos, pagar Slack Pro con tarjeta corporativa en USD de Wallbit o Takenos reduce un 22% el costo mensual por asiento."
+    },
+    {
+      "slug": "dolar-vercel-pro",
+      "name": "Vercel Pro",
+      "category": "Cloud & DevTools",
+      "defaultUsd": 20,
+      "plans": [
+        {
+          "name": "Vercel Pro (por miembro)",
+          "usd": 20
+        },
+        {
+          "name": "Pro + Excedente Bandwidth/Serverless",
+          "usd": 45
+        },
+        {
+          "name": "Dominio Custom en Vercel",
+          "usd": 15
+        }
+      ],
+      "tip": "Los desarrolladores y agencias que pagan Vercel Pro con tarjeta USD de Takenos, Wallbit o Belo evitan pagar Dólar Tarjeta en su infraestructura cloud."
+    },
+    {
+      "slug": "dolar-aws",
+      "name": "Amazon Web Services (AWS)",
+      "category": "Cloud & DevTools",
+      "defaultUsd": 50,
+      "plans": [
+        {
+          "name": "Instancia EC2 / Lightsail Básica",
+          "usd": 12
+        },
+        {
+          "name": "Infraestructura Startup Mensual",
+          "usd": 50
+        },
+        {
+          "name": "Cluster Producción RDS + ECS",
+          "usd": 250
+        }
+      ],
+      "tip": "Las facturas de AWS en dólares pueden reducir tu margen si las pagás con tarjeta bancaria en pesos. Pagalas con Dólar MEP o tarjeta en USD de Wallbit/Takenos para ahorrar hasta un 25%."
+    },
+    {
+      "slug": "dolar-digitalocean",
+      "name": "DigitalOcean",
+      "category": "Cloud & DevTools",
+      "defaultUsd": 24,
+      "plans": [
+        {
+          "name": "Droplet Básico",
+          "usd": 6
+        },
+        {
+          "name": "Droplet Producción + Backups",
+          "usd": 24
+        },
+        {
+          "name": "Managed Database + App Platform",
+          "usd": 60
+        }
+      ],
+      "tip": "Vinculá tu tarjeta Visa/Mastercard cripto o cuenta en USD en DigitalOcean para pagar tus servidores exactamente al valor del dólar financiero."
+    },
+    {
+      "slug": "dolar-hostinger",
+      "name": "Hostinger",
+      "category": "Hosting & Dominios",
+      "defaultUsd": 11.99,
+      "plans": [
+        {
+          "name": "Web Hosting Premium",
+          "usd": 7.99
+        },
+        {
+          "name": "Cloud Startup / VPS KVM 2",
+          "usd": 11.99
+        },
+        {
+          "name": "Plan Anual Hosting + Dominio",
+          "usd": 48
+        }
+      ],
+      "tip": "Aunque Hostinger muestre precios en pesos argentinos, el procesador cobra desde el exterior. Pagando con tarjeta cripto en Belo o Lemon ahorrás todas las percepciones."
+    },
+    {
+      "slug": "dolar-namecheap",
+      "name": "Namecheap",
+      "category": "Hosting & Dominios",
+      "defaultUsd": 13.98,
+      "plans": [
+        {
+          "name": "Registro Dominio .COM (1 año)",
+          "usd": 10.98
+        },
+        {
+          "name": "Renovación Dominio .COM / .IO",
+          "usd": 15.98
+        },
+        {
+          "name": "Stellar Shared Hosting Anual",
+          "usd": 28.88
+        }
+      ],
+      "tip": "Namecheap permite recargar saldo directamente con Bitcoin/USDT o pagar con tarjeta cripto sin pagar un centavo de Dólar Tarjeta."
+    },
+    {
+      "slug": "dolar-epic-games",
+      "name": "Epic Games Store",
+      "category": "Gaming",
+      "defaultUsd": 24.99,
+      "plans": [
+        {
+          "name": "Juego Indie / Oferta",
+          "usd": 9.99
+        },
+        {
+          "name": "Juego Estándar Epic Store",
+          "usd": 24.99
+        },
+        {
+          "name": "Lanzamiento AAA PC",
+          "usd": 59.99
+        }
+      ],
+      "tip": "Epic Games Store factura en dólares estadounidenses. Pagando con Belo o Lemon al tipo de cambio USDT te ahorrás más de $15.000 ARS en cada lanzamiento AAA."
+    },
+    {
+      "slug": "dolar-ea-play",
+      "name": "EA Play & EA App",
+      "category": "Gaming",
+      "defaultUsd": 5.99,
+      "plans": [
+        {
+          "name": "EA Play Mensual",
+          "usd": 5.99
+        },
+        {
+          "name": "EA Play Pro Mensual",
+          "usd": 16.99
+        },
+        {
+          "name": "EA Play Anual",
+          "usd": 39.99
+        },
+        {
+          "name": "1.600 FC Points (EA Sports FC)",
+          "usd": 14.99
+        }
+      ],
+      "tip": "Tanto la suscripción a EA Play como los FC Points se cobran en USD. Usá tarjeta cripto internacional para pagar sin recargos bancarios."
+    },
+    {
+      "slug": "dolar-riot-games",
+      "name": "Riot Games (LoL, Valorant, TFT)",
+      "category": "Gaming",
+      "defaultUsd": 14.99,
+      "plans": [
+        {
+          "name": "Pase de Evento LoL / TFT",
+          "usd": 11.99
+        },
+        {
+          "name": "Paquete Mediano RP / VP",
+          "usd": 14.99
+        },
+        {
+          "name": "Paquete Coleccionista Skins",
+          "usd": 49.99
+        }
+      ],
+      "tip": "Comprá Riot Points o Valorant Points con tarjeta Mastercard de Belo o Visa de Lemon y ahorrá un 22% en cada recarga."
+    },
+    {
+      "slug": "dolar-envato-elements",
+      "name": "Envato Elements",
+      "category": "Software & Diseño",
+      "defaultUsd": 16.5,
+      "plans": [
+        {
+          "name": "Plan Individual (Pago Anual/Mes)",
+          "usd": 16.5
+        },
+        {
+          "name": "Plan Mensual Flexible",
+          "usd": 33
+        },
+        {
+          "name": "Envato Teams (2 Miembros)",
+          "usd": 29
+        }
+      ],
+      "tip": "Los diseñadores y editores de video que pagan Envato Elements con tarjeta en USD (Takenos, Wallbit o Belo) ahorran más de $60.000 ARS al año."
+    },
+    {
+      "slug": "dolar-freepik-premium",
+      "name": "Freepik Premium",
+      "category": "Software & Diseño",
+      "defaultUsd": 15,
+      "plans": [
+        {
+          "name": "Freepik Essential",
+          "usd": 9
+        },
+        {
+          "name": "Freepik Premium + IA",
+          "usd": 15
+        },
+        {
+          "name": "Freepik Premium+ (Ilimitado)",
+          "usd": 24
+        }
+      ],
+      "tip": "Pagá tu suscripción de Freepik y generadores de IA en dólares cripto para evitar el recargo del 30% en el resumen de tu tarjeta bancaria."
+    },
+    {
+      "slug": "dolar-capcut-pro",
+      "name": "CapCut Pro",
+      "category": "Software & Diseño",
+      "defaultUsd": 9.99,
+      "plans": [
+        {
+          "name": "CapCut Pro Mensual",
+          "usd": 9.99
+        },
+        {
+          "name": "CapCut Pro + Cloud Storage",
+          "usd": 14.99
+        },
+        {
+          "name": "CapCut Pro Anual",
+          "usd": 89.99
+        }
+      ],
+      "tip": "Los creadores de Reels y TikTok que pagan CapCut Pro con tarjeta prepaga cripto (Belo o Lemon) evitan las percepciones de Dólar Tarjeta y ganan cashback."
+    }
+  ],
+  "freelancePlatforms": [
+    {
+      "slug": "cobrar-payoneer-argentina",
+      "name": "Payoneer",
+      "defaultUsd": 1000,
+      "feePercent": 1,
+      "bestPartner": "freelancePrimary",
+      "summary": "Compará cuánto recibís en mano al retirar saldo de Payoneer a pesos argentinos o USDT usando Belo, Takenos, Wallbit y Binance."
+    },
+    {
+      "slug": "cobrar-deel-argentina",
+      "name": "Deel",
+      "defaultUsd": 1500,
+      "feePercent": 0,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Simulador actualizado para contractors que cobran por Deel: compará transferencia ACH gratuita a Wallbit/Takenos vs retiro directo en cripto."
+    },
+    {
+      "slug": "cobrar-paypal-argentina",
+      "name": "PayPal",
+      "defaultUsd": 500,
+      "feePercent": 1.5,
+      "bestPartner": "freelancePrimary",
+      "summary": "La forma más barata de sacar saldo de PayPal en Argentina sin perder el 50% en intermediarios: ruta vía cuenta ACH en EE.UU. (Takenos / Wallbit) a Dólar Cripto."
+    },
+    {
+      "slug": "cobrar-wise-argentina",
+      "name": "Wise",
+      "defaultUsd": 1200,
+      "feePercent": 0.5,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Cómo transferir dólares o euros desde Wise hacia Argentina de forma segura mediante cuenta espejo en EE.UU. sin riesgo de cierre de cuenta."
+    },
+    {
+      "slug": "cobrar-upwork-argentina",
+      "name": "Upwork",
+      "defaultUsd": 1000,
+      "feePercent": 0,
+      "bestPartner": "freelancePrimary",
+      "summary": "Retirá tus ganancias de Upwork por Direct to US Bank (ACH $0 comisión) hacia Takenos o Wallbit y convertí a pesos al dólar cripto/CCL."
+    },
+    {
+      "slug": "cobrar-fiverr-argentina",
+      "name": "Fiverr",
+      "defaultUsd": 400,
+      "feePercent": 1,
+      "bestPartner": "freelancePrimary",
+      "summary": "Calculadora de comisiones para freelancers de Fiverr en Argentina: ruta Payoneer/PayPal a Takenos y Belo."
+    },
+    {
+      "slug": "cobrar-remote-argentina",
+      "name": "Remote.com",
+      "defaultUsd": 2000,
+      "feePercent": 0,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Comparativa de rutas para cobrar tu sueldo de Remote.com en dólares o pesos al tipo de cambio más alto del día."
+    },
+    {
+      "slug": "cobrar-ontop-argentina",
+      "name": "Ontop",
+      "defaultUsd": 1500,
+      "feePercent": 0.5,
+      "bestPartner": "freelancePrimary",
+      "summary": "Calculá cuánto te queda limpio al retirar de Ontop Wallet a pesos argentinos o USDT hoy."
+    },
+    {
+      "slug": "cobrar-airtm-argentina",
+      "name": "AirTM",
+      "defaultUsd": 300,
+      "feePercent": 1.2,
+      "bestPartner": "exchangePrimary",
+      "summary": "Compará el retiro P2P de AirTM frente a Binance P2P y billeteras cripto locales en tiempo real."
+    },
+    {
+      "slug": "cobrar-stripe-argentina",
+      "name": "Stripe / LLC",
+      "defaultUsd": 2500,
+      "feePercent": 0,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Cómo bajar ganancias de Stripe o cuenta comercial en EE.UU. hacia pesos o cripto con la menor comisión del mercado."
+    },
+    {
+      "slug": "cobrar-youtube-adsense-argentina",
+      "name": "YouTube & Google AdSense",
+      "defaultUsd": 800,
+      "feePercent": 0.5,
+      "bestPartner": "exchangePrimary",
+      "summary": "Comparador para creadores de contenido: cuánto rinde tu pago de AdSense al dolarizarlo vía MEP o USDT."
+    },
+    {
+      "slug": "cobrar-twitch-argentina",
+      "name": "Twitch (Streamers)",
+      "defaultUsd": 350,
+      "feePercent": 1,
+      "bestPartner": "freelancePrimary",
+      "summary": "Optimizá tus pagos de Twitch evitando comisiones bancarias fijas de $50 USD mediante cuentas ACH y retiro cripto."
+    },
+    {
+      "slug": "cobrar-gusto-argentina",
+      "name": "Gusto",
+      "defaultUsd": 2200,
+      "feePercent": 0,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Recibí tu pago de Gusto Payroll sin comisiones en una cuenta bancaria de EE.UU. (Wallbit o Takenos) y retiralo en pesos o USDT al instante."
+    },
+    {
+      "slug": "cobrar-toptal-argentina",
+      "name": "Toptal",
+      "defaultUsd": 3500,
+      "feePercent": 0,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Calculadora para desarrolladores y diseñadores de Toptal: optimizá tus retiros vía ACH en USD a Wallbit, Takenos o Binance USDT."
+    },
+    {
+      "slug": "cobrar-workana-argentina",
+      "name": "Workana",
+      "defaultUsd": 600,
+      "feePercent": 1,
+      "bestPartner": "freelancePrimary",
+      "summary": "Cómo retirar tus ingresos de Workana en Argentina evitando el tipo de cambio oficial: ruta Payoneer/PayPal a Takenos y Belo."
+    },
+    {
+      "slug": "cobrar-freelancer-argentina",
+      "name": "Freelancer.com",
+      "defaultUsd": 500,
+      "feePercent": 1,
+      "bestPartner": "freelancePrimary",
+      "summary": "Compará cuánto te queda en mano al retirar pagos de proyectos en Freelancer.com vía cuenta ACH en EE.UU. y Dólar Cripto."
+    },
+    {
+      "slug": "cobrar-lemon-io-argentina",
+      "name": "Lemon.io",
+      "defaultUsd": 3000,
+      "feePercent": 0,
+      "bestPartner": "freelanceSecondary",
+      "summary": "Simulador para developers senior en Lemon.io: cobrá tus transferencias internacionales en USD con 0% comisión de recepción y pasalas a USDT o ARS."
+    },
+    {
+      "slug": "cobrar-turing-argentina",
+      "name": "Turing",
+      "defaultUsd": 2800,
+      "feePercent": 0,
+      "bestPartner": "freelancePrimary",
+      "summary": "Guía y calculadora para ingenieros remotos de Turing en Argentina: retiro directo por ACH a Takenos o Wallbit al mejor dólar del mercado."
+    },
+    {
+      "slug": "cobrar-malt-argentina",
+      "name": "Malt",
+      "defaultUsd": 1400,
+      "feePercent": 0.5,
+      "bestPartner": "freelancePrimary",
+      "summary": "Cómo cobrar proyectos europeos de Malt desde Argentina convirtiendo EUR/USD a Dólar Cripto o pesos argentinos sin comisiones Swift abusivas."
+    },
+    {
+      "slug": "cobrar-hotmart-argentina",
+      "name": "Hotmart",
+      "defaultUsd": 900,
+      "feePercent": 1,
+      "bestPartner": "freelancePrimary",
+      "summary": "Calculadora para infoproductores y afiliados de Hotmart en Argentina: retirá tus comisiones en dólares hacia Payoneer/Takenos al valor USDT/CCL."
+    }
+  ],
+  "usdAmounts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    28,
+    30,
+    35,
+    36,
+    40,
+    45,
+    48,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    150,
+    160,
+    170,
+    175,
+    180,
+    190,
+    200,
+    220,
+    240,
+    250,
+    260,
+    275,
+    280,
+    300,
+    320,
+    350,
+    380,
+    400,
+    420,
+    450,
+    480,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000,
+    1100,
+    1200,
+    1250,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1750,
+    1800,
+    1900,
+    2000,
+    2100,
+    2200,
+    2300,
+    2400,
+    2500,
+    2600,
+    2700,
+    2800,
+    2900,
+    3000,
+    3200,
+    3500,
+    3800,
+    4000,
+    4200,
+    4500,
+    4800,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    12000,
+    15000,
+    18000,
+    20000,
+    25000,
+    30000,
+    35000,
+    40000,
+    45000,
+    50000,
+    60000,
+    70000,
+    75000,
+    80000,
+    90000,
+    100000
+  ],
+  "wallets": [
+    {
+      "name": "Naranja X (Frascos)",
+      "tna": 42,
+      "limit": "$5.000.000 ARS",
+      "type": "FCI / Cuenta Remunerada"
+    },
+    {
+      "name": "Ualá (Cuenta Remunerada)",
+      "tna": 40,
+      "limit": "$1.500.000 ARS",
+      "type": "Cuenta Remunerada"
+    },
+    {
+      "name": "Personal Pay",
+      "tna": 37.5,
+      "limit": "Sin tope",
+      "type": "FCI Money Market"
+    },
+    {
+      "name": "Mercado Pago",
+      "tna": 36.2,
+      "limit": "Sin tope",
+      "type": "FCI Money Market"
+    },
+    {
+      "name": "Prex Argentina",
+      "tna": 35.8,
+      "limit": "Sin tope",
+      "type": "FCI Money Market"
+    },
+    {
+      "name": "Belo / Binance (USDT Earn)",
+      "tna": 10.5,
+      "limit": "En Dólares (USDT)",
+      "type": "Rendimiento en USD + Cobertura Cambiaria"
+    }
+  ]
+}

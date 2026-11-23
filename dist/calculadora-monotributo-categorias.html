@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Calculadora y Simulador de Categorías de Monotributo Argentina 2026 | DólarAhorro AR</title>
+  <meta name="description" content="Calculá qué categoría de Monotributo te corresponde según tu facturación mensual o anual en pesos o dólares. Simulador para servicios, comercio y freelancers que exportan servicios." />
+  <link rel="canonical" href="https://dolarahorro-ar.pages.dev/calculadora-monotributo-categorias.html" />
+  <meta property="og:title" content="Calculadora de Categorías de Monotributo Argentina + Guía Freelancers USD" />
+  <meta property="og:description" content="Ingresá tu facturación mensual o en USD y descubrí tu categoría exacta de Monotributo, cuota mensual e impacto porcentual." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dolarahorro-ar.pages.dev/calculadora-monotributo-categorias.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo saber en qué categoría de Monotributo estoy según mis ingresos mensuales?","acceptedAnswer":{"@type":"Answer","text":"Debés anualizar tu facturación multiplicando tu ingreso promedio mensual por 12 (o sumando los últimos 12 meses corridos) y compararlo con los topes vigentes de las categorías A a K de ARCA (ex AFIP)."}},{"@type":"Question","name":"¿Cómo facturar exportación de servicios trabajando como contractor o freelancer para el exterior?","acceptedAnswer":{"@type":"Answer","text":"Quienes exportan servicios al exterior emiten Factura E y pueden cobrar en dólares o convertir sus cobros de Deel, Upwork, Payoneer o Stripe mediante cuentas en EE.UU. como Takenos y Wallbit al tipo de cambio financiero o USDT."}},{"@type":"Question","name":"¿Cuándo conviene recategorizarse en el Monotributo?","acceptedAnswer":{"@type":"Answer","text":"Las recategorizaciones semestrales se realizan en enero y julio evaluando la facturación acumulada de los últimos 12 meses."}}]}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-green: #10b981;
+      --accent-green-hover: #059669;
+      --accent-blue: #3b82f6;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --border-color: #1e293b;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #f1f5f9;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --border-color: #e2e8f0;
+        --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-green);
+      text-decoration: none;
+    }
+    .hero {
+      padding: 2.5rem 0 1.5rem;
+    }
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    @media (max-width: 900px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text-secondary);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .input-control:focus, .select-control:focus {
+      outline: 2px solid var(--accent-green);
+      border-color: transparent;
+    }
+    .preset-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.55rem;
+    }
+    .pill-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+    .result-highlight {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .result-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+    .result-value {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 0.25rem 0;
+    }
+    .result-sub {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .breakdown-list {
+      list-style: none;
+      margin-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .affiliate-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .affiliate-badge {
+      display: inline-block;
+      background: var(--accent-green);
+      color: #06281e;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent-green);
+      color: #041f17;
+      font-weight: 800;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      margin-top: 0.85rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .cta-btn:hover {
+      background: var(--accent-green-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .cta-btn-secondary {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+    .cta-btn-secondary:hover {
+      background: #2563eb;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      color: var(--text-secondary);
+      font-weight: 700;
+      background: var(--bg-secondary);
+    }
+    .faq-section {
+      margin: 2rem 0 3rem;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .faq-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+    .faq-item p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span>💵 DólarAhorro AR</span>
+        <span class="brand-badge">EN VIVO</span>
+      </a>
+      <nav class="nav-links" aria-label="Calculadoras principales">
+        <a href="/" class="">Inicio Dólar</a><a href="/calculadora-aguinaldo-sac.html" class="">Aguinaldo (SAC)</a><a href="/calculadora-alquiler-icl-ipc.html" class="">Alquileres IPC/ICL</a><a href="/calculadora-monotributo-categorias.html" class="active">Monotributo</a><a href="/calculadora-plazo-fijo-vs-dolar.html" class="">Plazo Fijo vs Dólar</a><a href="/billeteras-remuneradas-argentina.html" class="">Billeteras</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="breadcrumb"><a href="/">Inicio</a> › Calculadoras Nacionales › Monotributo Categorías</div>
+      <h1>Calculadora de Categorías de Monotributo Argentina (Servicios y Exportación USD)</h1>
+      <p class="subtitle">Simulá en qué escala del Monotributo (Categorías A a K) entrás según tu ingreso mensual en pesos o dólares, conocé la cuota mensual total y optimizá tus cobros del exterior.</p>
+    </section>
+
+    <section class="grid-main">
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Simulador Interactivo de Categoría Monotributo</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="incomeMonthlyArs">Facturación mensual promedio ($ ARS)</label>
+          <input id="incomeMonthlyArs" type="number" class="input-control" value="1800000" min="50000" step="50000" />
+          <div class="preset-pills">
+            <button type="button" class="pill-btn" data-ars="600000">$600.000/mes</button>
+            <button type="button" class="pill-btn" data-ars="1200000">$1.200.000/mes</button>
+            <button type="button" class="pill-btn" data-ars="2500000">$2.500.000/mes</button>
+            <button type="button" class="pill-btn" data-ars="4500000">$4.500.000/mes</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="activityType">Tipo de Actividad</label>
+          <select id="activityType" class="select-control">
+            <option value="servicios" selected>Locación y Prestación de Servicios / Exportación Freelance</option>
+            <option value="productos">Venta de Cosas Muebles (Comercio)</option>
+          </select>
+        </div>
+
+        <div class="result-highlight">
+          <div class="result-label">Categoría Recomendada según Facturación Anualizada</div>
+          <div class="result-value" id="catNameOut">Categoría D</div>
+          <div class="result-sub" id="catQuotaOut">Cuota mensual total estimada: <strong>$63.000 ARS/mes</strong> (representa solo el <strong>3,50%</strong> de tu ingreso)</div>
+        </div>
+
+        <ul class="breakdown-list">
+          <li class="breakdown-item">
+            <span>Facturación Anual Proyectada (12 meses)</span>
+            <strong id="annualArsOut">$21.600.000 ARS</strong>
+          </li>
+          <li class="breakdown-item">
+            <span>Tope Máximo Anual de la Categoría</span>
+            <strong id="catLimitOut">$24.250.000 ARS</strong>
+          </li>
+          <li class="breakdown-item">
+            <span>Margen disponible antes de saltar de categoría</span>
+            <strong id="catMarginOut" style="color:var(--accent-green);">$2.650.000 ARS / año</strong>
+          </li>
+          <li class="breakdown-item">
+            <span>Equivalente de tu ingreso mensual en Dólar Cripto / CCL</span>
+            <strong id="usdMonthlyOut">1.510,07 USD / mes</strong>
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cat.</th>
+                <th>Tope Anual ($ ARS)</th>
+                <th>Tope Mensual Promedio</th>
+                <th>Cuota Servicios</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>$7.813.000</td><td>$651.083</td><td>$32.220</td></tr>
+              <tr><td><strong>B</strong></td><td>$11.447.000</td><td>$953.916</td><td>$36.680</td></tr>
+              <tr><td><strong>C</strong></td><td>$16.050.000</td><td>$1.337.500</td><td>$42.950</td></tr>
+              <tr><td><strong>D</strong></td><td>$19.926.000</td><td>$1.660.500</td><td>$55.050</td></tr>
+              <tr><td><strong>E</strong></td><td>$23.439.000</td><td>$1.953.250</td><td>$77.950</td></tr>
+              <tr><td><strong>F</strong></td><td>$29.374.000</td><td>$2.447.833</td><td>$98.100</td></tr>
+              <tr><td><strong>G</strong></td><td>$35.128.000</td><td>$2.927.333</td><td>$149.800</td></tr>
+              <tr><td><strong>H</strong></td><td>$53.298.000</td><td>$4.441.500</td><td>$340.000</td></tr>
+              <tr><td><strong>I</strong></td><td>$59.657.000</td><td>$4.971.416</td><td>$627.000</td></tr>
+              <tr><td><strong>J</strong></td><td>$68.318.000</td><td>$5.693.166</td><td>$759.400</td></tr>
+              <tr><td><strong>K</strong></td><td>$82.370.000</td><td>$6.864.166</td><td>$1.050.300</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside>
+        <div class="affiliate-box">
+          <span class="affiliate-badge">Mejor ruta para cobrar Deel, Payoneer, Upwork y PayPal</span>
+          <h2 style="font-size:1.15rem;margin-bottom:0.4rem;">¿Exportás Servicios al Exterior? Cobrá en USD y Retirá en Minutos</h2>
+          <p style="font-size:0.88rem;color:var(--text-secondary);">
+            Recibí transferencias ACH/Wire de EE.UU. y retirálas en pesos o USDT al mejor tipo de cambio en minutos
+          </p>
+          <a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener sponsored" class="cta-btn">
+            Crear cuenta USD gratis en Takenos (Bono de bienvenida)
+          </a>
+        </div>
+
+        <div class="affiliate-box">
+          <span class="affiliate-badge">0% comisión para recibir desde Deel, Wise y Stripe</span>
+          <h3 style="font-size:1.05rem;margin-bottom:0.4rem;">Wallbit (Banco en EE.UU. + Tarjeta Internacional)</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);">
+            Cuenta de inversión y checking en EE.UU. con retiro directo a pesos argentinos al tipo de cambio MEP/CCL
+          </p>
+          <a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener sponsored" class="cta-btn cta-btn-secondary">
+            Abrir cuenta en USD en Wallbit gratis
+          </a>
+        </div>
+
+        <div class="affiliate-box">
+          <span class="affiliate-badge">Recomendado: 0% Impuestos PAIS/Ganancias en Steam y Exterior</span>
+          <h3 style="font-size:1.05rem;margin-bottom:0.4rem;">Pagá Software y Herramientas en USD sin Impuestos</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);">
+            Ahorrá un 22% en ChatGPT, Cursor, Figma, AWS y Adobe pagando con Dólar Cripto desde Belo.
+          </p>
+          <a href="https://belo.app/?ref=TU_CODIGO_BELO" target="_blank" rel="noopener sponsored" class="cta-btn">
+            Pagar con Dólar Cripto en Belo (Ahorrá hasta 22%)
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="faq-section">
+      <h2 style="margin-bottom:1rem;">Preguntas Frecuentes sobre Monotributo y Exportación de Servicios</h2>
+      
+        <article class="faq-item">
+          <h3>¿Cómo saber en qué categoría de Monotributo estoy según mis ingresos mensuales?</h3>
+          <p>Debés anualizar tu facturación multiplicando tu ingreso promedio mensual por 12 (o sumando los últimos 12 meses corridos) y compararlo con los topes vigentes de las categorías A a K de ARCA (ex AFIP).</p>
+        </article>
+        <article class="faq-item">
+          <h3>¿Cómo facturar exportación de servicios trabajando como contractor o freelancer para el exterior?</h3>
+          <p>Quienes exportan servicios al exterior emiten Factura E y pueden cobrar en dólares o convertir sus cobros de Deel, Upwork, Payoneer o Stripe mediante cuentas en EE.UU. como Takenos y Wallbit al tipo de cambio financiero o USDT.</p>
+        </article>
+        <article class="faq-item">
+          <h3>¿Cuándo conviene recategorizarse en el Monotributo?</h3>
+          <p>Las recategorizaciones semestrales se realizan en enero y julio evaluando la facturación acumulada de los últimos 12 meses.</p>
+        </article>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p><strong>DólarAhorro AR</strong> — Calculadoras Financieras, Dólar Tarjeta, Cripto y Freelancers en Tiempo Real.</p>
+      <p style="margin-top:0.5rem;">
+        Herramientas nacionales gratuitas:
+        <a href="/calculadora-aguinaldo-sac.html">Calculadora Aguinaldo SAC</a> ·
+        <a href="/calculadora-alquiler-icl-ipc.html">Calculadora Alquiler IPC e ICL</a> ·
+        <a href="/calculadora-monotributo-categorias.html">Simulador Monotributo</a> ·
+        <a href="/calculadora-plazo-fijo-vs-dolar.html">Plazo Fijo vs. Dólar Cripto</a>
+      </p>
+      <p style="margin-top:0.5rem;font-size:0.78rem;">
+        Los cálculos son orientativos y se actualizan automáticamente con cotizaciones de mercado. No constituyen asesoramiento legal, impositivo ni financiero.
+      </p>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      const usdRate = 1769.64;
+      const categories = [
+        { code: 'A', maxAnnual: 7813000, quotaServ: 32220, quotaProd: 32220 },
+        { code: 'B', maxAnnual: 11447000, quotaServ: 36680, quotaProd: 36680 },
+        { code: 'C', maxAnnual: 16050000, quotaServ: 42950, quotaProd: 41980 },
+        { code: 'D', maxAnnual: 19926000, quotaServ: 55050, quotaProd: 53710 },
+        { code: 'E', maxAnnual: 23439000, quotaServ: 77950, quotaProd: 70430 },
+        { code: 'F', maxAnnual: 29374000, quotaServ: 98100, quotaProd: 84530 },
+        { code: 'G', maxAnnual: 35128000, quotaServ: 149800, quotaProd: 103320 },
+        { code: 'H', maxAnnual: 53298000, quotaServ: 340000, quotaProd: 206800 },
+        { code: 'I', maxAnnual: 59657000, quotaServ: 627000, quotaProd: 309000 },
+        { code: 'J', maxAnnual: 68318000, quotaServ: 759400, quotaProd: 377800 },
+        { code: 'K', maxAnnual: 82370000, quotaServ: 1050300, quotaProd: 456700 }
+      ];
+      const fmtArs = (n) => '$' + Math.round(n).toLocaleString('es-AR') + ' ARS';
+
+      const incomeInput = document.getElementById('incomeMonthlyArs');
+      const actSelect = document.getElementById('activityType');
+
+      function recalc() {
+        const monthly = Math.max(1, Number(incomeInput.value) || 0);
+        const annual = monthly * 12;
+        const isServ = actSelect.value === 'servicios';
+
+        let matched = categories.find((c) => annual <= c.maxAnnual);
+        let exceeded = false;
+        if (!matched) {
+          matched = categories[categories.length - 1];
+          exceeded = true;
+        }
+
+        const quota = isServ ? matched.quotaServ : matched.quotaProd;
+        const burdenPct = (quota / monthly) * 100;
+        const margin = Math.max(0, matched.maxAnnual - annual);
+
+        document.getElementById('catNameOut').textContent = exceeded
+          ? 'Excede Tope Cat. K (Régimen General)'
+          : 'Categoría ' + matched.code;
+        document.getElementById('catQuotaOut').innerHTML =
+          'Cuota mensual total estimada: <strong>' +
+          fmtArs(quota) +
+          '/mes</strong> (representa solo el <strong>' +
+          burdenPct.toFixed(2).replace('.', ',') +
+          '%</strong> de tu ingreso)';
+        document.getElementById('annualArsOut').textContent = fmtArs(annual);
+        document.getElementById('catLimitOut').textContent = fmtArs(matched.maxAnnual);
+        document.getElementById('catMarginOut').textContent = exceeded
+          ? '$0 ARS (Supera el límite máximo)'
+          : fmtArs(margin) + ' / año';
+        document.getElementById('usdMonthlyOut').textContent =
+          (monthly / usdRate).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+          ' USD / mes';
+      }
+
+      incomeInput.addEventListener('input', recalc);
+      actSelect.addEventListener('change', recalc);
+
+      document.querySelectorAll('[data-ars]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          incomeInput.value = btn.getAttribute('data-ars');
+          recalc();
+        });
+      });
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>

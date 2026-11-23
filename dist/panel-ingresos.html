@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Panel Maestro de Ingresos Automatizados (100k a +5M ARS/mes) | DólarAhorro AR</title>
+  <meta name="description" content="Centro de Comando CRO, auditoría de enlaces de afiliado en config/monetization.json, calculadora de proyección de ingresos sin techo e inventario de activos SEO y LATAM.">
+  <meta name="robots" content="noindex, follow">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-input: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #26324d;
+      --accent-green: #10b981;
+      --accent-green-hover: #059669;
+      --accent-green-soft: rgba(16, 185, 129, 0.14);
+      --accent-blue: #3b82f6;
+      --accent-blue-soft: rgba(59, 130, 246, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-red: #ef4444;
+      --accent-red-soft: rgba(239, 68, 68, 0.15);
+      --accent-purple: #8b5cf6;
+      --accent-purple-soft: rgba(139, 92, 246, 0.15);
+      --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #f1f5f9;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f8fafc;
+        --bg-input: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --accent-green: #059669;
+        --accent-green-hover: #047857;
+        --accent-green-soft: rgba(5, 150, 105, 0.1);
+        --accent-blue: #2563eb;
+        --accent-blue-soft: rgba(37, 99, 235, 0.1);
+        --accent-amber: #d97706;
+        --accent-amber-soft: rgba(217, 119, 6, 0.12);
+        --accent-red: #dc2626;
+        --accent-red-soft: rgba(220, 38, 38, 0.1);
+        --accent-purple: #7c3aed;
+        --accent-purple-soft: rgba(124, 58, 237, 0.1);
+        --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-green: #059669;
+      --accent-green-hover: #047857;
+      --accent-green-soft: rgba(5, 150, 105, 0.1);
+      --accent-blue: #2563eb;
+      --accent-blue-soft: rgba(37, 99, 235, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-red: #dc2626;
+      --accent-red-soft: rgba(220, 38, 38, 0.1);
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Topbar & Navigation */
+    .topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-logo:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .theme-toggle {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.38rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 2.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+      background: radial-gradient(circle at top right, var(--accent-green-soft), transparent 55%),
+                  radial-gradient(circle at top left, var(--accent-blue-soft), transparent 50%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 840px;
+    }
+
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .section {
+      padding: 2.25rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .card-highlight {
+      border: 2px solid var(--accent-green);
+      background: linear-gradient(180deg, var(--accent-green-soft) 0%, var(--bg-card) 35%);
+    }
+
+    /* Form Controls & Sliders */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .form-value-badge {
+      font-family: var(--font-mono);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .input-field,
+    .select-field {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+
+    .input-field:focus,
+    .select-field:focus {
+      outline: 2px solid var(--accent-blue);
+      border-color: transparent;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Metric Boxes */
+    .kpi-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      color: var(--accent-green);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+    }
+
+    .badge-warn {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+
+    .badge-info {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+
+    .badge-purple {
+      background: var(--accent-purple-soft);
+      color: var(--accent-purple);
+      border: 1px solid var(--accent-purple);
+    }
+
+    /* Buttons & CTAs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+    }
+
+    .btn-secondary {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-secondary);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-block {
+      display: flex;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.winner-row {
+      background: var(--accent-green-soft);
+    }
+
+    /* Progress bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Preset pills */
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 3rem;
+      padding: 2rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      color: var(--accent-blue);
+      word-break: break-all;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .faq-a {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.75rem 0 1.25rem;
+      }
+      .card {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/index.html" class="brand-logo">
+        <span>⚡ DólarAhorro AR</span>
+        <span class="brand-badge">Autopilot 24/7</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación Principal">
+        <a href="/index.html">🇦🇷 Hub Argentina</a>
+        <a href="/latam/index.html" class="">🌎 Hub LATAM</a>
+        <a href="/latam/dolar-mexico-usdt.html" class="">🇲🇽 México</a>
+        <a href="/latam/dolar-colombia-usdt.html" class="">🇨🇴 Colombia</a>
+        <a href="/latam/dolar-chile-usdt.html" class="">🇨🇱 Chile</a>
+        <a href="/latam/dolar-uruguay-usdt.html" class="">🇺🇾 Uruguay</a>
+        <a href="/panel-ingresos.html" class="active">📊 Panel Ingresos</a>
+      </nav>
+      <button type="button" id="themeToggleBtn" class="theme-toggle" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">🚀 CENTRO DE COMANDO CRO & MONETIZACIÓN SIN TECHO</div>
+      <h1>Panel Maestro de Ingresos Automatizados: De $100.000 a +$5.000.000 ARS/mes</h1>
+      <p>
+        Monitoreá el estado de tus enlaces de afiliado en <code class="code-snippet">config/monetization.json</code>,
+        simulá tus ingresos recurrentes en Pesos Argentinos (ARS) y Dólares (USD) combinando CPA, comisiones vitalicias cripto,
+        ventas de la Planilla Pro y tráfico regional multi-país LATAM.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- SECCIÓN 1: CALCULADORA INTERACTIVA DE PROYECCIÓN DE INGRESOS SIN TECHO -->
+    <section class="section" id="simulador-ingresos">
+      <div class="section-header">
+        <h2 class="section-title">🧮 Calculadora Interactiva de Proyección de Ingresos Sin Techo</h2>
+        <p class="section-subtitle">
+          Ajustá los parámetros de tráfico y conversión o elegí un escenario preconfigurado para calcular el flujo de caja mensual y anual en ARS y USD.
+        </p>
+      </div>
+
+      <div class="preset-group" role="group" aria-label="Escenarios de Escala">
+        <button type="button" class="preset-btn" data-preset="starter">
+          🌱 Fase 1: Meta Base (~$150k - $350k ARS/mes)
+        </button>
+        <button type="button" class="preset-btn active" data-preset="growth">
+          ⚡ Fase 2: Tracción SEO (~$1.5M ARS/mes)
+        </button>
+        <button type="button" class="preset-btn" data-preset="scale">
+          🔥 Fase 3: Autoridad Nacional (+$5.2M ARS/mes)
+        </button>
+        <button type="button" class="preset-btn" data-preset="latam">
+          🌎 Fase 4: Escala Multi-País LATAM (+$18M ARS/mes)
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Controles interactivos -->
+        <div class="card">
+          <h3 style="margin-bottom:1rem;font-size:1.15rem;">⚙️ Parámetros Operativos del Sistema</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="inputDailyVisits">
+              <span>1. Visitas Diarias Totales (Argentina + Hub LATAM)</span>
+              <span class="form-value-badge" id="badgeDailyVisits">1.500 vis/día</span>
+            </label>
+            <input type="range" id="inputDailyVisits" min="100" max="25000" step="50" value="1500">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;">
+              Equivale a <strong id="labelMonthlyVisits">45.000</strong> sesiones mensuales en calculadoras y comparativas.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputAffiliateConv">
+              <span>2. Conversión a Registro de Afiliado (Belo / Takenos / Wallbit / Binance)</span>
+              <span class="form-value-badge" id="badgeAffiliateConv">1.2%</span>
+            </label>
+            <input type="range" id="inputAffiliateConv" min="0.2" max="5.0" step="0.1" value="1.2">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;">
+              CPA promedio ponderado: <strong>$8.50 USD</strong> por cuenta verificada (rango $5 a $12 USD).
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputRecurringPct">
+              <span>3. % Referidos con Comisión Recurrente Vitalicia (RevShare Cripto/Freelance)</span>
+              <span class="form-value-badge" id="badgeRecurringPct">35%</span>
+            </label>
+            <input type="range" id="inputRecurringPct" min="5" max="80" step="5" value="35">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;">
+              Usuarios que operan USDT/P2P o cobran del exterior cada mes (~$2.20 USD/mes de comisión residual por usuario activo acumulado).
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputSheetSales">
+              <span>4. Ventas Mensuales de "Planilla Pro ($3500 ARS)"</span>
+              <span class="form-value-badge" id="badgeSheetSales">35 ventas/mes</span>
+            </label>
+            <input type="range" id="inputSheetSales" min="0" max="500" step="5" value="35">
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;">
+              Precio unitario configurado: <strong>$3.500 ARS</strong> (100% margen neto vía Cafecito/MercadoPago).
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:0.85rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="inputUsdArsRate">
+                <span>Cotización USD/ARS</span>
+              </label>
+              <input type="number" id="inputUsdArsRate" class="input-field" value="1250" min="800" max="10000" step="10">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="inputAdRpmUsd">
+                <span>RPM Ads (USD / 1k vis)</span>
+              </label>
+              <input type="number" id="inputAdRpmUsd" class="input-field" value="2.4" min="0" max="25" step="0.2">
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultados en tiempo real -->
+        <div class="card card-highlight">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+            <h3 style="font-size:1.15rem;">💰 Resultado Proyectado en Tiempo Real</h3>
+            <span class="badge badge-ok" id="goalStatusBadge">🎯 Supera Meta +$1.000.000 ARS/mes</span>
+          </div>
+
+          <div class="grid-2" style="gap:1rem;margin-bottom:1.25rem;">
+            <div class="kpi-box">
+              <div class="kpi-label">Ingreso Mensual (Mes Actual)</div>
+              <div class="kpi-value" id="outMonthlyArs">$0 ARS</div>
+              <div class="kpi-sub">Equivalente a <strong id="outMonthlyUsd">$0 USD</strong> / mes</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Proyección Anual (Efecto Compuesto 12m)</div>
+              <div class="kpi-value" id="outAnnualArs" style="color:var(--accent-blue);">$0 ARS</div>
+              <div class="kpi-sub">Equivalente a <strong id="outAnnualUsd">$0 USD</strong> / año</div>
+            </div>
+          </div>
+
+          <h4 style="font-size:0.9rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-secondary);margin-bottom:0.8rem;">
+            Desglose Mensual por Canal de Monetización
+          </h4>
+
+          <div style="display:grid;gap:0.85rem;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
+                <span>1. Afiliados CPA Directo (<span id="outNewReferrals">0</span> registros/mes)</span>
+                <span id="outCpaBreakdown">$0 ARS ($0 USD)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="barCpa" style="width:45%;"></div></div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
+                <span>2. Comisiones Recurrentes Vitalicias (Base activa mes 6: <span id="outActiveBase">0</span> ref.)</span>
+                <span id="outRevshareBreakdown">$0 ARS ($0 USD)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="barRevshare" style="width:35%;"></div></div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
+                <span>3. Kit Digital Planilla Pro (100% Margen Directo)</span>
+                <span id="outProductBreakdown">$0 ARS ($0 USD)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="barProduct" style="width:12%;"></div></div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;">
+                <span>4. Publicidad Programática & Sponsors (A-Ads / AdSense)</span>
+                <span id="outAdsBreakdown">$0 ARS ($0 USD)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="barAds" style="width:8%;"></div></div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.25rem;padding:0.9rem;background:var(--bg-secondary);border-radius:var(--radius-md);font-size:0.85rem;color:var(--text-secondary);">
+            💡 <strong>Por qué este modelo no tiene techo:</strong> A diferencia de un sitio que solo cobra clics, cada referido que registrás en
+            <strong>Binance, Takenos o Wallbit</strong> en Argentina, México, Colombia, Chile o Uruguay queda vinculado a tu ID y genera comisiones recurrentes cada vez que convierte dólares o USDT.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: AUDITORÍA EN VIVO DE ENLACES DE AFILIADO (config/monetization.json) -->
+    <section class="section" id="estado-afiliados">
+      <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h2 class="section-title">🔗 Estado de Enlaces de Afiliado en <code>config/monetization.json</code></h2>
+          <p class="section-subtitle">
+            Diagnóstico automático de tus 7 canales de cobro. Reemplazá los placeholders <code class="code-snippet">TU_CODIGO_...</code> por tus códigos reales para recibir el 100% de las comisiones.
+          </p>
+        </div>
+        <div>
+          <span class="badge badge-info" style="font-size:0.9rem;padding:0.45rem 0.9rem;">
+            ⚙️ Canales Personalizados: 0 de 7
+          </span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Programa de Afiliado / Canal</th>
+                <th>Estado en monetization.json</th>
+                <th>URL / ID Configurado Actualmente</th>
+                <th>CPA / Comisión Estimada</th>
+                <th>Enlace Directo de Registro</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td>
+            <strong>Belo (Tarjeta Mastercard Cripto)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Tarjeta Cripto / Compras & Gaming • 🇦🇷 Argentina + Cobros Internacionales</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">https://belo.app/?ref=TU_CODIGO_BELO</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$5 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">CPA por registro + volumen tarjeta cripto</div>
+          </td>
+          <td>
+            <a href="https://belo.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Abrir Belo App → Perfil → Invitar Amigos
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Lemon Cash (Visa Internacional Cripto)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Tarjeta Visa Cripto / Cashback BTC • 🇦🇷 Argentina + LATAM</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">https://lemon.me/?ref=TU_CODIGO_LEMON</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$5 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">CPA / Bono por referido verificado</div>
+          </td>
+          <td>
+            <a href="https://lemon.me/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Abrir Lemon App → Referidos ($lemon_tag)
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Takenos (Cuenta USD en EE.UU. + Retiro Cripto/ARS)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Cobros Freelance (Deel, Payoneer, PayPal, Upwork) • 🌎 Global LATAM (AR, MX, CO, CL, UY)</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">https://takenos.com/?ref=TU_CODIGO_TAKENOS</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$10 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">CPA $10 USD + Revenue Share por volumen retirado</div>
+          </td>
+          <td>
+            <a href="https://takenos.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Portal Takenos → Referidos / Creators Program
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Wallbit (Banco en EE.UU. + Tarjeta Internacional)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Checking USD en EE.UU. para Contractors • 🌎 Global LATAM (AR, MX, CO, CL, UY)</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">https://wallbit.io/?ref=TU_CODIGO_WALLBIT</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$10 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">CPA $10 USD por cuenta activa con primer depósito</div>
+          </td>
+          <td>
+            <a href="https://wallbit.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Dashboard Wallbit → Invitar y Ganar en USD
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Binance Argentina (P2P y Rendimientos USDT)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Exchange Cripto #1 Mundial (P2P Sin Comisión) • 🌎 Global (México, Colombia, Chile, Uruguay, Argentina)</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">https://accounts.binance.com/register?ref=TU_ID_BINANCE</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$12 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">20% a 50% de Comisión Vitalicia (RevShare) en cada trade</div>
+          </td>
+          <td>
+            <a href="https://www.binance.com/es-AR/activity/referral" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Binance Referral Pro / Affiliate Portal
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Producto Digital Propio (Planilla Pro Automatizada: Control de Dólar, Tarjetas, Monotributo y Billeteras 2026)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Venta Directa 100% Margen ($3500 ARS) • 🇦🇷 Argentina (MercadoPago) / 🌎 Global</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">https://cafecito.app/tu_usuario_cafecito</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$3 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">100% Ingreso Directo en tu MercadoPago / Cafecito</div>
+          </td>
+          <td>
+            <a href="https://cafecito.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Crear cuenta en Cafecito.app y vincular MercadoPago
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Red Publicitaria (A-Ads / Google AdSense)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">Monetización por Impresiones (CPM Automático) • 🌎 Tráfico Global 100% Países</div>
+          </td>
+          <td><span class="badge badge-warn">⚠️ Placeholder detectado (Personalizar)</span></td>
+          <td><span class="code-snippet">TU_ID_AADS / ca-pub-XXXXXXXXXXXXXXXX</span></td>
+          <td>
+            <strong style="color:var(--accent-green);">~$2.5 USD</strong>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Pago automático en USDT/BTC (A-Ads) o USD (AdSense)</div>
+          </td>
+          <td>
+            <a href="https://aads.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.45rem 0.75rem;font-size:0.8rem;">
+              🔗 Registrar sitio en A-Ads.com (Sin KYC, retiro cripto)
+            </a>
+          </td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GENERADOR RÁPIDO DE CONFIG/MONETIZATION.JSON -->
+      <div class="card" style="margin-top:1.5rem;">
+        <h3 style="font-size:1.15rem;margin-bottom:0.4rem;">🛠️ Personalizador Rápido de <code>config/monetization.json</code></h3>
+        <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.1rem;">
+          Ingresá tus códigos o enlaces de referido reales acá abajo para generar instantáneamente tu archivo <code class="code-snippet">config/monetization.json</code> listo para copiar y pegar.
+        </p>
+
+        <div class="grid-3" style="margin-bottom:1rem;">
+          <div>
+            <label class="form-label" for="cfgBelo">URL Referido Belo</label>
+            <input type="text" id="cfgBelo" class="input-field" value="https://belo.app/?ref=TU_CODIGO_BELO">
+          </div>
+          <div>
+            <label class="form-label" for="cfgLemon">URL Referido Lemon Cash</label>
+            <input type="text" id="cfgLemon" class="input-field" value="https://lemon.me/?ref=TU_CODIGO_LEMON">
+          </div>
+          <div>
+            <label class="form-label" for="cfgTakenos">URL Referido Takenos (Global LATAM)</label>
+            <input type="text" id="cfgTakenos" class="input-field" value="https://takenos.com/?ref=TU_CODIGO_TAKENOS">
+          </div>
+          <div>
+            <label class="form-label" for="cfgWallbit">URL Referido Wallbit (Global LATAM)</label>
+            <input type="text" id="cfgWallbit" class="input-field" value="https://wallbit.io/?ref=TU_CODIGO_WALLBIT">
+          </div>
+          <div>
+            <label class="form-label" for="cfgBinance">URL Referido Binance (20%-50% Vitalicio)</label>
+            <input type="text" id="cfgBinance" class="input-field" value="https://accounts.binance.com/register?ref=TU_ID_BINANCE">
+          </div>
+          <div>
+            <label class="form-label" for="cfgCafecito">URL Checkout Planilla Pro (Cafecito/MP)</label>
+            <input type="text" id="cfgCafecito" class="input-field" value="https://cafecito.app/tu_usuario_cafecito">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="btnGenerateConfigJson" class="btn btn-primary">
+            📋 Generar y Copiar JSON Actualizado
+          </button>
+          <span id="copyConfigFeedback" style="font-size:0.88rem;color:var(--accent-green);font-weight:700;"></span>
+        </div>
+        <pre id="configJsonPreview" style="display:none;margin-top:1rem;padding:1rem;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-md);overflow-x:auto;font-family:var(--font-mono);font-size:0.8rem;"></pre>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: INVENTARIO COMPLETO DE ACTIVOS AUTOMATIZADOS DEL SISTEMA -->
+    <section class="section" id="inventario-activos">
+      <div class="section-header">
+        <h2 class="section-title">📦 Inventario Completo de Activos Automatizados del Sistema</h2>
+        <p class="section-subtitle">
+          Arquitectura 100% estática, sin costo de servidor ($0/mes) y auto-actualizable mediante GitHub Actions cada 4 horas.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">1. Motor SEO Programático</span>
+          <h3 style="font-size:1.1rem;margin-bottom:0.45rem;">Landing Pages de Alta Intención Comercial</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+            Páginas optimizadas para búsquedas transaccionales de alto CPA: Dólar Steam, Netflix, Spotify, Airbnb, Amazon, Deel, Payoneer, PayPal, Upwork y tarjetas cripto.
+          </p>
+          <a href="/index.html" class="btn btn-outline btn-block">Explorar Hub SEO Nacional →</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-ok" style="margin-bottom:0.65rem;">2. Calculadoras Nacionales en Vivo</span>
+          <h3 style="font-size:1.1rem;margin-bottom:0.45rem;">Comparadores Dólar Tarjeta vs MEP vs Cripto</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+            Calculadoras interactivas que demuestran el ahorro exacto en pesos al pagar con Belo/Lemon o retirar con Takenos/Wallbit en lugar de bancos tradicionales.
+          </p>
+          <a href="/index.html#calculadoras" class="btn btn-outline btn-block">Abrir Calculadoras Argentina →</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-purple" style="margin-bottom:0.65rem;">3. Kit Digital Pro + Lead Magnet</span>
+          <h3 style="font-size:1.1rem;margin-bottom:0.45rem;">Planilla Pro Automatizada ($3.500 ARS)</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+            Embudo de producto propio con descarga gratuita de muestra CSV y checkout directo para monetizar visitantes sin depender de terceros.
+          </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="/descargas/planilla-control-financiero-base.csv" class="btn btn-outline" style="flex:1;font-size:0.82rem;">⬇️ Muestra CSV</a>
+            <a href="https://cafecito.app/tu_usuario_cafecito" target="_blank" rel="noopener sponsored" class="btn btn-primary" style="flex:1;font-size:0.82rem;">💳 Checkout Pro</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn" style="margin-bottom:0.65rem;">4. Sindicación RSS & Sitemap XML</span>
+          <h3 style="font-size:1.1rem;margin-bottom:0.45rem;">Indexación y Distribución Automática</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+            Feed RSS 2.0 y Sitemap XML generados en cada build para indexación rápida en Google Search Console y lectores de noticias financieras.
+          </p>
+          <div style="display:flex;gap:0.5rem;">
+            <a href="/rss.xml" class="btn btn-outline" style="flex:1;font-size:0.82rem;">📡 Feed RSS</a>
+            <a href="/sitemap.xml" class="btn btn-outline" style="flex:1;font-size:0.82rem;">🗺️ Sitemap.xml</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">5. API JSON de Cotizaciones</span>
+          <h3 style="font-size:1.1rem;margin-bottom:0.45rem;">Endpoint Abierto para Widgets y Sheets</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+            Datos estructurados en JSON actualizados automáticamente con Dólar Oficial, Blue, MEP, CCL, Tarjeta y Cripto para consumo externo.
+          </p>
+          <a href="/api/cotizaciones.json" class="btn btn-outline btn-block">Ver Endpoint JSON →</a>
+        </div>
+
+        <div class="card card-highlight">
+          <span class="badge badge-ok" style="margin-bottom:0.65rem;">6. Expansión Multi-País LATAM</span>
+          <h3 style="font-size:1.1rem;margin-bottom:0.45rem;">México, Colombia, Chile y Uruguay (5x Mercado)</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+            5 páginas regionales para capturar tráfico de +230 millones de habitantes en LATAM usando los mismos links globales de Binance, Takenos y Wallbit.
+          </p>
+          <a href="/latam/index.html" class="btn btn-primary btn-block">🌎 Abrir Hub Regional LATAM →</a>
+        </div>
+      </div>
+
+      <!-- Enlaces directos a las 5 páginas LATAM -->
+      <div class="card" style="margin-top:1.25rem;">
+        <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">🌎 Mapa Directo de Calculadoras Internacionales LATAM Generadas:</h3>
+        <div class="grid-4">
+          <a href="/latam/index.html" class="btn btn-outline">🌎 Hub Regional LATAM</a>
+          <a href="/latam/dolar-mexico-usdt.html" class="btn btn-outline">🇲🇽 Dólar a MXN (México)</a>
+          <a href="/latam/dolar-colombia-usdt.html" class="btn btn-outline">🇨🇴 Dólar a COP (Colombia)</a>
+          <a href="/latam/dolar-chile-usdt.html" class="btn btn-outline">🇨🇱 Dólar a CLP (Chile)</a>
+          <a href="/latam/dolar-uruguay-usdt.html" class="btn btn-outline">🇺🇾 Dólar a UYU (Uruguay)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <strong>DólarAhorro AR</strong> — Sistema Autopilot de Monetización Financiera & Expansión LATAM.
+      </div>
+      <div>
+        <a href="/index.html">Inicio</a> •
+        <a href="/latam/index.html">Hub LATAM</a> •
+        <a href="/sitemap.xml">Sitemap</a> •
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    
+    (function() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      const root = document.documentElement;
+      const saved = localStorage.getItem('fa_theme');
+      if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+      }
+      btn.addEventListener('click', function() {
+        const current = root.getAttribute('data-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = current ? current === 'dark' : systemDark;
+        const next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('fa_theme', next);
+      });
+    })();
+  
+
+    (function() {
+      const baseConfig = {"siteName":"DólarAhorro AR","siteUrl":"https://dolarahorro-ar.pages.dev","brandTagline":"Calculadoras Financieras, Dólar Tarjeta, Cripto y Freelancers en Tiempo Real","affiliates":{"cryptoCardPrimary":{"name":"Belo (Tarjeta Mastercard Cripto)","slug":"belo","badge":"Recomendado: 0% Impuestos PAIS/Ganancias en Steam y Exterior","ctaText":"Pagar con Dólar Cripto en Belo (Ahorrá hasta 22%)","bonusText":"Registrate gratis y comprá Gift Cards o pagá en USD al tipo de cambio cripto sin recargos bancarios","url":"https://belo.app/?ref=TU_CODIGO_BELO","estimatedCpaUsd":5},"cryptoCardSecondary":{"name":"Lemon Cash (Visa Internacional Cripto)","slug":"lemon","badge":"Cashback en Bitcoin en cada compra","ctaText":"Abrir cuenta gratis en Lemon (+Cashback en BTC)","bonusText":"Recibí hasta 2% de cashback en Bitcoin y operá dólar cripto 24/7 al instante","url":"https://lemon.me/?ref=TU_CODIGO_LEMON","estimatedCpaUsd":5},"freelancePrimary":{"name":"Takenos (Cuenta USD en EE.UU. + Retiro Cripto/ARS)","slug":"takenos","badge":"Mejor ruta para cobrar Deel, Payoneer, Upwork y PayPal","ctaText":"Crear cuenta USD gratis en Takenos (Bono de bienvenida)","bonusText":"Recibí transferencias ACH/Wire de EE.UU. y retirálas en pesos o USDT al mejor tipo de cambio en minutos","url":"https://takenos.com/?ref=TU_CODIGO_TAKENOS","estimatedCpaUsd":10},"freelanceSecondary":{"name":"Wallbit (Banco en EE.UU. + Tarjeta Internacional)","slug":"wallbit","badge":"0% comisión para recibir desde Deel, Wise y Stripe","ctaText":"Abrir cuenta en USD en Wallbit gratis","bonusText":"Cuenta de inversión y checking en EE.UU. con retiro directo a pesos argentinos al tipo de cambio MEP/CCL","url":"https://wallbit.io/?ref=TU_CODIGO_WALLBIT","estimatedCpaUsd":10},"exchangePrimary":{"name":"Binance Argentina (P2P y Rendimientos USDT)","slug":"binance","badge":"Mayor liquidez mundial y hasta 12% anual en USDT","ctaText":"Comprar USDT sin comisión bancaria en Binance (Descuento 20% vitalicio)","bonusText":"Ganá rendimientos diarios en dólares digitales (USDT Simple Earn) y operá P2P al mejor precio del mercado","url":"https://accounts.binance.com/register?ref=TU_ID_BINANCE","estimatedCpaUsd":12}},"digitalProduct":{"title":"Planilla Pro Automatizada: Control de Dólar, Tarjetas, Monotributo y Billeteras 2026","description":"Plantilla lista para Google Sheets & Excel con conexión automática a cotizaciones del dólar, simulador de licuación de gastos en cuotas y calculadora de rendimiento real contra inflación.","priceArs":3500,"ctaText":"Descargar Planilla Pro Completa ($3.500 ARS - Entrega Instantánea)","checkoutUrl":"https://cafecito.app/tu_usuario_cafecito","freePreviewUrl":"/descargas/planilla-control-financiero-base.csv"},"adNetwork":{"enabled":true,"provider":"A-Ads / Google AdSense","aadsUnitId":"TU_ID_AADS","adsenseClientId":"ca-pub-XXXXXXXXXXXXXXXX","sponsorBannerHtml":"💡 <strong>Tip Automatizado:</strong> Si pagás servicios en USD con tarjeta bancaria tradicional pagás recargos e impuestos. Usando <strong>Dólar MEP o Dólar Cripto</strong> ahorrás entre un <strong>15% y 25%</strong> en el acto."}};
+      const sheetPriceArs = Number((baseConfig.digitalProduct && baseConfig.digitalProduct.priceArs) || 3500);
+      const weightedCpaUsd = 8.5;
+      const monthlyRevsharePerActiveUserUsd = 2.2;
+
+      const elDailyVisits = document.getElementById('inputDailyVisits');
+      const elAffiliateConv = document.getElementById('inputAffiliateConv');
+      const elRecurringPct = document.getElementById('inputRecurringPct');
+      const elSheetSales = document.getElementById('inputSheetSales');
+      const elUsdArsRate = document.getElementById('inputUsdArsRate');
+      const elAdRpmUsd = document.getElementById('inputAdRpmUsd');
+
+      const fmtArs = (n) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+      const fmtUsd = (n) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+      const fmtInt = (n) => new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(n);
+
+      function recalculate() {
+        const dailyVisits = Number(elDailyVisits.value) || 0;
+        const monthlyVisits = dailyVisits * 30;
+        const convRate = (Number(elAffiliateConv.value) || 0) / 100;
+        const recurringPct = (Number(elRecurringPct.value) || 0) / 100;
+        const sheetSales = Number(elSheetSales.value) || 0;
+        const usdArs = Number(elUsdArsRate.value) || 1250;
+        const adRpmUsd = Number(elAdRpmUsd.value) || 0;
+
+        document.getElementById('badgeDailyVisits').textContent = fmtInt(dailyVisits) + ' vis/día';
+        document.getElementById('labelMonthlyVisits').textContent = fmtInt(monthlyVisits);
+        document.getElementById('badgeAffiliateConv').textContent = Number(elAffiliateConv.value).toFixed(1) + '%';
+        document.getElementById('badgeRecurringPct').textContent = Math.round(recurringPct * 100) + '%';
+        document.getElementById('badgeSheetSales').textContent = fmtInt(sheetSales) + ' ventas/mes';
+
+        // 1. CPA directo del mes
+        const highIntentVisitors = monthlyVisits * 0.42;
+        const newReferralsMonth = Math.round(highIntentVisitors * convRate);
+        const cpaUsd = newReferralsMonth * weightedCpaUsd;
+        const cpaArs = cpaUsd * usdArs;
+
+        // 2. Comisiones recurrentes vitalicias (base acumulada promedio en mes 6)
+        const activeRecurringPerMonth = newReferralsMonth * recurringPct;
+        const accumulatedActiveMonth6 = Math.round(activeRecurringPerMonth * 6);
+        const revshareUsd = accumulatedActiveMonth6 * monthlyRevsharePerActiveUserUsd;
+        const revshareArs = revshareUsd * usdArs;
+
+        // 3. Ventas Planilla Pro
+        const productArs = sheetSales * sheetPriceArs;
+        const productUsd = productArs / usdArs;
+
+        // 4. Display Ads
+        const adsUsd = (monthlyVisits / 1000) * adRpmUsd;
+        const adsArs = adsUsd * usdArs;
+
+        const totalMonthlyArs = cpaArs + revshareArs + productArs + adsArs;
+        const totalMonthlyUsd = cpaUsd + revshareUsd + productUsd + adsUsd;
+
+        // Proyección anual (considerando acumulación progresiva mes 1 a mes 12 de referidos vitalicios)
+        let annualRevshareUsd = 0;
+        for (let m = 1; m <= 12; m++) {
+          annualRevshareUsd += (activeRecurringPerMonth * m) * monthlyRevsharePerActiveUserUsd;
+        }
+        const totalAnnualUsd = (cpaUsd * 12) + annualRevshareUsd + (productUsd * 12) + (adsUsd * 12);
+        const totalAnnualArs = totalAnnualUsd * usdArs;
+
+        document.getElementById('outMonthlyArs').textContent = fmtArs(totalMonthlyArs);
+        document.getElementById('outMonthlyUsd').textContent = fmtUsd(totalMonthlyUsd);
+        document.getElementById('outAnnualArs').textContent = fmtArs(totalAnnualArs);
+        document.getElementById('outAnnualUsd').textContent = fmtUsd(totalAnnualUsd);
+
+        document.getElementById('outNewReferrals').textContent = fmtInt(newReferralsMonth);
+        document.getElementById('outActiveBase').textContent = fmtInt(accumulatedActiveMonth6);
+
+        document.getElementById('outCpaBreakdown').textContent = fmtArs(cpaArs) + ' (' + fmtUsd(cpaUsd) + ')';
+        document.getElementById('outRevshareBreakdown').textContent = fmtArs(revshareArs) + ' (' + fmtUsd(revshareUsd) + ')';
+        document.getElementById('outProductBreakdown').textContent = fmtArs(productArs) + ' (' + fmtUsd(productUsd) + ')';
+        document.getElementById('outAdsBreakdown').textContent = fmtArs(adsArs) + ' (' + fmtUsd(adsUsd) + ')';
+
+        const safeTotal = Math.max(totalMonthlyArs, 1);
+        document.getElementById('barCpa').style.width = Math.min(100, Math.round((cpaArs / safeTotal) * 100)) + '%';
+        document.getElementById('barRevshare').style.width = Math.min(100, Math.round((revshareArs / safeTotal) * 100)) + '%';
+        document.getElementById('barProduct').style.width = Math.min(100, Math.round((productArs / safeTotal) * 100)) + '%';
+        document.getElementById('barAds').style.width = Math.min(100, Math.round((adsArs / safeTotal) * 100)) + '%';
+
+        const badge = document.getElementById('goalStatusBadge');
+        if (totalMonthlyArs >= 5000000) {
+          badge.className = 'badge badge-ok';
+          badge.textContent = '🚀 Nivel Escala Sin Techo: +' + fmtArs(totalMonthlyArs) + '/mes';
+        } else if (totalMonthlyArs >= 1000000) {
+          badge.className = 'badge badge-ok';
+          badge.textContent = '🎯 Meta +$1M ARS Superada';
+        } else if (totalMonthlyArs >= 100000) {
+          badge.className = 'badge badge-info';
+          badge.textContent = '✅ Rango Meta Inicial ($100k - $1M ARS)';
+        } else {
+          badge.className = 'badge badge-warn';
+          badge.textContent = '🌱 Fase Inicial en Crecimiento';
+        }
+      }
+
+      const presets = {
+        starter: { visits: 350, conv: 0.9, recurring: 25, sheets: 10 },
+        growth:  { visits: 1500, conv: 1.2, recurring: 35, sheets: 35 },
+        scale:   { visits: 4800, conv: 1.5, recurring: 45, sheets: 95 },
+        latam:   { visits: 15000, conv: 1.6, recurring: 50, sheets: 220 }
+      };
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = presets[btn.getAttribute('data-preset')];
+          if (!p) return;
+          elDailyVisits.value = p.visits;
+          elAffiliateConv.value = p.conv;
+          elRecurringPct.value = p.recurring;
+          elSheetSales.value = p.sheets;
+          recalculate();
+        });
+      });
+
+      [elDailyVisits, elAffiliateConv, elRecurringPct, elSheetSales, elUsdArsRate, elAdRpmUsd].forEach((el) => {
+        el.addEventListener('input', recalculate);
+      });
+
+      // Intentar actualizar cotización USD/ARS en vivo desde DolarApi
+      fetch('https://dolarapi.com/v1/dolares/cripto')
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => {
+          if (data && data.venta && Number(data.venta) > 500) {
+            elUsdArsRate.value = Math.round(Number(data.venta));
+            recalculate();
+          }
+        })
+        .catch(() => {});
+
+      recalculate();
+
+      // Generador interactivo de config/monetization.json
+      const btnGen = document.getElementById('btnGenerateConfigJson');
+      const preview = document.getElementById('configJsonPreview');
+      const feedback = document.getElementById('copyConfigFeedback');
+      if (btnGen) {
+        btnGen.addEventListener('click', () => {
+          const updated = JSON.parse(JSON.stringify(baseConfig));
+          updated.affiliates.cryptoCardPrimary.url = document.getElementById('cfgBelo').value.trim();
+          updated.affiliates.cryptoCardSecondary.url = document.getElementById('cfgLemon').value.trim();
+          updated.affiliates.freelancePrimary.url = document.getElementById('cfgTakenos').value.trim();
+          updated.affiliates.freelanceSecondary.url = document.getElementById('cfgWallbit').value.trim();
+          updated.affiliates.exchangePrimary.url = document.getElementById('cfgBinance').value.trim();
+          updated.digitalProduct.checkoutUrl = document.getElementById('cfgCafecito').value.trim();
+
+          const jsonString = JSON.stringify(updated, null, 2);
+          preview.style.display = 'block';
+          preview.textContent = jsonString;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(jsonString).then(() => {
+              feedback.textContent = '✅ ¡JSON copiado al portapapeles! Pegalo en config/monetization.json';
+            });
+          } else {
+            feedback.textContent = '✅ JSON generado abajo. Copialo y pegalo en config/monetization.json';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

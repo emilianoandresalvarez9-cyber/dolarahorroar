@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kit Financiero Pro Argentina 2026: Planilla Automatizada de Dólar, Tarjetas, Freelancers y Monotributo | DólarAhorro AR</title>
+  <meta name="description" content="Plantilla lista para Google Sheets & Excel con conexión automática a cotizaciones del dólar, simulador de licuación de gastos en cuotas y calculadora de rendimiento real contra inflación. Calculá cuánto dinero perdés al año en impuestos de tarjeta y descargá gratis las plantillas de muestra y la guía de ahorro impositivo.">
+  <link rel="canonical" href="https://dolarahorro-ar.pages.dev/kit-financiero-pro.html">
+  <meta property="og:title" content="Kit Financiero Pro Argentina 2026: Planilla Automatizada de Dólar, Tarjetas y Monotributo">
+  <meta property="og:description" content="Calculadora interactiva de ahorro anual + Planilla automatizada para Google Sheets y Excel ($3500 ARS). Incluye descarga gratuita de muestra.">
+  <meta property="og:url" content="https://dolarahorro-ar.pages.dev/kit-financiero-pro.html">
+  <meta property="og:type" content="product">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Product","name":"Kit Financiero Pro Argentina 2026: Planilla Automatizada de Dólar, Tarjetas, Freelancers y Monotributo","description":"Plantilla lista para Google Sheets & Excel con conexión automática a cotizaciones del dólar, simulador de licuación de gastos en cuotas y calculadora de rendimiento real contra inflación.","brand":{"@type":"Brand","name":"DólarAhorro AR"},"offers":{"@type":"Offer","url":"https://cafecito.app/tu_usuario_cafecito","priceCurrency":"ARS","price":"3500","availability":"https://schema.org/InStock"}}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-elevated: #1e293b;
+      --surface-highlight: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+      --border: #283548;
+      --card-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-elevated: #f1f5f9;
+        --surface-highlight: #ecfdf5;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --primary: #059669;
+        --primary-hover: #047857;
+        --accent: #0284c7;
+        --warning: #d97706;
+        --danger: #e11d48;
+        --border: #e2e8f0;
+        --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 0.65rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.5);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #082f49;
+    }
+    .btn-outline {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-lg {
+      padding: 1rem 1.85rem;
+      font-size: 1.08rem;
+    }
+    .sponsor-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.65rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      max-width: 920px;
+      margin: 0 auto 1.2rem;
+      font-weight: 900;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 2rem;
+    }
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+    .price-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.15rem 0.55rem;
+      border-radius: 0.4rem;
+      font-size: 0.88rem;
+    }
+    .section {
+      padding: 2.75rem 0;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 2.25rem;
+    }
+    .section-header h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      margin-bottom: 0.65rem;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+    }
+    .input-group {
+      margin-bottom: 1.35rem;
+    }
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 0.45rem;
+    }
+    .input-val-badge {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 125px;
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .results-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .loss-banner {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid var(--danger);
+      border-radius: 0.85rem;
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .loss-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--danger);
+      letter-spacing: 0.04em;
+    }
+    .loss-amount {
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+      font-weight: 900;
+      color: var(--danger);
+      margin: 0.25rem 0;
+    }
+    .loss-usd {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0.95rem;
+      background: var(--surface);
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .breakdown-item strong {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .roi-callout {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--primary);
+      border-radius: 0.75rem;
+      padding: 0.95rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
+      text-align: center;
+    }
+    /* Interactive Tabs for 4 Sheets Preview */
+    .tabs-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      padding: 0.75rem 1.2rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .sheet-preview {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+    .sheet-preview.active {
+      display: block;
+    }
+    .sheet-toolbar {
+      background: var(--surface-elevated);
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .formula-bar {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg);
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.82rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      padding: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-elevated);
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .positive { color: var(--primary); font-weight: 700; }
+    .negative { color: var(--danger); font-weight: 700; }
+    .lead-magnet-box {
+      background: linear-gradient(145deg, var(--surface), var(--surface-elevated));
+      border: 2px solid var(--primary);
+      border-radius: 1.35rem;
+      padding: 2.25rem;
+      box-shadow: var(--card-shadow);
+    }
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .download-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .download-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+    .download-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .affiliates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+    .aff-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .aff-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .aff-card h4 { font-size: 1.08rem; }
+    .aff-card p { font-size: 0.87rem; color: var(--text-muted); }
+    .pricing-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 1.25rem;
+      padding: 2.25rem;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+    .feature-checklist {
+      text-align: left;
+      max-width: 560px;
+      margin: 1.5rem auto;
+      display: grid;
+      gap: 0.65rem;
+      list-style: none;
+    }
+    .feature-checklist li::before {
+      content: "✅ ";
+      margin-right: 0.4rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="sponsor-banner">💡 <strong>Tip Automatizado:</strong> Si pagás servicios en USD con tarjeta bancaria tradicional pagás recargos e impuestos. Usando <strong>Dólar MEP o Dólar Cripto</strong> ahorrás entre un <strong>15% y 25%</strong> en el acto.</div>
+
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="logo">⚡ DólarAhorro AR <span>PRO 2026</span></a>
+      <div class="nav-links">
+        <a href="#calculadora-perdida">Calculadora de Pérdida</a>
+        <a href="#vista-previa">Las 4 Hojas</a>
+        <a href="#descarga-gratis">Descarga Gratis (CSV + Guía)</a>
+        <a href="/descargas/guia-ahorro-impositivo-2026.html">Guía 7 Atajos</a>
+        <a href="/marketing/centro-distribucion.html">Centro Viral</a>
+        <a href="https://cafecito.app/tu_usuario_cafecito" target="_blank" rel="noopener" class="btn btn-primary">Comprar Kit Pro ($3500 ARS)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">📊 Google Sheets & Excel • Conectado a Cotizaciones en Vivo 2026</div>
+      <h1>Kit Financiero Pro Argentina 2026: Planilla Automatizada de Dólar, Tarjetas, Freelancers y Monotributo</h1>
+      <p class="hero-sub">
+        Dejá de perder cientos de miles de pesos al año por pagar impuestos de tarjeta evitables, liquidar mal tus cobros del exterior o tener dólares y pesos sin rendir. Todo tu sistema financiero argentino automatizado en un solo lugar.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://cafecito.app/tu_usuario_cafecito" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          🚀 Descargar Planilla Pro Completa ($3.500 ARS - Entrega Instantánea)
+        </a>
+        <a href="#descarga-gratis" class="btn btn-outline btn-lg">
+          🎁 Descargar Muestra Gratis + Guía de 7 Atajos
+        </a>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        ⚡ Acceso instantáneo tras el pago en Cafecito / Gumroad • Compatible con Google Sheets, Excel y LibreOffice • Sin suscripción mensual
+      </p>
+    </section>
+
+    <!-- 1. INTERACTIVE LOSS & YIELD CALCULATOR -->
+    <section id="calculadora-perdida" class="section">
+      <div class="section-header">
+        <h2>Calculadora Interactiva: ¿Cuánto Dinero Perdés al Año por Impuestos y Rendimientos No Optimizados?</h2>
+        <p>Ajustá los deslizadores con tus números reales. Mirá cuánto te cuesta hoy no optimizar tus pagos con tarjeta, tus cobros en dólares y tu liquidez.</p>
+      </div>
+
+      <div class="calc-grid">
+        <div class="inputs-panel">
+          <div class="input-group">
+            <label for="gastoUsdRange">
+              <span>1. Gastos mensuales en USD (Netflix, Steam, IA, Cloud, Viajes)</span>
+              <span class="input-val-badge" id="gastoUsdLabel">USD 120 / mes</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="gastoUsdRange" min="10" max="1500" step="10" value="120">
+              <input type="number" id="gastoUsdNum" min="0" max="10000" step="10" value="120" aria-label="Gasto mensual en USD">
+            </div>
+            <small style="color: var(--text-muted);">Ahorrás $310.36 ARS por cada dólar pagando con Dólar Cripto ($1769.64) en vez de Dólar Tarjeta ($2080).</small>
+          </div>
+
+          <div class="input-group">
+            <label for="cobroExtRange">
+              <span>2. Cobros mensuales del exterior / Freelance (Deel, PayPal, Upwork)</span>
+              <span class="input-val-badge" id="cobroExtLabel">USD 1.500 / mes</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="cobroExtRange" min="0" max="8000" step="100" value="1500">
+              <input type="number" id="cobroExtNum" min="0" max="50000" step="100" value="1500" aria-label="Cobros mensuales del exterior en USD">
+            </div>
+            <small style="color: var(--text-muted);">Comparando comisiones altas/cuevas (~6%) vs ruta directa ACH Takenos/Wallbit (~1%).</small>
+          </div>
+
+          <div class="input-group">
+            <label for="pesosIdleRange">
+              <span>3. Saldo promedio en Pesos sin invertir en cuenta bancaria (ARS)</span>
+              <span class="input-val-badge" id="pesosIdleLabel">$850.000 ARS</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="pesosIdleRange" min="0" max="5000000" step="50000" value="850000">
+              <input type="number" id="pesosIdleNum" min="0" max="50000000" step="50000" value="850000" aria-label="Saldo en pesos sin invertir">
+            </div>
+            <small style="color: var(--text-muted);">Costo de oportunidad anual por dejar pesos al 0% en vez de FCI / Lecaps (~34% TNA).</small>
+          </div>
+
+          <div class="input-group">
+            <label for="usdIdleRange">
+              <span>4. Ahorros en Dólares parados al 0% en banco o colchón (USD)</span>
+              <span class="input-val-badge" id="usdIdleLabel">USD 3.000</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="usdIdleRange" min="0" max="25000" step="250" value="3000">
+              <input type="number" id="usdIdleNum" min="0" max="200000" step="250" value="3000" aria-label="Ahorros en dólares sin invertir">
+            </div>
+            <small style="color: var(--text-muted);">Rendimiento perdido por no colocar USDT en Simple Earn flexible (~10.5% APY en Binance).</small>
+          </div>
+        </div>
+
+        <div class="results-panel">
+          <div>
+            <div class="loss-banner">
+              <div class="loss-label">⚠️ Dinero que estás perdiendo / dejando de ganar al año</div>
+              <div class="loss-amount" id="totalLossArs">$0 ARS / año</div>
+              <div class="loss-usd" id="totalLossUsd">Equivalente a USD 0 al año (USD 0 por mes)</div>
+            </div>
+
+            <div class="breakdown-list">
+              <div class="breakdown-item">
+                <span>💳 Ahorro anual pagando con Dólar Cripto (<a href="https://belo.app/?ref=TU_CODIGO_BELO" target="_blank" rel="noopener" style="color:var(--accent);">Belo</a> / <a href="https://lemon.me/?ref=TU_CODIGO_LEMON" target="_blank" rel="noopener" style="color:var(--accent);">Lemon</a>):</span>
+                <strong id="saveCardArs">$0 ARS</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>🌎 Ahorro anual cobrando del exterior vía <a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener" style="color:var(--accent);">Takenos</a> / <a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener" style="color:var(--accent);">Wallbit</a>:</span>
+                <strong id="saveFreelanceArs">$0 ARS</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>📈 Rendimiento anual por liquidez ARS + Staking USDT en <a href="https://accounts.binance.com/register?ref=TU_ID_BINANCE" target="_blank" rel="noopener" style="color:var(--accent);">Binance</a>:</span>
+                <strong id="saveYieldArs">$0 ARS</strong>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="roi-callout" id="roiMessage">
+              💡 <strong>El Kit Financiero Pro cuesta solo $3.500 ARS</strong>: recuperás la inversión en menos de 24 horas aplicando la Hoja 1.
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <a href="https://cafecito.app/tu_usuario_cafecito" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1;">
+                Comprar Kit Pro Completo ($3500 ARS)
+              </a>
+              <a href="#descarga-gratis" class="btn btn-outline">
+                Descargar Muestra CSV Gratis
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE PREVIEW OF THE 4 SHEETS -->
+    <section id="vista-previa" class="section">
+      <div class="section-header">
+        <h2>Vista Previa Interactiva de las 4 Hojas Incluidas en el Kit Pro</h2>
+        <p>Explorá por dentro cómo funciona cada pestaña de la planilla antes de descargarla. Todas las fórmulas ya vienen listas para usar.</p>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" onclick="switchSheet(0)" id="tabBtn0" role="tab" aria-selected="true">Hoja 1: Dólar & Tarjetas (Stop Debit)</button>
+        <button class="tab-btn" onclick="switchSheet(1)" id="tabBtn1" role="tab" aria-selected="false">Hoja 2: Freelancers & Cobros Exterior</button>
+        <button class="tab-btn" onclick="switchSheet(2)" id="tabBtn2" role="tab" aria-selected="false">Hoja 3: Monotributo 2026 & ARCA</button>
+        <button class="tab-btn" onclick="switchSheet(3)" id="tabBtn3" role="tab" aria-selected="false">Hoja 4: Cuotas vs Inflación & Staking</button>
+      </div>
+
+      <!-- Sheet 1 -->
+      <div class="sheet-preview active" id="sheet0" role="tabpanel">
+        <div class="sheet-toolbar">
+          <span>🟢 <strong>Hoja 1: Auditoría de Suscripciones, Steam y Stop Debit</strong></span>
+          <span class="formula-bar">fx =IMPORTDATA("https://dolarahorro-ar.pages.dev/api/cotizaciones.json")</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Consumo / Suscripción</th>
+                <th>Monto (USD)</th>
+                <th>Con Tarjeta Banco ($2080)</th>
+                <th>Con Ruta Cripto ($1769.64)</th>
+                <th>Ahorro Anual (ARS)</th>
+                <th>Ruta Embebida en Planilla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🎮 Steam / PlayStation Store</td>
+                <td>USD 45.00</td>
+                <td class="negative">$93.600</td>
+                <td class="positive">$79.633,8</td>
+                <td class="positive">+$167.594,4 / año</td>
+                <td><a href="https://belo.app/?ref=TU_CODIGO_BELO" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Gift Card USD en Belo (0% Imp.) →</a></td>
+              </tr>
+              <tr>
+                <td>🎬 Netflix + Spotify + YouTube</td>
+                <td>USD 24.98</td>
+                <td class="negative">$51.958,4</td>
+                <td class="positive">$44.205,607</td>
+                <td class="positive">+$93.033,514 / año</td>
+                <td><a href="https://lemon.me/?ref=TU_CODIGO_LEMON" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Visa Lemon Cash (+2% Cashback BTC) →</a></td>
+              </tr>
+              <tr>
+                <td>🤖 ChatGPT Plus / Claude / SaaS</td>
+                <td>USD 20.00</td>
+                <td class="negative">$41.600</td>
+                <td class="positive">$35.392,8</td>
+                <td class="positive">+$74.486,4 / año</td>
+                <td><a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Tarjeta USA Wallbit / Belo →</a></td>
+              </tr>
+              <tr>
+                <td>✈️ Resumen Viajes / Amazon (Stop Debit)</td>
+                <td>USD 300.00</td>
+                <td class="negative">$624.000</td>
+                <td class="positive">$522.930 (MEP)</td>
+                <td class="positive">+$1.212.840 / año</td>
+                <td><a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Stop Debit + Pago USD MEP →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sheet 2 -->
+      <div class="sheet-preview" id="sheet1" role="tabpanel">
+        <div class="sheet-toolbar">
+          <span>🌎 <strong>Hoja 2: Optimizador de Cobros del Exterior para Freelancers y Contractors</strong></span>
+          <span class="formula-bar">fx =MIN_COMISION_RUTA(Origen; Monto_USD; Cotizacion_USDT)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plataforma Origen</th>
+                <th>Cobro Mensual</th>
+                <th>Pérdida Ruta Clásica (6%)</th>
+                <th>Comisión Ruta Pro (~1%)</th>
+                <th>Ganancia Extra Anual</th>
+                <th>Puente Recomendado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>💼 Deel / Contractor USA</td>
+                <td>USD 2.000</td>
+                <td class="negative">-USD 120 / mes</td>
+                <td class="positive">-USD 20 / mes</td>
+                <td class="positive">+USD 1.200 / año ($2.123.568)</td>
+                <td><a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Cuenta USD Takenos (Retiro Cripto/ARS) →</a></td>
+              </tr>
+              <tr>
+                <td>💻 Wise / Stripe / ACH Directo</td>
+                <td>USD 2.500</td>
+                <td class="negative">-USD 137 / mes</td>
+                <td class="positive">USD 0 recepción</td>
+                <td class="positive">+USD 1.500 / año ($2.654.460)</td>
+                <td><a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Banco EE.UU. Wallbit (0% desde Deel/Wise) →</a></td>
+              </tr>
+              <tr>
+                <td>🌐 Payoneer / Upwork / PayPal</td>
+                <td>USD 1.200</td>
+                <td class="negative">-USD 96 / mes</td>
+                <td class="positive">-USD 18 / mes</td>
+                <td class="positive">+USD 936 / año ($1.656.383,04)</td>
+                <td><a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Retiro Instantáneo vía Takenos →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sheet 3 -->
+      <div class="sheet-preview" id="sheet2" role="tabpanel">
+        <div class="sheet-toolbar">
+          <span>📋 <strong>Hoja 3: Semáforo Monotributo 2026, Cupo de Exportación y Alertas ARCA/AFIP</strong></span>
+          <span class="formula-bar">fx =SI(Acumulado_12M > Tope_Cat * 0.85; "⚠️ ALERTA RECATEGORIZACIÓN"; "✅ EN REGLA")</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicador Monotributo 2026</th>
+                <th>Estado Simulado</th>
+                <th>Facturación Acumulada 12M</th>
+                <th>Margen Disponible en Categoría</th>
+                <th>Acción Sugerida por la Planilla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Categoría Actual & Tope Anual</td>
+                <td class="positive">🟢 Categoría E / F (Saludable)</td>
+                <td>68% del tope utilizado</td>
+                <td>32% libre antes de saltar de escala</td>
+                <td>Distribuir facturación de exportación de servicios (Factura E)</td>
+              </tr>
+              <tr>
+                <td>Ratio Gastos con Tarjeta vs Ingresos</td>
+                <td class="positive">🟢 54% (Dentro del parámetro)</td>
+                <td>Control automático de cruces</td>
+                <td>Evita exclusión por compras >80%</td>
+                <td>Pagar consumos externos desde tarjeta internacional <a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener" style="color:var(--primary);">Wallbit</a></td>
+              </tr>
+              <tr>
+                <td>Reserva para Cuota Mensual + IIBB</td>
+                <td class="positive">🟢 Automatizada con Rendimiento</td>
+                <td>Fondeada en Money Market / USDT</td>
+                <td>La cuota se paga con los intereses</td>
+                <td>Generar 10%-12% anual en <a href="https://accounts.binance.com/register?ref=TU_ID_BINANCE" target="_blank" rel="noopener" style="color:var(--primary);">Binance Simple Earn</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sheet 4 -->
+      <div class="sheet-preview" id="sheet3" role="tabpanel">
+        <div class="sheet-toolbar">
+          <span>📈 <strong>Hoja 4: Simulador "¿Cuotas o Contado?" (VPN Inflación) & Staking USDT</strong></span>
+          <span class="formula-bar">fx =VPN(Tasa_Mensual_Efectiva; Flujo_Cuotas) vs Precio_Contado_Hoy</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estrategia Financiera</th>
+                <th>Capital / Compra</th>
+                <th>Resultado Tradicional</th>
+                <th>Resultado Optimizado con Kit Pro</th>
+                <th>Herramienta Recomendada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Compra en 12 Cuotas vs Contado con Descuento</td>
+                <td>$1.200.000 ARS</td>
+                <td>Pago al contado pierde liquidez hoy</td>
+                <td class="positive">Licuación real del 24% invirtiendo el capital mientras corren las cuotas</td>
+                <td>Calculadora VPN Cuotas incluida en Excel/Sheets</td>
+              </tr>
+              <tr>
+                <td>Fondo de Emergencia en Dólares Digitales</td>
+                <td>USD 4.000 (USDT)</td>
+                <td class="negative">USD 0 en caja de ahorro bancaria</td>
+                <td class="positive">+USD 420 / año ($743.248,8 ARS) en intereses diarios</td>
+                <td><a href="https://accounts.binance.com/register?ref=TU_ID_BINANCE" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Binance USDT Simple Earn (Hasta 12% APY) →</a></td>
+              </tr>
+              <tr>
+                <td>Cashback Acumulado en Compras Diarias</td>
+                <td>$600.000 ARS / mes</td>
+                <td>$0 devuelto por débito bancario</td>
+                <td class="positive">+$144.000 ARS / año acumulados en Bitcoin</td>
+                <td><a href="https://lemon.me/?ref=TU_CODIGO_LEMON" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Tarjeta Visa Lemon Cash (+2% en BTC) →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEAD MAGNET: FREE IMMEDIATE DOWNLOAD + AFFILIATE STACK -->
+    <section id="descarga-gratis" class="section">
+      <div class="lead-magnet-box">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <span class="pill">🎁 Lead Magnet 100% Gratuito • Sin Registro Obligatorio</span>
+          <h2>Descargá Gratis las Plantillas CSV y la Guía Maestra de Ahorro Impositivo</h2>
+          <p>
+            Queremos que ahorres plata desde hoy mismo. Liberamos gratis las plantillas base listas para Excel/Google Sheets y la Guía de los 7 Atajos Legales a cambio de que uses nuestras herramientas recomendadas con bonos de bienvenida.
+          </p>
+        </div>
+
+        <div class="downloads-grid">
+          <div class="download-card">
+            <div>
+              <span class="aff-badge">PLANTILLA #1 • EXCEL & SHEETS</span>
+              <h3 style="margin-top:0.5rem;">Planilla de Control Dólar, Tarjetas y Suscripciones</h3>
+              <p>Incluye comparador automático Dólar Tarjeta vs Dólar Cripto, auditoría de Steam/Netflix, Stop Debit y rutas recomendadas embebidas.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <a href="/descargas/planilla-pro-muestra.csv" download class="btn btn-primary">📥 Descargar planilla-pro-muestra.csv</a>
+              <a href="/descargas/planilla-pro-completa-2026.csv" download class="btn btn-outline" style="font-size:0.85rem;">📥 Versión Extendida (planilla-pro-completa-2026.csv)</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <span class="aff-badge">PLANTILLA #2 • FREELANCERS & MONOTRIBUTO</span>
+              <h3 style="margin-top:0.5rem;">Calculadora Freelance, Contractors y Monotributo</h3>
+              <p>Compará cuánto recibís limpio cobrando desde Deel, Payoneer, Upwork, Wise o PayPal y controlá tu facturación anual 2026.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <a href="/descargas/calculadora-freelance-muestra.csv" download class="btn btn-primary">📥 Descargar calculadora-freelance-muestra.csv</a>
+              <a href="/descargas/calculadora-monotributo-freelancers.csv" download class="btn btn-outline" style="font-size:0.85rem;">📥 Versión Extendida (calculadora-monotributo-freelancers.csv)</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <span class="aff-badge">GUÍA MAESTRA IMPRIMIBLE • PDF / HTML</span>
+              <h3 style="margin-top:0.5rem;">Los 7 Atajos Legales para Ahorrar 25% en USD</h3>
+              <p>El paso a paso exacto para eliminar el 30% de recargo en tarjetas, hacer Stop Debit con MEP y cobrar del exterior al menor costo.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+              <a href="/descargas/guia-ahorro-impositivo-2026.html" class="btn btn-accent">📖 Abrir Guía Maestra Interactiva / PDF →</a>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="text-align:center; margin: 1.5rem 0 0.5rem; font-size: 1.25rem;">
+          🛠️ Herramientas Oficiales Recomendadas en el Kit (Con Bono de Bienvenida)
+        </h3>
+        <p style="text-align:center; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.2rem;">
+          Activá gratis cualquiera de estas cuentas en 2 minutos para aplicar los atajos de las plantillas:
+        </p>
+
+        <div class="affiliates-grid">
+          <div class="aff-card">
+            <div>
+              <span class="aff-badge">Recomendado: 0% Impuestos PAIS/Ganancias en Steam y Exterior</span>
+              <h4 style="margin-top:0.5rem;">Belo (Tarjeta Mastercard Cripto)</h4>
+              <p style="margin-top:0.35rem;">Registrate gratis y comprá Gift Cards o pagá en USD al tipo de cambio cripto sin recargos bancarios</p>
+            </div>
+            <a href="https://belo.app/?ref=TU_CODIGO_BELO" target="_blank" rel="noopener sponsored" class="btn btn-primary">Pagar con Dólar Cripto en Belo (Ahorrá hasta 22%) →</a>
+          </div>
+
+          <div class="aff-card">
+            <div>
+              <span class="aff-badge">Cashback en Bitcoin en cada compra</span>
+              <h4 style="margin-top:0.5rem;">Lemon Cash (Visa Internacional Cripto)</h4>
+              <p style="margin-top:0.35rem;">Recibí hasta 2% de cashback en Bitcoin y operá dólar cripto 24/7 al instante</p>
+            </div>
+            <a href="https://lemon.me/?ref=TU_CODIGO_LEMON" target="_blank" rel="noopener sponsored" class="btn btn-primary">Abrir cuenta gratis en Lemon (+Cashback en BTC) →</a>
+          </div>
+
+          <div class="aff-card">
+            <div>
+              <span class="aff-badge">Mejor ruta para cobrar Deel, Payoneer, Upwork y PayPal</span>
+              <h4 style="margin-top:0.5rem;">Takenos (Cuenta USD en EE.UU. + Retiro Cripto/ARS)</h4>
+              <p style="margin-top:0.35rem;">Recibí transferencias ACH/Wire de EE.UU. y retirálas en pesos o USDT al mejor tipo de cambio en minutos</p>
+            </div>
+            <a href="https://takenos.com/?ref=TU_CODIGO_TAKENOS" target="_blank" rel="noopener sponsored" class="btn btn-primary">Crear cuenta USD gratis en Takenos (Bono de bienvenida) →</a>
+          </div>
+
+          <div class="aff-card">
+            <div>
+              <span class="aff-badge">0% comisión para recibir desde Deel, Wise y Stripe</span>
+              <h4 style="margin-top:0.5rem;">Wallbit (Banco en EE.UU. + Tarjeta Internacional)</h4>
+              <p style="margin-top:0.35rem;">Cuenta de inversión y checking en EE.UU. con retiro directo a pesos argentinos al tipo de cambio MEP/CCL</p>
+            </div>
+            <a href="https://wallbit.io/?ref=TU_CODIGO_WALLBIT" target="_blank" rel="noopener sponsored" class="btn btn-primary">Abrir cuenta en USD en Wallbit gratis →</a>
+          </div>
+
+          <div class="aff-card">
+            <div>
+              <span class="aff-badge">Mayor liquidez mundial y hasta 12% anual en USDT</span>
+              <h4 style="margin-top:0.5rem;">Binance Argentina (P2P y Rendimientos USDT)</h4>
+              <p style="margin-top:0.35rem;">Ganá rendimientos diarios en dólares digitales (USDT Simple Earn) y operá P2P al mejor precio del mercado</p>
+            </div>
+            <a href="https://accounts.binance.com/register?ref=TU_ID_BINANCE" target="_blank" rel="noopener sponsored" class="btn btn-primary">Comprar USDT sin comisión bancaria en Binance (Descuento 20% vitalicio) →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DIRECT CHECKOUT SECTION -->
+    <section class="section">
+      <div class="pricing-box">
+        <span class="pill">🔥 Oferta Lanzamiento Argentina 2026</span>
+        <h2>Llevate el Kit Financiero Pro Completo por menos de lo que cuesta un café</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Un solo pago único de <strong>$3.500 ARS</strong> (aprox. USD 1.98). Acceso vitalicio a todas las actualizaciones de 2026.
+        </p>
+
+        <ul class="feature-checklist">
+          <li><strong>Las 4 Hojas Pro desbloqueadas</strong> en Google Sheets y Excel con fórmulas editables.</li>
+          <li><strong>Conexión automática a nuestra API JSON</strong> (<a href="/api/cotizaciones.json" style="color:var(--accent);">/api/cotizaciones.json</a>) para actualizar Dólar Oficial, MEP, Cripto y Tarjeta en 1 clic.</li>
+          <li><strong>Semáforo de Monotributo 2026</strong> con alertas automáticas antes de las recategorizaciones semestrales de ARCA.</li>
+          <li><strong>Simulador de Licuación de Cuotas vs Contado</strong> ajustado por inflación mensual e interés compuesto.</li>
+          <li><strong>Guía Maestra de los 7 Atajos Legales</strong> + Checklist mensual de Stop Debit.</li>
+        </ul>
+
+        <a href="https://cafecito.app/tu_usuario_cafecito" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="width: 100%; max-width: 480px;">
+          💳 Descargar Planilla Pro Completa ($3.500 ARS - Entrega Instantánea)
+        </a>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.85rem;">
+          Pago 100% seguro vía Mercado Pago / Cafecito / Transferencia • Entrega inmediata en tu pantalla y correo.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 <strong>DólarAhorro AR</strong> • <a href="/" style="color: var(--primary);">Inicio</a> •
+        <a href="/descargas/guia-ahorro-impositivo-2026.html" style="color: var(--primary);">Guía 7 Atajos</a> •
+        <a href="/api/cotizaciones.json" style="color: var(--primary);">API Pública JSON</a> •
+        <a href="/feed.xml" style="color: var(--primary);">Feed RSS 2.0</a> •
+        <a href="/marketing/centro-distribucion.html" style="color: var(--primary);">Centro de Distribución</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const RATES = {
+      oficial: 1600,
+      mep: 1743.1,
+      cripto: 1769.64,
+      tarjeta: 2080,
+      kitPriceArs: 3500
+    };
+
+    const els = {
+      gastoUsdRange: document.getElementById('gastoUsdRange'),
+      gastoUsdNum: document.getElementById('gastoUsdNum'),
+      gastoUsdLabel: document.getElementById('gastoUsdLabel'),
+      cobroExtRange: document.getElementById('cobroExtRange'),
+      cobroExtNum: document.getElementById('cobroExtNum'),
+      cobroExtLabel: document.getElementById('cobroExtLabel'),
+      pesosIdleRange: document.getElementById('pesosIdleRange'),
+      pesosIdleNum: document.getElementById('pesosIdleNum'),
+      pesosIdleLabel: document.getElementById('pesosIdleLabel'),
+      usdIdleRange: document.getElementById('usdIdleRange'),
+      usdIdleNum: document.getElementById('usdIdleNum'),
+      usdIdleLabel: document.getElementById('usdIdleLabel'),
+      totalLossArs: document.getElementById('totalLossArs'),
+      totalLossUsd: document.getElementById('totalLossUsd'),
+      saveCardArs: document.getElementById('saveCardArs'),
+      saveFreelanceArs: document.getElementById('saveFreelanceArs'),
+      saveYieldArs: document.getElementById('saveYieldArs'),
+      roiMessage: document.getElementById('roiMessage')
+    };
+
+    function formatArs(num) {
+      return '$' + Math.round(num).toLocaleString('es-AR') + ' ARS';
+    }
+
+    function updateCalculator() {
+      const gastoUsd = Math.max(0, Number(els.gastoUsdNum.value) || 0);
+      const cobroExt = Math.max(0, Number(els.cobroExtNum.value) || 0);
+      const pesosIdle = Math.max(0, Number(els.pesosIdleNum.value) || 0);
+      const usdIdle = Math.max(0, Number(els.usdIdleNum.value) || 0);
+
+      els.gastoUsdLabel.textContent = 'USD ' + gastoUsd.toLocaleString('es-AR') + ' / mes';
+      els.cobroExtLabel.textContent = 'USD ' + cobroExt.toLocaleString('es-AR') + ' / mes';
+      els.pesosIdleLabel.textContent = '$' + pesosIdle.toLocaleString('es-AR') + ' ARS';
+      els.usdIdleLabel.textContent = 'USD ' + usdIdle.toLocaleString('es-AR');
+
+      // 1. Annual loss from paying Dólar Tarjeta instead of Dólar Cripto
+      const spreadPorUsd = Math.max(0, RATES.tarjeta - RATES.cripto);
+      const annualCardLossArs = gastoUsd * spreadPorUsd * 12;
+
+      // 2. Annual loss from 5% extra fees/spread on foreign freelance income
+      const annualFreelanceLossUsd = cobroExt * 0.05 * 12;
+      const annualFreelanceLossArs = annualFreelanceLossUsd * RATES.cripto;
+
+      // 3. Annual opportunity cost on idle Pesos (~34% TNA) and idle USD (~10.5% USDT Simple Earn)
+      const annualPesosYieldArs = pesosIdle * 0.34;
+      const annualUsdYieldArs = (usdIdle * 0.105) * RATES.cripto;
+      const annualYieldTotalArs = annualPesosYieldArs + annualUsdYieldArs;
+
+      const totalAnnualArs = annualCardLossArs + annualFreelanceLossArs + annualYieldTotalArs;
+      const totalAnnualUsd = totalAnnualArs / RATES.cripto;
+      const monthlyUsd = totalAnnualUsd / 12;
+
+      els.saveCardArs.textContent = '+' + formatArs(annualCardLossArs) + '/año';
+      els.saveFreelanceArs.textContent = '+' + formatArs(annualFreelanceLossArs) + '/año';
+      els.saveYieldArs.textContent = '+' + formatArs(annualYieldTotalArs) + '/año';
+
+      els.totalLossArs.textContent = formatArs(totalAnnualArs) + ' / año';
+      els.totalLossUsd.textContent = 'Equivalente a USD ' + Math.round(totalAnnualUsd).toLocaleString('es-AR') + ' al año (USD ' + Math.round(monthlyUsd).toLocaleString('es-AR') + ' por mes)';
+
+      const multiplier = Math.max(1, Math.round(totalAnnualArs / RATES.kitPriceArs));
+      els.roiMessage.innerHTML = '💡 <strong>Tu ahorro potencial es ' + multiplier.toLocaleString('es-AR') + ' veces el valor del Kit Pro ($' + RATES.kitPriceArs.toLocaleString('es-AR') + ' ARS)</strong>. Se paga solo desde el primer día.';
+    }
+
+    function bindSync(rangeEl, numEl) {
+      rangeEl.addEventListener('input', () => {
+        numEl.value = rangeEl.value;
+        updateCalculator();
+      });
+      numEl.addEventListener('input', () => {
+        rangeEl.value = numEl.value;
+        updateCalculator();
+      });
+    }
+
+    bindSync(els.gastoUsdRange, els.gastoUsdNum);
+    bindSync(els.cobroExtRange, els.cobroExtNum);
+    bindSync(els.pesosIdleRange, els.pesosIdleNum);
+    bindSync(els.usdIdleRange, els.usdIdleNum);
+    updateCalculator();
+
+    window.switchSheet = function(idx) {
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('tabBtn' + i);
+        const panel = document.getElementById('sheet' + i);
+        const isActive = i === idx;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        panel.classList.toggle('active', isActive);
+      }
+    };
+  </script>
+</body>
+</html>

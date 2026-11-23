@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dolarahorro-ar.pages.dev/sitemap.xml

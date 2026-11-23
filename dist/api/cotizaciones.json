@@ -1,0 +1,124 @@
+{
+  "status": "ok",
+  "updatedAt": "2026-11-23T02:22:14.721Z",
+  "fecha": "2026-11-23",
+  "fuente": "dolarapi-live",
+  "monedaBase": "USD",
+  "monedaCotizacion": "ARS",
+  "cotizaciones": {
+    "oficial": {
+      "nombre": "Dólar Oficial",
+      "compra": 1550,
+      "venta": 1600,
+      "brechaVsOficialPct": 0
+    },
+    "mep": {
+      "nombre": "Dólar MEP / Bolsa",
+      "compra": 1682.6,
+      "venta": 1743.1,
+      "brechaVsOficialPct": 8.94
+    },
+    "ccl": {
+      "nombre": "Dólar CCL",
+      "compra": 1801.4,
+      "venta": 1806.2,
+      "brechaVsOficialPct": 12.89
+    },
+    "cripto": {
+      "nombre": "Dólar Cripto (USDT / USDC)",
+      "compra": 1757.58,
+      "venta": 1769.64,
+      "brechaVsOficialPct": 10.6
+    },
+    "blue": {
+      "nombre": "Dólar Blue",
+      "compra": 1655,
+      "venta": 1675,
+      "brechaVsOficialPct": 4.69
+    },
+    "tarjeta": {
+      "nombre": "Dólar Tarjeta / Turista (+30%)",
+      "compra": 2015,
+      "venta": 2080,
+      "recargoImpositivoPct": 30
+    }
+  },
+  "analisisAhorro": {
+    "ahorroCriptoVsTarjetaPct": 14.92,
+    "ahorroCriptoVsTarjetaPorUsdArs": 310.36,
+    "ahorroMepVsTarjetaPct": 16.2,
+    "ahorroMepVsTarjetaPorUsdArs": 336.9,
+    "ahorroCada100UsdConCriptoArs": 31036,
+    "ahorroCada100UsdConMepArs": 33690,
+    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1769.64 ARS) o Dólar MEP ($1743.1 ARS) en lugar de Dólar Tarjeta ($2080 ARS), ahorrando 14.92% en el acto."
+  },
+  "ejemplosConsumoHoy": {
+    "steam50Usd": {
+      "montoUsd": 50,
+      "costoTarjetaArs": 104000,
+      "costoCriptoArs": 88482,
+      "ahorroArs": 15518
+    },
+    "netflix16Usd": {
+      "montoUsd": 15.99,
+      "costoTarjetaArs": 33259,
+      "costoCriptoArs": 28297,
+      "ahorroAnualArs": 59552
+    },
+    "chatgpt20Usd": {
+      "montoUsd": 20,
+      "costoTarjetaArs": 41600,
+      "costoCriptoArs": 35393,
+      "ahorroAnualArs": 74486
+    },
+    "resumen300Usd": {
+      "montoUsd": 300,
+      "costoTarjetaArs": 624000,
+      "costoMepArs": 522930,
+      "ahorroArs": 101070
+    }
+  },
+  "rutasRecomendadas": {
+    "pagarSinImpuestos": {
+      "plataforma": "Belo (Tarjeta Mastercard Cripto)",
+      "beneficio": "Recomendado: 0% Impuestos PAIS/Ganancias en Steam y Exterior",
+      "url": "https://belo.app/?ref=TU_CODIGO_BELO"
+    },
+    "tarjetaCashbackBtc": {
+      "plataforma": "Lemon Cash (Visa Internacional Cripto)",
+      "beneficio": "Cashback en Bitcoin en cada compra",
+      "url": "https://lemon.me/?ref=TU_CODIGO_LEMON"
+    },
+    "cobrarDelExterior": {
+      "plataforma": "Takenos (Cuenta USD en EE.UU. + Retiro Cripto/ARS)",
+      "beneficio": "Mejor ruta para cobrar Deel, Payoneer, Upwork y PayPal",
+      "url": "https://takenos.com/?ref=TU_CODIGO_TAKENOS"
+    },
+    "cuentaUsaTarjeta": {
+      "plataforma": "Wallbit (Banco en EE.UU. + Tarjeta Internacional)",
+      "beneficio": "0% comisión para recibir desde Deel, Wise y Stripe",
+      "url": "https://wallbit.io/?ref=TU_CODIGO_WALLBIT"
+    },
+    "rendimientosUsdt": {
+      "plataforma": "Binance Argentina (P2P y Rendimientos USDT)",
+      "beneficio": "Mayor liquidez mundial y hasta 12% anual en USDT",
+      "url": "https://accounts.binance.com/register?ref=TU_ID_BINANCE"
+    },
+    "planillaAutomatizada": {
+      "titulo": "Planilla Pro Automatizada: Control de Dólar, Tarjetas, Monotributo y Billeteras 2026",
+      "precioArs": 3500,
+      "landingUrl": "https://dolarahorro-ar.pages.dev/kit-financiero-pro.html",
+      "descargaGratisCsv": "https://dolarahorro-ar.pages.dev/descargas/planilla-pro-completa-2026.csv"
+    }
+  },
+  "attribution": {
+    "siteName": "DólarAhorro AR",
+    "siteUrl": "https://dolarahorro-ar.pages.dev",
+    "tagline": "Calculadoras Financieras, Dólar Tarjeta, Cripto y Freelancers en Tiempo Real",
+    "apiEndpoint": "https://dolarahorro-ar.pages.dev/api/cotizaciones.json",
+    "rssFeed": "https://dolarahorro-ar.pages.dev/feed.xml",
+    "kitFinancieroPro": "https://dolarahorro-ar.pages.dev/kit-financiero-pro.html",
+    "license": "API Pública Gratuita para desarrolladores, bots y planillas de Google Sheets. Se requiere atribución con enlace activo hacia https://dolarahorro-ar.pages.dev",
+    "googleSheetsFormula": "=IMPORTDATA(\"https://dolarahorro-ar.pages.dev/api/cotizaciones.json\")"
+  }
+}

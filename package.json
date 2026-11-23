@@ -1,0 +1,20 @@
+{
+  "name": "finanzas-ar-autopilot",
+  "version": "2.0.0",
+  "description": "Plataforma Micro-SaaS de Calculadoras Financieras con Motor de SEO Programático (+225 Páginas), Fábrica de Productos Digitales, Motor RSS/Social, Expansión LATAM y Piloto Automático Diario",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate-traffic-engine.mjs && node scripts/generate-digital-products.mjs && node scripts/generate-national-calculators.mjs && node scripts/generate-cro-and-latam.mjs && node scripts/build-seo.mjs && node scripts/ping-indexnow.mjs",
+    "expand": "node scripts/expand-keywords.mjs && npm run build",
+    "start": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "programmatic-seo",
+    "fintech-affiliates",
+    "dolar-argentina",
+    "micro-saas",
+    "autopilot",
+    "latam"
+  ],
+  "license": "MIT"
+}
