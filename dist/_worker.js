@@ -712,6 +712,7 @@ export default {
     const market = await getLiveMarketData();
     const htmlH = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" };
 
+    if (p === "/googleb64393016b817b96.html") return new Response("google-site-verification: googleb64393016b817b96.html", { headers: { "Content-Type": "text/html; charset=utf-8" } });
     if (p === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain" } });
     if (p === "/api/cotizaciones.json") return new Response(JSON.stringify({ source: SITE_URL, ...market }, null, 2), { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } });
     if (p === "/feed.xml") {
