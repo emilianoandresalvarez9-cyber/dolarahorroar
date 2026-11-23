@@ -4,7 +4,7 @@
   "description": "Plataforma Micro-SaaS de Calculadoras Financieras con Motor de SEO Programático (+225 Páginas), Fábrica de Productos Digitales, Motor RSS/Social, Expansión LATAM y Piloto Automático Diario",
   "type": "module",
   "scripts": {
-    "build": "node scripts/generate-traffic-engine.mjs && node scripts/generate-digital-products.mjs && node scripts/generate-national-calculators.mjs && node scripts/generate-cro-and-latam.mjs && node scripts/build-seo.mjs && node scripts/ping-indexnow.mjs",
+    "build": "node scripts/generate-traffic-engine.mjs && node scripts/generate-digital-products.mjs && node scripts/generate-national-calculators.mjs && node scripts/generate-cro-and-latam.mjs && node scripts/build-seo.mjs && node scripts/build-worker.mjs && node scripts/ping-indexnow.mjs",
     "expand": "node scripts/expand-keywords.mjs && npm run build",
     "start": "node scripts/serve.mjs"
   },
