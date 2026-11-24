@@ -881,11 +881,66 @@ function renderPanel(market) {
 }
 
 function renderMarketing(market) {
-  const { rates, wallets } = market;
+  const { rates, wallets, plazoFijo, lastInfl } = market;
+  const ts = fmtArtTime(rates.cripto.fecha);
   const diff = Math.max(0, Math.round(100 * (rates.tarjeta.venta - rates.cripto.venta)));
-  const tweet = `Cotización de referencia (${fmtArtTime(rates.cripto.fecha)}): Dólar Cripto ${fmtArsDec(rates.cripto.venta)} vs Oficial+30% ${fmtArsDec(rates.tarjeta.venta)} (dif. est. ${fmtArs(diff)} cada US$100, antes de IVA/comisiones). Top billetera ref: ${wallets[0].name} (${wallets[0].tna}% TNA, ${wallets[0].limit}). Simulador gratuito: ${SITE_URL}`;
-  const body = `<div class="bento-2col"><div class="bento-card"><div class="card-title">Resumen Diario con Fuentes y Hora</div><p style="margin:1rem 0;padding:1rem;background:var(--surface-soft);border-radius:14px;font-size:.9rem">${tweet}</p><button class="cta-full" onclick="navigator.clipboard.writeText(${JSON.stringify(tweet)});this.textContent='¡Copiado!'">Copiar Resumen</button></div><div class="bento-card"><div class="card-title">Endpoints Públicos</div><div class="alt-row"><strong>API JSON Pública</strong><a href="/api/cotizaciones.json" class="status-pill">/api/cotizaciones.json →</a></div><div class="alt-row"><strong>Feed RSS 2.0</strong><a href="/feed.xml" class="status-pill">/feed.xml →</a></div><div class="alt-row"><strong>Sitemap SEO</strong><a href="/sitemap.xml" class="status-pill">/sitemap.xml →</a></div></div></div>`;
-  return layout({ title: "Fuentes, RSS y Resumen Diario", desc: "Resumen con hora y fuentes verificables.", path: "/marketing/centro-distribucion.html", nav: "marketing", g1: "Distribución", g2: "RSS & Resumen", market, body });
+  const top3 = wallets.slice(0, 3).map((w, i) => (i + 1) + ". " + w.name + ": " + w.tna + "% TNA (" + w.limit + ")").join("\n");
+  const topPf = plazoFijo[0]?.tna || 24;
+  const inflLabel = fmtMonthLabel(lastInfl.fecha);
+
+  const postX = `📊 Dólar y Tasas Argentina (${ts}):\n\n💵 Dólar Cripto: ${fmtArsDec(rates.cripto.venta)}\n📈 Dólar MEP: ${fmtArsDec(rates.bolsa.venta)}\n💳 Oficial + 30% perc.: ${fmtArsDec(rates.tarjeta.venta)} (dif. est. ${fmtArs(diff)} cada US$100 antes de IVA/comisiones)\n\n🏦 Top Billetera ref.: ${wallets[0].name} (${wallets[0].tna}% TNA, ${wallets[0].limit})\n\nSimulador editable gratis 👉 ${SITE_URL}`;
+
+  const postWa = `📊 *Resumen Financiero Hoy (${ts})*\n\n💵 Dólar Cripto: *${fmtArsDec(rates.cripto.venta)}* | MEP: *${fmtArsDec(rates.bolsa.venta)}* | Blue: *${fmtArsDec(rates.blue.venta)}*\n\n🏦 *Top 3 Billeteras (ArgentinaDatos):*\n${top3}\n• Plazo Fijo BCRA: hasta *${topPf}% TNA*\n• IPC INDEC (${inflLabel}): *${lastInfl.valor}%*\n\n🧮 Simulá con tu propia TNA o impuestos gratis:\n${SITE_URL}/billeteras-virtuales-hoy.html`;
+
+  const postReddit = `Armé un simulador gratuito con fuentes públicas en vivo (DolarApi, ArgentinaDatos/CAFCI, BCRA e INDEC) que además te deja cargar tu propia TNA, tope de saldo o porcentaje de impuestos/IVA:\n\n- **Dólar Cripto venta (${ts}):** ${fmtArsDec(rates.cripto.venta)} vs Oficial+30% ${fmtArsDec(rates.tarjeta.venta)}\n- **Billeteras con topes reales (editable inline):** ${wallets[0].name} (${wallets[0].tna}% TNA, ${wallets[0].limit})\n- **Plazo Fijo BCRA líder:** hasta ${topPf}% TNA · **IPC INDEC (${inflLabel}):** ${lastInfl.valor}%\n\nNo pide registro y guarda tus tasas personalizadas localmente: ${SITE_URL}`;
+
+  const xIntent = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(postX);
+  const waIntent = "https://wa.me/?text=" + encodeURIComponent(postWa);
+  const tgIntent = "https://t.me/share/url?url=" + encodeURIComponent(SITE_URL) + "&text=" + encodeURIComponent(postX);
+
+  const body = `
+  <div class="bento-2col">
+    <div class="bento-card">
+      <div class="card-header-row"><div><div class="card-title">1. Publicar en X / Telegram / WhatsApp (1 Clic)</div><div class="card-subtitle">Actualizado con datos reales (${ts})</div></div><span class="emerald-badge">Listo hoy</span></div>
+      <pre style="white-space:pre-wrap;font-family:inherit;font-size:.88rem;background:var(--surface-soft);padding:1rem;border-radius:16px;border:1px solid var(--border-color);line-height:1.5">${postX}</pre>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-top:.75rem">
+        <a class="cta-full" style="margin-top:0" href="${xIntent}" target="_blank" rel="noopener">Publicar en X →</a>
+        <a class="cta-full cta-outline" style="margin-top:0" href="${waIntent}" target="_blank" rel="noopener">WhatsApp →</a>
+        <a class="cta-full cta-outline" style="margin-top:0" href="${tgIntent}" target="_blank" rel="noopener">Telegram →</a>
+      </div>
+      <button type="button" class="cta-full cta-outline" onclick="navigator.clipboard.writeText(${JSON.stringify(postX)});this.textContent='¡Texto copiado!'">Copiar texto para X / Threads</button>
+    </div>
+
+    <div class="bento-card">
+      <div class="card-header-row"><div><div class="card-title">2. Post de Valor para Reddit (r/merval · r/devsarg · r/argaming)</div><div class="card-subtitle">Tono transparente con fuentes y topes reales</div></div><span class="soft-badge">Alto tráfico</span></div>
+      <pre style="white-space:pre-wrap;font-family:inherit;font-size:.86rem;background:var(--surface-soft);padding:1rem;border-radius:16px;border:1px solid var(--border-color);line-height:1.5">${postReddit}</pre>
+      <button type="button" class="cta-full" onclick="navigator.clipboard.writeText(${JSON.stringify(postReddit)});this.textContent='¡Post de Reddit copiado!'">Copiar Post para Reddit</button>
+      <button type="button" class="cta-full cta-outline" onclick="navigator.clipboard.writeText(${JSON.stringify(postWa)});this.textContent='¡Resumen WhatsApp copiado!'">Copiar Resumen WhatsApp / Telegram</button>
+    </div>
+  </div>
+
+  <div class="bento-2col">
+    <div class="bento-card">
+      <div class="card-title">3. Automatización 24/7 sin Intervención (RSS + Make / IFTTT)</div>
+      <div class="card-subtitle">Conectá nuestro Feed RSS de 4 alertas diarias para autopublicar solo en X, Telegram o Facebook</div>
+      <div class="alt-row"><strong>Feed RSS 2.0 (4 alertas diarias)</strong><a href="/feed.xml" class="emerald-badge">/feed.xml →</a></div>
+      <div class="alt-row"><strong>API JSON Completa (Dólares + TNA + BCRA + IPC)</strong><a href="/api/cotizaciones.json" class="status-pill">/api/cotizaciones.json →</a></div>
+      <div class="alt-row"><strong>Sitemap SEO (225+ URLs)</strong><a href="/sitemap.xml" class="status-pill">/sitemap.xml →</a></div>
+      <div class="info-note"><strong>Cómo automatizar en 3 minutos (gratis):</strong> En <strong>IFTTT.com</strong> o <strong>Make.com</strong> creá un escenario: Trigger <em>RSS Feed → New feed item</em> pegando <code>${SITE_URL}/feed.xml</code> → Action <em>Telegram / X / Buffer</em>. Cada mañana se publica solo.</div>
+    </div>
+
+    <div class="bento-card">
+      <div class="card-title">4. Bot Diario Nativo en GitHub Actions (Telegram $0)</div>
+      <div class="card-subtitle">Ya está programado en <code>scripts/autopost-telegram.mjs</code> todos los días a las 08:00 AM ART</div>
+      <div class="info-note">
+        1. Creá un bot gratis en Telegram con <strong>@BotFather</strong> y copía tu token.<br>
+        2. Creá un canal público (ej. <code>@dolarahorroar</code>) y agregá tu bot como administrador.<br>
+        3. En tu repositorio privado de GitHub → <strong>Settings → Secrets → Actions</strong>, agregá <code>TELEGRAM_BOT_TOKEN</code> y <code>TELEGRAM_CHAT_ID</code>. ¡Listo!
+      </div>
+      <a class="cta-full" href="${MON.kitUrl}" target="_blank" rel="noopener">Ver Perfil Cafecito Activo →</a>
+    </div>
+  </div>`;
+  return layout({ title: "Centro de Difusión Automática, RSS y Tráfico Viral", desc: "Publicación en 1 clic y automatización RSS/Telegram 24/7.", path: "/marketing/centro-distribucion.html", nav: "marketing", g1: "Difusión", g2: "Tráfico & RSS 24/7", market, body });
 }
 
 export default {
@@ -923,8 +978,39 @@ export default {
 
     if (p === "/api/cotizaciones.json") return new Response(JSON.stringify({ source: SITE_URL, ...market }, null, 2), { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } });
     if (p === "/feed.xml") {
-      const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${MON.siteName}</title><link>${SITE_URL}</link><description>${MON.tagline}</description><item><title>Dólar Cripto ${fmtArsDec(market.rates.cripto.venta)} (${fmtArtTime(market.rates.cripto.fecha)})</title><link>${SITE_URL}/index.html</link><description>Cotizaciones y tasas TNA referenciales con fuentes públicas.</description></item></channel></rss>`;
-      return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
+      const todayKey = new Date().toISOString().split("T")[0];
+      const pubDate = new Date().toUTCString();
+      const topW = market.wallets[0] || { name: "Billetera Top", tna: 20, limit: "Ver tope" };
+      const topPf = market.plazoFijo[0] || { banco: "BCRA", tna: 24 };
+      const diff100 = Math.max(0, Math.round(100 * (market.rates.tarjeta.venta - market.rates.cripto.venta)));
+      const items = [
+        {
+          guid: `dolar-${todayKey}`,
+          title: `Dólar Cripto ${fmtArsDec(market.rates.cripto.venta)} vs Oficial+30% ${fmtArsDec(market.rates.tarjeta.venta)} (${fmtArtTime(market.rates.cripto.fecha)})`,
+          link: `${SITE_URL}/index.html`,
+          desc: `Diferencia estimada de ${fmtArs(diff100)} cada US$ 100 antes de IVA digital y comisiones. Simulá cualquier monto en DólarAhorro AR.`
+        },
+        {
+          guid: `tna-${todayKey}`,
+          title: `Ranking Tasas TNA Hoy: ${topW.name} en ${topW.tna}% TNA (${topW.limit})`,
+          link: `${SITE_URL}/billeteras-virtuales-hoy.html`,
+          desc: `Compará billeteras remuneradas, FCI CAFCI y agregá tu propia TNA personalizada con cálculo de TEA compuesta.`
+        },
+        {
+          guid: `pf-${todayKey}`,
+          title: `Plazo Fijo BCRA (hasta ${topPf.tna}% TNA) vs IPC INDEC (${market.lastInfl.valor}%)`,
+          link: `${SITE_URL}/calculadora-plazo-fijo-vs-dolar.html`,
+          desc: `Calculá el rendimiento real frente a la inflación y el dólar de equilibrio con tasas 100% editables.`
+        },
+        {
+          guid: `freelance-${todayKey}`,
+          title: `Simulador Freelancers USD (${todayKey}): Retiros desde Payoneer, Deel, PayPal y Wise`,
+          link: `${SITE_URL}/freelance/cobrar-payoneer-argentina.html`,
+          desc: `Ingresá tu propio porcentaje de comisión y calculá el neto estimado al Dólar Cripto compra (${fmtArsDec(market.rates.cripto.compra)}).`
+        }
+      ];
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>${MON.siteName}</title>\n  <link>${SITE_URL}</link>\n  <description>${MON.tagline}</description>\n  <language>es-ar</language>\n  <lastBuildDate>${pubDate}</lastBuildDate>\n${items.map(it => `  <item>\n    <guid isPermaLink="false">${it.guid}</guid>\n    <title>${it.title}</title>\n    <link>${it.link}</link>\n    <pubDate>${pubDate}</pubDate>\n    <description>${it.desc}</description>\n  </item>`).join("\n")}\n</channel>\n</rss>`;
+      return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=600" } });
     }
     if (p === "/descargas/planilla-pro-completa-2026.csv") {
       const csv = "\uFEFFServicio_Ejemplo,USD_Ejemplo,Dolar_Cripto_Ref,Oficial_Mas_30_Ref,Diferencia_Est_ARS,Aclaracion\n" + SERVICES.slice(0,15).map(s=>`"${s[1]}",${s[3]},${market.rates.cripto.venta},${market.rates.tarjeta.venta},${Math.round(s[3]*(market.rates.tarjeta.venta-market.rates.cripto.venta))},"Estimacion referencial; revisar IVA digital y comisiones"`).join("\n");
