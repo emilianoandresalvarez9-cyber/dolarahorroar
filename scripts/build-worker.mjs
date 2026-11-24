@@ -725,11 +725,12 @@ function renderHome(market) {
     inp.addEventListener("input", () => {
       const q = inp.value.trim().toLowerCase();
       if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
-      const numMatch = q.match(/^\\$?(\\d{1,6})$/);
+      const cleanNum = q.startsWith("$") ? q.slice(1).trim() : q;
+      const isNum = cleanNum.length >= 1 && cleanNum.length <= 6 && /^[0-9]+$/.test(cleanNum);
       const matches = idx.filter(x => x.k.includes(q) || x.l.toLowerCase().includes(q)).slice(0, 10);
       let html = "";
-      if (numMatch) {
-        const amt = Number(numMatch[1]);
+      if (isNum) {
+        const amt = Number(cleanNum);
         if (amt >= 1) html += '<a class="link-chip" style="background:var(--brand-color);color:#fff" href="/cuanto-es/' + amt + '-dolares-a-pesos.html">💵 Ver US$ ' + amt + ' a Pesos Hoy →</a>';
       }
       html += matches.map(m => '<a class="link-chip" href="' + m.u + '">' + m.l + '</a>').join("");
@@ -1169,7 +1170,7 @@ function renderCuotasVsContado(market) {
       const vp = each / Math.pow(1 + inf, i);
       vpSum += vp;
       const lic = ((1 - vp / each) * 100).toFixed(1);
-      rowsHtml += "<tr><th>Cuota " + i + "</th><td>" + fmt(each) + "</td><td><strong>" + fmt(vp) + "</strong></td><td><span class=\\"soft-badge\\">-" + lic + "%</span></td></tr>";
+      rowsHtml += "<tr><th>Cuota " + i + "</th><td>" + fmt(each) + "</td><td><strong>" + fmt(vp) + "</strong></td><td><span class='soft-badge'>-" + lic + "%</span></td></tr>";
     }
 
     // Simulación invirtiendo el monto al contado en billetera (TEM = TNA/12) y pagando cada cuota al cierre del mes
@@ -1224,9 +1225,16 @@ function renderWidget(market) {
   <div class="bento-card">
     <div class="card-title">Insertá este Widget Gratis en tu Blog o Sitio Web</div>
     <div class="card-subtitle">Copiá y pegá este código HTML (se actualiza solo desde nuestro servidor)</div>
-    <pre style="margin:.85rem 0;padding:1rem;background:var(--surface-soft);border-radius:14px;overflow-x:auto;font-size:.82rem">\${embedCode.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>
-    <button type="button" class="cta-full" style="max-width:320px" onclick="navigator.clipboard.writeText(\${JSON.stringify(embedCode)});this.textContent='¡Código copiado!'">Copiar código HTML del Widget</button>
-  </div>\`;
+    <pre id="widget-code-pre" style="margin:.85rem 0;padding:1rem;background:var(--surface-soft);border-radius:14px;overflow-x:auto;font-size:.82rem">\${embedCode.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>
+    <button type="button" id="copy-widget-btn" class="cta-full" style="max-width:320px">Copiar código HTML del Widget</button>
+  </div>
+  <script>
+  document.getElementById("copy-widget-btn").addEventListener("click", function() {
+    const code = document.getElementById("widget-code-pre").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(code);
+    this.textContent = "¡Código copiado!";
+  });
+  </script>\`;
   return layout({ title: "Widget Gratuito de Cotización Dólar Argentina — DólarAhorro AR", desc: "Insertá cotizaciones del dólar en vivo en tu web gratis.", path: "/widget.html", nav: "dashboard", g1: "Widget Gratis", g2: "Para tu Web", market, body });
 }
 
@@ -1252,22 +1260,32 @@ function renderMarketing(market) {
   <div class="bento-2col">
     <div class="bento-card">
       <div class="card-header-row"><div><div class="card-title">1. Publicar en X / Telegram / WhatsApp (1 Clic)</div><div class="card-subtitle">Actualizado con datos reales (\${ts})</div></div><span class="emerald-badge">Listo hoy</span></div>
-      <pre style="white-space:pre-wrap;font-family:inherit;font-size:.88rem;background:var(--surface-soft);padding:1rem;border-radius:16px;border:1px solid var(--border-color);line-height:1.5">\${postX}</pre>
+      <pre id="pre-post-x" style="white-space:pre-wrap;font-family:inherit;font-size:.88rem;background:var(--surface-soft);padding:1rem;border-radius:16px;border:1px solid var(--border-color);line-height:1.5">\${postX}</pre>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-top:.75rem">
         <a class="cta-full" style="margin-top:0" href="\${xIntent}" target="_blank" rel="noopener">Publicar en X →</a>
         <a class="cta-full cta-outline" style="margin-top:0" href="\${waIntent}" target="_blank" rel="noopener">WhatsApp →</a>
         <a class="cta-full cta-outline" style="margin-top:0" href="\${tgIntent}" target="_blank" rel="noopener">Telegram →</a>
       </div>
-      <button type="button" class="cta-full cta-outline" onclick="navigator.clipboard.writeText(\${JSON.stringify(postX)});this.textContent='¡Texto copiado!'">Copiar texto para X / Threads</button>
+      <button type="button" class="cta-full cta-outline" data-copy-from="pre-post-x">Copiar texto para X / Threads</button>
     </div>
 
     <div class="bento-card">
       <div class="card-header-row"><div><div class="card-title">2. Post de Valor para Reddit (r/merval · r/devsarg · r/argaming)</div><div class="card-subtitle">Tono transparente con fuentes y topes reales</div></div><span class="soft-badge">Alto tráfico</span></div>
-      <pre style="white-space:pre-wrap;font-family:inherit;font-size:.86rem;background:var(--surface-soft);padding:1rem;border-radius:16px;border:1px solid var(--border-color);line-height:1.5">\${postReddit}</pre>
-      <button type="button" class="cta-full" onclick="navigator.clipboard.writeText(\${JSON.stringify(postReddit)});this.textContent='¡Post de Reddit copiado!'">Copiar Post para Reddit</button>
-      <button type="button" class="cta-full cta-outline" onclick="navigator.clipboard.writeText(\${JSON.stringify(postWa)});this.textContent='¡Resumen WhatsApp copiado!'">Copiar Resumen WhatsApp / Telegram</button>
+      <pre id="pre-post-reddit" style="white-space:pre-wrap;font-family:inherit;font-size:.86rem;background:var(--surface-soft);padding:1rem;border-radius:16px;border:1px solid var(--border-color);line-height:1.5">\${postReddit}</pre>
+      <pre id="pre-post-wa" style="display:none">\${postWa}</pre>
+      <button type="button" class="cta-full" data-copy-from="pre-post-reddit">Copiar Post para Reddit</button>
+      <button type="button" class="cta-full cta-outline" data-copy-from="pre-post-wa">Copiar Resumen WhatsApp / Telegram</button>
     </div>
   </div>
+  <script>
+  document.querySelectorAll("[data-copy-from]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      const el = document.getElementById(btn.getAttribute("data-copy-from"));
+      if (el && navigator.clipboard) navigator.clipboard.writeText(el.textContent);
+      btn.textContent = "¡Texto copiado!";
+    });
+  });
+  </script>
 
   <div class="bento-2col">
     <div class="bento-card">
