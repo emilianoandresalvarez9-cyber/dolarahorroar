@@ -352,23 +352,37 @@ tbody th,tbody td{padding:.9rem .75rem;border-block-end:1px solid var(--border-c
 @container(width < 600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{margin-block-end:.8rem;border:1px solid var(--border-color);border-radius:14px;padding:.55rem}}
 `;
 
-function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy", g2 = "Argentina", market, body }) {
+function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy", g2 = "Argentina", market, body, schemaJson }) {
   const { rates, ratesLive, lastInfl } = market;
   const criptoTime = fmtArtTime(rates.cripto.fecha);
   const inflLabel = fmtMonthLabel(lastInfl.fecha);
+  const faviconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310894c'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='800' text-anchor='middle' fill='white' font-family='system-ui,sans-serif'%3E$%3C/text%3E%3C/svg%3E";
+  const defaultSchema = schemaJson || {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: title,
+    url: SITE_URL + path,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "All",
+    inLanguage: "es-AR",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "ARS" }
+  };
   const navs = [
     ["dashboard","Dashboard","/index.html"],
+    ["cuotas","Cuotas vs Contado","/calculadora-cuotas-vs-contado.html"],
+    ["billeteras","Tasas & TNA","/billeteras-virtuales-hoy.html"],
     ["servicios","Escenarios USD","/calculadora/dolar-steam.html"],
     ["freelance","Freelancers","/freelance/cobrar-payoneer-argentina.html"],
-    ["billeteras","Tasas & TNA","/billeteras-virtuales-hoy.html"],
-    ["nacionales","Plazo Fijo / IPC","/calculadora-plazo-fijo-vs-dolar.html"],
     ["latam","LATAM","/latam/index.html"]
   ];
   return `<!DOCTYPE html><html lang="es-AR"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="${faviconSvg}">
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){} window.__RATES__ = ${JSON.stringify(rates)};</script>
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${SITE_URL}${path}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE_URL}${path}">
+<script type="application/ld+json">${JSON.stringify(defaultSchema)}</script>
 <style>${CSS}</style></head><body>
 <div class="app-shell">
   <header class="top-pill-bar">
@@ -419,11 +433,12 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
           Los cálculos son estimaciones orientativas y no constituyen asesoramiento financiero ni impositivo; pueden aplicar IVA digital, impuestos provinciales, spread o comisiones según entidad.
         </div>
         <div class="footer-links">
-          <a href="/index.html">Dashboard</a><a href="/billeteras-virtuales-hoy.html">Billeteras & TNA</a>
+          <a href="/index.html">Dashboard</a><a href="/calculadora-cuotas-vs-contado.html">Cuotas vs Contado</a>
+          <a href="/billeteras-virtuales-hoy.html">Billeteras & TNA</a>
           <a href="/calculadora-plazo-fijo-vs-dolar.html">Plazo Fijo BCRA</a><a href="/calculadora-alquiler-icl-ipc.html">Alquileres IPC</a>
           <a href="/calculadora-aguinaldo-sac.html">Aguinaldo</a><a href="/calculadora-monotributo-categorias.html">Monotributo</a>
           <a href="/kit-financiero-pro.html">Kit Pro</a><a href="/latam/index.html">LATAM</a>
-          <a href="/api/cotizaciones.json">API</a><a href="/sitemap.xml">Sitemap</a>
+          <a href="/widget.html">Widget Gratis</a><a href="/api/cotizaciones.json">API</a><a href="/sitemap.xml">Sitemap</a>
         </div>
       </footer>
     </main>
@@ -476,6 +491,24 @@ function renderHome(market) {
   const aChips = USD_AMOUNTS.slice(0,20).map(a=>`<a class="link-chip" href="/cuanto-es/${a}-dolares-a-pesos.html">US$ ${a}</a>`).join("");
 
   const body = `
+  <!-- Buscador Instantáneo Universal -->
+  <div class="bento-card" style="margin-bottom:1.35rem;padding:1rem 1.35rem">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;justify-content:space-between">
+      <div style="flex:1;min-width:240px">
+        <div class="calc-input-row" style="margin:0">
+          <span aria-hidden="true">🔍</span>
+          <input id="global-search" type="search" placeholder="Buscá cualquier herramienta: Steam, Netflix, Cuotas, Aguinaldo, Payoneer o un monto (ej: 350)..." aria-label="Buscar calculadora o monto en dólares">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.45rem">
+        <a href="/calculadora-cuotas-vs-contado.html" class="emerald-badge">🆕 Cuotas vs Contado</a>
+        <a href="/billeteras-virtuales-hoy.html" class="soft-badge">+ Mi TNA Propia</a>
+        <a href="/calculadora-alquiler-icl-ipc.html" class="soft-badge">Alquileres IPC</a>
+      </div>
+    </div>
+    <div id="search-results" class="link-chip-grid" style="display:none;margin-top:.75rem"></div>
+  </div>
+
   <div class="bento-top-grid">
     <div class="bento-stack">
       <div class="bento-card">
@@ -511,6 +544,10 @@ function renderHome(market) {
         <div><label class="card-subtitle" for="home-tax">Recargo / imp. (%):</label><div class="calc-input-row"><input id="home-tax" type="number" value="30" step="1" min="0" max="150" oninput="calcH()"><strong>%</strong></div></div>
       </div>
       <div class="card-subtitle" id="home-t-ref" style="margin-top:.3rem">Oficial (${fmtArsDec(rates.oficial.venta)}) + 30% perc. ARCA: ${fmtArs(t100)}</div>
+      <div style="display:flex;gap:.5rem;margin-top:.65rem;flex-wrap:wrap">
+        <button type="button" class="seg-btn" style="background:var(--surface-soft);color:var(--text-primary)" onclick="shareHomeCalc('wa')">Compartir en WhatsApp →</button>
+        <button type="button" id="copy-home-btn" class="seg-btn" style="background:var(--surface-soft);color:var(--text-primary)" onclick="shareHomeCalc('copy')">Copiar cálculo</button>
+      </div>
     </div>
 
     <div class="bento-stack">
@@ -575,6 +612,46 @@ function renderHome(market) {
     document.getElementById('home-tip').textContent='-'+p+'%';
     document.getElementById('home-t-ref').textContent='Oficial ('+fd(ro)+') + '+taxPct+'% recargo/imp.: '+f(t);
   }
+  function shareHomeCalc(mode){
+    const u=Math.max(0,Number(document.getElementById('home-usd').value||0));
+    const tx=Math.max(0,Number(document.getElementById('home-tax').value||0));
+    const c=document.getElementById('home-cripto').textContent;
+    const d=document.getElementById('home-ahorro-val').textContent;
+    const msg='Simulación en DólarAhorro AR: US$ '+u+' al Dólar Cripto = '+c+' (dif. estimada '+d+' frente a Oficial+'+tx+'%). Probá el simulador gratis 👉 ${SITE_URL}';
+    if(mode==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');}
+    else{try{navigator.clipboard.writeText(msg);document.getElementById('copy-home-btn').textContent='¡Copiado!';}catch{}}
+  }
+  (function initSearch(){
+    const idx = [
+      { l: "Cuotas vs Contado (Infleta / IPC)", u: "/calculadora-cuotas-vs-contado.html", k: "cuotas contado sin interes infleta inflacion financiar" },
+      { l: "Billeteras Virtuales & Mi Propia TNA", u: "/billeteras-virtuales-hoy.html", k: "billeteras tna fiwind uala mercado pago naranja brubank" },
+      { l: "Plazo Fijo BCRA vs Billetera vs USDT", u: "/calculadora-plazo-fijo-vs-dolar.html", k: "plazo fijo banco bcra usdt inflacion" },
+      { l: "Calculadora Alquiler IPC / ICL", u: "/calculadora-alquiler-icl-ipc.html", k: "alquiler aumento ipc icl indec" },
+      { l: "Calculadora Aguinaldo (SAC)", u: "/calculadora-aguinaldo-sac.html", k: "aguinaldo sac sueldo junio diciembre" },
+      { l: "Simulador Monotributo", u: "/calculadora-monotributo-categorias.html", k: "monotributo facturacion arca afip" },
+      { l: "Hub LATAM (MX / CO / CL / UY)", u: "/latam/index.html", k: "latam mexico colombia chile uruguay usdt" },
+      { l: "Kit Financiero Pro (Planillas)", u: "/kit-financiero-pro.html", k: "kit pro planilla excel sheets cafecito" },
+      ...(${JSON.stringify(SERVICES.map(s=>({l:s[1]+' (USD)',u:'/calculadora/'+s[0]+'.html',k:(s[1]+' '+s[2]+' '+s[0]).toLowerCase()})))}),
+      ...(${JSON.stringify(FREELANCE.map(f=>({l:'Cobrar '+f[1],u:'/freelance/'+f[0]+'.html',k:('freelance cobrar '+f[1]+' '+f[0]).toLowerCase()})))})
+    ];
+    const inp = document.getElementById("global-search");
+    const box = document.getElementById("search-results");
+    if (!inp || !box) return;
+    inp.addEventListener("input", () => {
+      const q = inp.value.trim().toLowerCase();
+      if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
+      const numMatch = q.match(/^\$?(\d{1,6})$/);
+      const matches = idx.filter(x => x.k.includes(q) || x.l.toLowerCase().includes(q)).slice(0, 10);
+      let html = "";
+      if (numMatch) {
+        const amt = Number(numMatch[1]);
+        if (amt >= 1) html += '<a class="link-chip" style="background:var(--brand-color);color:#fff" href="/cuanto-es/' + amt + '-dolares-a-pesos.html">💵 Ver US$ ' + amt + ' a Pesos Hoy →</a>';
+      }
+      html += matches.map(m => '<a class="link-chip" href="' + m.u + '">' + m.l + '</a>').join("");
+      box.innerHTML = html || '<span class="card-subtitle">Sin coincidencias directas — probá escribiendo un número en USD (ej. 250) o un servicio.</span>';
+      box.style.display = "flex";
+    });
+  })();
   </script>`;
   return layout({ title: "DólarAhorro AR: Simuladores de Dólar, Tasas TNA Reales y Freelancers", desc: "Simuladores con fuentes públicas (DolarApi, ArgentinaDatos, BCRA e INDEC) y TNA editable.", path: "/index.html", nav: "dashboard", market, body });
 }
@@ -880,6 +957,194 @@ function renderPanel(market) {
   return layout({ title: "Panel de Estado y Fuentes — DólarAhorro AR", desc: "Estado de las APIs financieras y transparencia de datos.", path: "/panel-ingresos.html", nav: "panel", g1: "Panel", g2: "Fuentes & Estado", market, body });
 }
 
+function renderCuotasVsContado(market) {
+  const { wallets, lastInfl } = market;
+  const inflVal = Number(lastInfl.valor || 2.2);
+  const inflLabel = fmtMonthLabel(lastInfl.fecha);
+  const topTna = Number(wallets[0]?.tna || 22);
+  const topName = wallets[0]?.name || "Billetera ref.";
+
+  const schemaJson = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "¿Cómo saber si conviene pagar al contado o en cuotas en Argentina?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Se compara el precio al contado contra la suma de cada cuota descontada a valor presente según la inflación mensual estimada (IPC INDEC) o el rendimiento TNA de dejar el dinero invertido mes a mes."
+        }
+      },
+      {
+        "@type": "Question",
+        name: "¿Qué inflación mensual se usa de referencia?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "El simulador precarga la última variación mensual publicada por el INDEC (" + inflVal + "% en " + inflLabel + ") y permite modificarla libremente."
+        }
+      }
+    ]
+  };
+
+  const body = `
+  <div class="info-note">
+    <strong>Metodología transparente:</strong> Comparamos el <strong>precio al contado</strong> contra el <strong>Valor Presente</strong> de las cuotas descontado por la inflación mensual estimada (precargado con el último IPC INDEC ${inflLabel}: <strong>${inflVal}%</strong>) y también simulamos cuánto te sobraría invirtiendo la plata en una billetera TNA (${topName}: ${topTna}% TNA, editable) mientras pagás cada cuota.
+  </div>
+
+  <div class="bento-2col">
+    <div class="bento-card">
+      <div class="card-header-row">
+        <div><div class="card-title">¿Conviene Contado o Cuotas?</div><div class="card-subtitle">Ingresá los precios reales de tu compra</div></div>
+        <span class="emerald-badge">Editable</span>
+      </div>
+      <label class="card-subtitle" for="cv-cash">Precio al contado / transferencia (ARS):</label>
+      <div class="calc-input-row"><strong>ARS $</strong><input id="cv-cash" type="number" value="500000" min="100" step="1000" oninput="calcCuotas()"></div>
+
+      <label class="card-subtitle" for="cv-total">Precio total en cuotas (ARS):</label>
+      <div class="calc-input-row"><strong>ARS $</strong><input id="cv-total" type="number" value="560000" min="100" step="1000" oninput="calcCuotas()"></div>
+
+      <label class="card-subtitle" for="cv-n">Cantidad de cuotas:</label>
+      <div class="calc-input-row"><input id="cv-n" type="number" value="6" min="2" max="36" oninput="calcCuotas()"><strong>cuotas</strong></div>
+      <div class="segmented-toggle" style="margin:.4rem 0 .75rem" id="cv-presets">
+        <button type="button" class="seg-btn" onclick="setCuotas(3,this)">3 cuotas</button>
+        <button type="button" class="seg-btn active" onclick="setCuotas(6,this)">6 cuotas</button>
+        <button type="button" class="seg-btn" onclick="setCuotas(9,this)">9 cuotas</button>
+        <button type="button" class="seg-btn" onclick="setCuotas(12,this)">12 cuotas</button>
+        <button type="button" class="seg-btn" onclick="setCuotas(18,this)">18 cuotas</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem">
+        <div><label class="card-subtitle" for="cv-inf">Inflación mensual est. (%):</label><div class="calc-input-row"><input id="cv-inf" type="number" step="0.1" value="${inflVal}" oninput="calcCuotas()"><strong>%</strong></div></div>
+        <div><label class="card-subtitle" for="cv-tna">Mi TNA Billetera (%):</label><div class="calc-input-row"><input id="cv-tna" type="number" step="0.5" value="${topTna}" oninput="calcCuotas()"><strong>%</strong></div></div>
+      </div>
+    </div>
+
+    <div class="bento-card">
+      <div class="card-header-row">
+        <div><div class="card-title">Veredicto Financiero</div><div class="card-subtitle">Descuento por inflación (VPN) + estrategia de inversión</div></div>
+        <span class="soft-badge" id="cv-recargo-badge">---</span>
+      </div>
+
+      <div class="emerald-visa-card" id="cv-verdict-card">
+        <div class="visa-top"><span id="cv-winner">CALCULANDO...</span><span id="cv-cuota-val">---</span></div>
+        <div class="visa-label" id="cv-winner-sub">Valor presente de las cuotas hoy</div>
+        <div class="visa-amount" id="cv-vp">---</div>
+        <div class="visa-footer"><span id="cv-diff">---</span><span>IPC base: ${inflLabel}</span></div>
+      </div>
+
+      <div class="alt-row">
+        <div><strong>Estrategia Billetera TNA</strong><div class="card-subtitle">Si dejás el efectivo rindiendo y pagás cada cuota</div></div>
+        <strong id="cv-invest" style="color:var(--brand-color)">---</strong>
+      </div>
+      <div class="alt-row">
+        <div><strong>Valor de cada cuota mensual</strong><div class="card-subtitle">Monto fijo nominal a pagar por mes</div></div>
+        <strong id="cv-each">---</strong>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
+        <button type="button" class="cta-full" style="flex:1;margin-top:0" onclick="shareCuotas('wa')">Compartir resultado en WhatsApp →</button>
+        <a class="cta-full cta-outline" style="flex:1;margin-top:0" href="${MON.kitUrl}" target="_blank" rel="noopener">☕ Planilla Pro</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento-card">
+    <div class="card-title">Detalle Mes a Mes (Valor Real de cada Cuota)</div>
+    <div class="card-subtitle">Cómo se licúa cada cuota en pesos de hoy según la inflación mensual que ingresaste</div>
+    <div class="table-wrapper" tabindex="0" role="region">
+      <table>
+        <thead><tr><th>Cuota</th><th>Pago Nominal</th><th>Valor en Pesos de Hoy</th><th>Licuación Acumulada</th></tr></thead>
+        <tbody id="cv-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+  function setCuotas(n, btn) {
+    document.getElementById("cv-n").value = n;
+    document.querySelectorAll("#cv-presets .seg-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    calcCuotas();
+  }
+  function calcCuotas() {
+    const cash = Math.max(1, Number(document.getElementById("cv-cash").value || 0));
+    const total = Math.max(1, Number(document.getElementById("cv-total").value || 0));
+    const n = Math.max(2, Math.min(36, Math.round(Number(document.getElementById("cv-n").value || 6))));
+    const inf = Math.max(0, Number(document.getElementById("cv-inf").value || 0)) / 100;
+    const tna = Math.max(0, Number(document.getElementById("cv-tna").value || 0)) / 100;
+    const fmt = v => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(v);
+
+    const each = total / n;
+    const recargoPct = (((total - cash) / cash) * 100).toFixed(1);
+    document.getElementById("cv-recargo-badge").textContent = (Number(recargoPct) >= 0 ? "+" : "") + recargoPct + "% nominal";
+
+    let vpSum = 0;
+    let rowsHtml = "";
+    for (let i = 1; i <= n; i++) {
+      const vp = each / Math.pow(1 + inf, i);
+      vpSum += vp;
+      const lic = ((1 - vp / each) * 100).toFixed(1);
+      rowsHtml += "<tr><th>Cuota " + i + "</th><td>" + fmt(each) + "</td><td><strong>" + fmt(vp) + "</strong></td><td><span class=\"soft-badge\">-" + lic + "%</span></td></tr>";
+    }
+
+    // Simulación invirtiendo el monto al contado en billetera (TEM = TNA/12) y pagando cada cuota al cierre del mes
+    const tem = tna / 12;
+    let balance = cash;
+    for (let i = 1; i <= n; i++) {
+      balance = balance * (1 + tem) - each;
+    }
+
+    const diffVp = Math.round(cash - vpSum);
+    const cuotasWins = vpSum < cash;
+    document.getElementById("cv-winner").textContent = cuotasWins ? "✅ CONVIENEN LAS CUOTAS" : "💵 CONVIENE CONTADO";
+    document.getElementById("cv-cuota-val").textContent = n + " cuotas";
+    document.getElementById("cv-vp").textContent = fmt(Math.round(vpSum));
+    document.getElementById("cv-winner-sub").textContent = "Valor presente de las " + n + " cuotas hoy (vs. contado " + fmt(cash) + ")";
+    document.getElementById("cv-diff").textContent = cuotasWins
+      ? "Ahorro real est.: +" + fmt(diffVp)
+      : "Pagás " + fmt(Math.abs(diffVp)) + " más en valor real";
+    document.getElementById("cv-each").textContent = fmt(each) + " / mes";
+    document.getElementById("cv-invest").textContent = (balance >= 0 ? "Te sobran +" : "Faltan ") + fmt(Math.abs(Math.round(balance)));
+    document.getElementById("cv-tbody").innerHTML = rowsHtml;
+  }
+  function shareCuotas(mode) {
+    const w = document.getElementById("cv-winner").textContent;
+    const vp = document.getElementById("cv-vp").textContent;
+    const d = document.getElementById("cv-diff").textContent;
+    const msg = w + " · Valor presente: " + vp + " (" + d + "). Calculalo gratis en DólarAhorro AR 👉 ${SITE_URL}/calculadora-cuotas-vs-contado.html";
+    if (mode === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  }
+  calcCuotas();
+  </script>`;
+  return layout({ title: "Calculadora Cuotas Sin Interés vs Contado Argentina (Con IPC INDEC y TNA)", desc: "Descubrí si conviene pagar al contado o en cuotas en Argentina usando la inflación mensual INDEC o tu propia TNA.", path: "/calculadora-cuotas-vs-contado.html", nav: "cuotas", g1: "Calculadora", g2: "Cuotas vs Contado", market, body, schemaJson });
+}
+
+function renderWidget(market) {
+  const { rates, ratesLive } = market;
+  const ts = ratesLive ? fmtArtTime(rates.cripto.fecha) : "dato de respaldo";
+  const embedCode = `<iframe src="${SITE_URL}/widget.html" width="100%" height="230" style="border:0;border-radius:20px;" loading="lazy" title="Cotización Dólar Argentina - DólarAhorro AR"></iframe>`;
+  const body = `
+  <div class="bento-card" style="margin-bottom:1.25rem">
+    <div class="card-header-row">
+      <div><div class="card-title">Cotizaciones de Referencia Hoy (Argentina)</div><div class="card-subtitle">Fuente: DolarApi.com · ${ts}</div></div>
+      <span class="emerald-badge">En Vivo</span>
+    </div>
+    <div class="bento-3col" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="service-tile"><span class="card-subtitle">Dólar Cripto</span><strong style="font-size:1.25rem;color:var(--brand-color)">${fmtArsDec(rates.cripto.venta)}</strong></div>
+      <div class="service-tile"><span class="card-subtitle">Dólar MEP</span><strong style="font-size:1.25rem">${fmtArsDec(rates.bolsa.venta)}</strong></div>
+      <div class="service-tile"><span class="card-subtitle">Dólar Blue</span><strong style="font-size:1.25rem">${fmtArsDec(rates.blue.venta)}</strong></div>
+      <div class="service-tile"><span class="card-subtitle">Oficial + 30%</span><strong style="font-size:1.25rem">${fmtArsDec(rates.tarjeta.venta)}</strong></div>
+    </div>
+  </div>
+  <div class="bento-card">
+    <div class="card-title">Insertá este Widget Gratis en tu Blog o Sitio Web</div>
+    <div class="card-subtitle">Copiá y pegá este código HTML (se actualiza solo desde nuestro servidor)</div>
+    <pre style="margin:.85rem 0;padding:1rem;background:var(--surface-soft);border-radius:14px;overflow-x:auto;font-size:.82rem">${embedCode.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>
+    <button type="button" class="cta-full" style="max-width:320px" onclick="navigator.clipboard.writeText(${JSON.stringify(embedCode)});this.textContent='¡Código copiado!'">Copiar código HTML del Widget</button>
+  </div>`;
+  return layout({ title: "Widget Gratuito de Cotización Dólar Argentina — DólarAhorro AR", desc: "Insertá cotizaciones del dólar en vivo en tu web gratis.", path: "/widget.html", nav: "dashboard", g1: "Widget Gratis", g2: "Para tu Web", market, body });
+}
+
 function renderMarketing(market) {
   const { rates, wallets, plazoFijo, lastInfl } = market;
   const ts = fmtArtTime(rates.cripto.fecha);
@@ -961,7 +1226,7 @@ export default {
     if (p === "/sitemap.xml") {
       const today = new Date().toISOString().split("T")[0];
       const latamKeys = ["mexico", "colombia", "chile", "uruguay"];
-      const all = ["/", "/index.html","/billeteras-virtuales-hoy.html","/calculadora-aguinaldo-sac.html","/calculadora-alquiler-icl-ipc.html","/calculadora-monotributo-categorias.html","/calculadora-plazo-fijo-vs-dolar.html","/kit-financiero-pro.html","/panel-ingresos.html","/marketing/centro-distribucion.html","/latam/index.html",
+      const all = ["/", "/index.html","/calculadora-cuotas-vs-contado.html","/billeteras-virtuales-hoy.html","/calculadora-aguinaldo-sac.html","/calculadora-alquiler-icl-ipc.html","/calculadora-monotributo-categorias.html","/calculadora-plazo-fijo-vs-dolar.html","/kit-financiero-pro.html","/panel-ingresos.html","/marketing/centro-distribucion.html","/widget.html","/latam/index.html",
         ...latamKeys.map(k=>`/latam/dolar-${k}-usdt.html`),
         ...SERVICES.map(s=>`/calculadora/${s[0]}.html`),
         ...FREELANCE.map(f=>`/freelance/${f[0]}.html`),
@@ -1018,6 +1283,8 @@ export default {
     }
 
     if (p === "/" || p === "/index.html") return new Response(renderHome(market), { headers: htmlH });
+    if (p === "/calculadora-cuotas-vs-contado.html") return new Response(renderCuotasVsContado(market), { headers: htmlH });
+    if (p === "/widget.html") return new Response(renderWidget(market), { headers: htmlH });
     if (p === "/billeteras-virtuales-hoy.html") return new Response(renderBilleteras(market), { headers: htmlH });
     if (p === "/panel-ingresos.html") return new Response(renderPanel(market), { headers: htmlH });
     if (p === "/kit-financiero-pro.html") return new Response(renderKit(market), { headers: htmlH });
