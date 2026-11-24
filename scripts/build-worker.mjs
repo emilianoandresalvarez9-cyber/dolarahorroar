@@ -976,7 +976,7 @@ function renderMarketing(market) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const p = url.pathname;
+    const p = url.pathname.replace(/\\/{2,}/g, "/");
 
     if (p === "/googleb64393016b817b96.html") {
       return new Response("google-site-verification: googleb64393016b817b96.html", {
