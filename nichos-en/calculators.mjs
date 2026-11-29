@@ -1,6 +1,8 @@
+import { TAX_GROUP, TAX_CALCS } from "./tax-calcs.mjs";
 // Each calculator: inputs (imperial-first, how US DIYers measure), a compute() body run in the browser,
 // and original explanatory content. compute receives v (input values) and returns [{label, value, main?}].
 export const GROUPS = [
+  TAX_GROUP,
   ["concrete", "Concrete, gravel & landscaping"],
   ["walls", "Walls, floors & paint"],
   ["water", "Pools & aquariums"],
@@ -775,4 +777,6 @@ export const CALCS = [
       ["How do I convert salary to hourly?", "Divide the annual salary by 2,080 for a standard full-time schedule."]
     ]
   }
+,
+  ...TAX_CALCS
 ];
