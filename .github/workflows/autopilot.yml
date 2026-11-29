@@ -10,12 +10,10 @@ on:
       - main
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: 'pages'
+  group: 'autopilot'
   cancel-in-progress: false
 
 jobs:
@@ -39,18 +37,5 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/autopost-telegram.mjs
 
-      - name: Subir artefacto para GitHub Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build_and_expand
-    steps:
-      - name: Publicar automáticamente en GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+# El sitio se publica en Cloudflare Pages (conectado al repo), no en GitHub Pages.
+# Este workflow solo verifica que el build funcione.
