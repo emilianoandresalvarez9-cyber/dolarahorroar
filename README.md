@@ -14,6 +14,18 @@ Plataforma Micro-SaaS de calculadoras financieras con **Motor de SEO Programáti
 
 ---
 
+## 💼 Captación de clientes del estudio (leadGen)
+
+El sitio funciona como imán de clientes para servicios contables:
+
+- **`/servicios.html`**: servicios con precio "desde", cómo trabajamos, preguntas frecuentes y formulario que abre WhatsApp (o el mail) con el mensaje listo.
+- **`/calculadora-monotributo-categorias.html`**: diagnóstico de categoría con la escala ARCA vigente (agosto 2026 a enero 2027), alertas de tope y exclusión, y botón para enviar el resultado al estudio.
+- Bloque "Pedir presupuesto" en la portada, las calculadoras de freelancers y la de aguinaldo.
+
+Para activarlo completá `leadGen` en `config/monetization.json`: `whatsapp` (solo números, con código de país, ej. `5491122334455`), `email`, `studioName`, `matricula` y los precios de `services`. La escala de monotributo está en `scripts/worker-leads.js` (`MONO_SCALE`) y hay que actualizarla cada febrero y agosto.
+
+---
+
 ## 🛠️ Activación en 3 Pasos (Una sola vez, 10 minutos)
 
 ### Paso 1: Poné tus propios links de referido

@@ -63,5 +63,59 @@
     "aadsUnitId": "",
     "adsenseClientId": "",
     "sponsorBannerHtml": "Simulador informativo con fuentes públicas (DolarApi, ArgentinaDatos, BCRA e INDEC). Verificá siempre comisiones e impuestos aplicables con tu entidad."
+  },
+  "leadGen": {
+    "_comentario": "Completá estos datos para recibir consultas. whatsapp: solo números con código de país, ej. 5491122334455. Si whatsapp y email quedan vacíos, el formulario avisa que el contacto no está configurado.",
+    "studioName": "Tu Estudio Contable",
+    "professional": "Contador/a Público/a matriculado/a",
+    "matricula": "",
+    "city": "Atención online en todo el país",
+    "whatsapp": "",
+    "email": "",
+    "responseTime": "Respondemos en el día hábil",
+    "services": [
+      {
+        "id": "alta",
+        "name": "Alta en Monotributo",
+        "desc": "Inscripción en ARCA, elección de categoría y actividad, alta en Ingresos Brutos y primera factura.",
+        "priceFrom": 45000,
+        "unit": "único"
+      },
+      {
+        "id": "abono",
+        "name": "Abono mensual Monotributo",
+        "desc": "Control de facturación, aviso antes de pasarte de categoría, recategorizaciones de enero y julio, y pago de cuotas.",
+        "priceFrom": 35000,
+        "unit": "por mes"
+      },
+      {
+        "id": "freelance",
+        "name": "Freelancers que cobran del exterior",
+        "desc": "Factura E, liquidación de divisas, Payoneer, Wise, Deel o cuentas en USD, y cómo declararlo sin sorpresas.",
+        "priceFrom": 40000,
+        "unit": "por mes"
+      },
+      {
+        "id": "recategorizacion",
+        "name": "Recategorización y exclusión",
+        "desc": "Revisamos tus últimos 12 meses y te decimos si te conviene subir, bajar o pasar a Responsable Inscripto.",
+        "priceFrom": 25000,
+        "unit": "único"
+      },
+      {
+        "id": "ganancias",
+        "name": "Ganancias y Bienes Personales",
+        "desc": "Declaraciones juradas anuales para empleados, autónomos e inversores, con deducciones bien cargadas.",
+        "priceFrom": 60000,
+        "unit": "por DDJJ"
+      },
+      {
+        "id": "deudas",
+        "name": "Regularizar deudas y planes de pago",
+        "desc": "Ordenamos deudas de monotributo, planes de facilidades y bajas de oficio.",
+        "priceFrom": 30000,
+        "unit": "único"
+      }
+    ]
   }
 }
