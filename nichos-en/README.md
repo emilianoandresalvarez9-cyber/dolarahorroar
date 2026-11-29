@@ -1,6 +1,6 @@
 # MeasureTwice: calculadoras de materiales en inglés
 
-Sitio estático con 15 calculadoras para proyectos de casa y hobbies, pensado para público de EE.UU. Ahí los anuncios pagan entre 10 y 20 veces más que en Argentina.
+Sitio estático con 35 calculadoras (31 de materiales y 4 de deducciones fiscales 2025–2028) para proyectos de casa y hobbies, pensado para público de EE.UU. Ahí los anuncios pagan entre 10 y 20 veces más que en Argentina.
 
 - `calculators.mjs`: cada calculadora con sus campos, la fórmula y el texto explicativo.
 - `build.mjs`: genera `dist/` (páginas, sitemap, robots, ads.txt y páginas legales).

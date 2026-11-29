@@ -1,81 +1,81 @@
 {
   "status": "ok",
-  "updatedAt": "2026-11-25T02:48:21.923Z",
-  "fecha": "2026-11-25",
-  "fuente": "dolarapi-live",
+  "updatedAt": "2026-11-29T22:46:37.868Z",
+  "fecha": "2026-11-29",
+  "fuente": "referencia-mercado-ar-2026",
   "monedaBase": "USD",
   "monedaCotizacion": "ARS",
   "cotizaciones": {
     "oficial": {
       "nombre": "Dólar Oficial",
-      "compra": 1565,
-      "venta": 1615,
+      "compra": 1045,
+      "venta": 1085,
       "brechaVsOficialPct": 0
     },
     "mep": {
       "nombre": "Dólar MEP / Bolsa",
-      "compra": 1677.6,
-      "venta": 1695.1,
-      "brechaVsOficialPct": 4.96
+      "compra": 1155,
+      "venta": 1165,
+      "brechaVsOficialPct": 7.37
     },
     "ccl": {
-      "nombre": "Dólar CCL",
-      "compra": 1793.4,
-      "venta": 1797.1,
-      "brechaVsOficialPct": 11.28
+      "nombre": "Dólar Contado con Liquidación (CCL)",
+      "compra": 1175,
+      "venta": 1190,
+      "brechaVsOficialPct": 9.68
     },
     "cripto": {
       "nombre": "Dólar Cripto (USDT / USDC)",
-      "compra": 1749.06,
-      "venta": 1777.74,
-      "brechaVsOficialPct": 10.08
+      "compra": 1175,
+      "venta": 1185,
+      "brechaVsOficialPct": 9.22
     },
     "blue": {
       "nombre": "Dólar Blue",
-      "compra": 1680,
-      "venta": 1700,
-      "brechaVsOficialPct": 5.26
+      "compra": 1185,
+      "venta": 1205,
+      "brechaVsOficialPct": 11.06
     },
     "tarjeta": {
       "nombre": "Dólar Tarjeta / Turista (+30%)",
-      "compra": 2034.5,
-      "venta": 2099.5,
+      "compra": 1358.5,
+      "venta": 1410.5,
       "recargoImpositivoPct": 30
     }
   },
   "analisisAhorro": {
-    "ahorroCriptoVsTarjetaPct": 15.33,
-    "ahorroCriptoVsTarjetaPorUsdArs": 321.76,
-    "ahorroMepVsTarjetaPct": 19.26,
-    "ahorroMepVsTarjetaPorUsdArs": 404.4,
-    "ahorroCada100UsdConCriptoArs": 32176,
-    "ahorroCada100UsdConMepArs": 40440,
-    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1777.74 ARS) o Dólar MEP ($1695.1 ARS) en lugar de Dólar Tarjeta ($2099.5 ARS), ahorrando 15.33% en el acto."
+    "ahorroCriptoVsTarjetaPct": 15.99,
+    "ahorroCriptoVsTarjetaPorUsdArs": 225.5,
+    "ahorroMepVsTarjetaPct": 17.41,
+    "ahorroMepVsTarjetaPorUsdArs": 245.5,
+    "ahorroCada100UsdConCriptoArs": 22550,
+    "ahorroCada100UsdConMepArs": 24550,
+    "recomendacionAutomatica": "Conviene pagar consumos en USD con Dólar Cripto ($1185 ARS) o Dólar MEP ($1165 ARS) en lugar de Dólar Tarjeta ($1410.5 ARS), ahorrando 15.99% en el acto."
   },
   "ejemplosConsumoHoy": {
     "steam50Usd": {
       "montoUsd": 50,
-      "costoTarjetaArs": 104975,
-      "costoCriptoArs": 88887,
-      "ahorroArs": 16088
+      "costoTarjetaArs": 70525,
+      "costoCriptoArs": 59250,
+      "ahorroArs": 11275
     },
     "netflix16Usd": {
       "montoUsd": 15.99,
-      "costoTarjetaArs": 33571,
-      "costoCriptoArs": 28426,
-      "ahorroAnualArs": 61739
+      "costoTarjetaArs": 22554,
+      "costoCriptoArs": 18948,
+      "ahorroAnualArs": 43269
     },
     "chatgpt20Usd": {
       "montoUsd": 20,
-      "costoTarjetaArs": 41990,
-      "costoCriptoArs": 35555,
-      "ahorroAnualArs": 77222
+      "costoTarjetaArs": 28210,
+      "costoCriptoArs": 23700,
+      "ahorroAnualArs": 54120
     },
     "resumen300Usd": {
       "montoUsd": 300,
-      "costoTarjetaArs": 629850,
-      "costoMepArs": 508530,
-      "ahorroArs": 121320
+      "costoTarjetaArs": 423150,
+      "costoMepArs": 349500,
+      "ahorroArs": 73650
     }
   },
   "rutasRecomendadas": {
@@ -105,7 +105,7 @@
       "url": "https://www.binance.com/es-AR"
     },
     "planillaAutomatizada": {
-      "titulo": "Planilla Pro: Control de Dólar, Tarjetas, Monotributo y Billeteras 2026",
+      "titulo": "Planilla Pro Argentina 2026: Monotributo, Gastos en USD, Plazo Fijo y Presupuesto",
       "precioArs": 3500,
       "landingUrl": "https://dolarahorroar.pages.dev/kit-financiero-pro.html",
       "descargaGratisCsv": "https://dolarahorroar.pages.dev/descargas/planilla-pro-completa-2026.csv"

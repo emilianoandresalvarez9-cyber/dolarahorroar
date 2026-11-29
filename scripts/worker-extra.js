@@ -93,7 +93,7 @@ tr.is-cat td{background:var(--brand-soft);font-weight:800}
 function renderMonotributo(market, searchParams) {
   const { rates } = market;
   const act0 = searchParams && searchParams.get("act") === "venta" ? "venta" : "servicios";
-  const ing0 = Math.max(0, Number(searchParams && searchParams.get("ing")) || 20000000);
+  const ing0 = Math.round(qNum(searchParams, "ing", 20000000, 0, 1e12));
   const idx0 = monoCatIndex(MONO_SCALE, ing0, 0, 0, 0);
   const cat0 = idx0 >= 0 ? MONO_SCALE[idx0] : null;
   const cuota0 = cat0 ? (act0 === "venta" ? cat0[6] : cat0[5]) : 0;
@@ -832,7 +832,16 @@ function renderKitPro(market, env, searchParams) {
     g1: "Planilla Pro",
     g2: "Argentina 2026",
     market,
-    body
+    body,
+    schemaJson: {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: MON.kit.title,
+      description: "Planilla para Excel y Google Sheets: monotributo, gastos en USD, plazo fijo vs. billetera y presupuesto mensual.",
+      url: SITE_URL + "/kit-financiero-pro.html",
+      brand: { "@type": "Organization", name: MON.siteName },
+      offers: { "@type": "Offer", price: String(MON.kit.price), priceCurrency: "ARS", availability: "https://schema.org/InStock", url: SITE_URL + "/kit-financiero-pro.html" }
+    }
   });
 }
 
@@ -992,8 +1001,8 @@ function renderLaboral(kind, market) {
       if(isNaN(a)||isNaN(b)||b<a){$('d-rows').innerHTML='<div class="mono-alert warn">Revisá las fechas.</div>';$('d-total').textContent='—';return;}
       let y=b.getUTCFullYear()-a.getUTCFullYear(),m=b.getUTCMonth()-a.getUTCMonth(),dd=b.getUTCDate()-a.getUTCDate();
       if(dd<0)m--; if(m<0){y--;m+=12;}
-      const restoDias=(b-new Date(Date.UTC(a.getUTCFullYear()+y,a.getUTCMonth(),a.getUTCDate())))/DAY;
-      const anios=y+(restoDias>91?1:0);
+      const restoD=(b-new Date(Date.UTC(a.getUTCFullYear()+y,a.getUTCMonth()+m,a.getUTCDate())))/DAY;
+      const anios=y+((m>3||(m===3&&restoD>0))?1:0);
       const prueba=$('d-prueba').checked,prev=$('d-prev').checked;
       const base=tope>0?Math.max(Math.min(s,tope),s*.67):s;
       const rows=[];
@@ -1008,14 +1017,16 @@ function renderLaboral(kind, market) {
         rows.push(['Aguinaldo sobre preaviso',preav/12]);
         if(dia<dm){integ=s/dm*(dm-dia);rows.push(['Integración mes de despido ('+(dm-dia)+' días)',integ]);rows.push(['Aguinaldo sobre integración',integ/12]);}
       }
-      rows.push(['Días trabajados del mes ('+dia+')',s/dm*dia]);
+      const mStart=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),1)),diasMes=Math.round((b-(a>mStart?a:mStart))/DAY)+1;
+      rows.push(['Días trabajados del mes ('+diasMes+')',s/dm*diasMes]);
       const semStart=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()<6?0:6,1));
-      const semDays=b.getUTCMonth()<6?181:184,from=a>semStart?a:semStart;
+      const semEnd=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()<6?6:12,1));
+      const semDays=(semEnd-semStart)/DAY,from=a>semStart?a:semStart;
       const diasSem=Math.max(0,(b-from)/DAY+1);
       rows.push(['Aguinaldo proporcional del semestre',s/2*Math.min(1,diasSem/semDays)]);
       if($('d-vac').checked){
-        const antDic=y+(restoDias>182?1:0);
-        const corr=antDic<5?14:antDic<10?21:antDic<20?28:35;
+        const antDic=(Date.UTC(b.getUTCFullYear(),11,31)-a)/DAY/365.25;
+        const corr=antDic<=5?14:antDic<=10?21:antDic<=20?28:35;
         const yStart=new Date(Date.UTC(b.getUTCFullYear(),0,1)),fromY=a>yStart?a:yStart;
         const diasY=(b-fromY)/DAY+1;
         const vac=s/25*corr*Math.min(1,diasY/365);

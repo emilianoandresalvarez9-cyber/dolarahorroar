@@ -269,6 +269,14 @@ async function getLiveMarketData() {
   };
 }
 
+// JSON seguro para incrustar dentro de <script> (evita cortar el bloque con "</script>" o "<!--" desde datos externos)
+const safeJson = (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+// Lee un parámetro numérico de la URL: si falta o no es finito usa el valor por defecto, y lo acota a [min, max]
+function qNum(sp, key, def, min, max) {
+  const raw = sp ? sp.get(key) : null;
+  const n = raw === null || raw === "" ? def : Number(raw);
+  return Math.min(max, Math.max(min, Number.isFinite(n) ? n : def));
+}
 const fmtArs = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
 const fmtArsDec = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 const fmtNum = (n) => new Intl.NumberFormat("es-AR").format(Math.round(n));
@@ -491,7 +499,7 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
 ${robotsMeta}
 <link rel="icon" type="image/svg+xml" href="${faviconSvg}">
 <link rel="alternate" type="application/rss+xml" title="${escHtml(MON.siteName)} RSS" href="${SITE_URL}/feed.xml">
-<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){} window.__RATES__ = ${JSON.stringify(rates)};</script>
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){} window.__RATES__ = ${safeJson(rates)};</script>
 <title>${escHtml(title)}</title>
 <meta name="description" content="${escHtml(desc)}">
 <link rel="canonical" href="${canonicalUrl}">
@@ -507,7 +515,7 @@ ${robotsMeta}
 <meta name="twitter:title" content="${escHtml(title)}">
 <meta name="twitter:description" content="${escHtml(desc)}">
 <meta name="twitter:image" content="${SITE_URL}/og-image.png">
-<script type="application/ld+json">${JSON.stringify(defaultSchema)}</script>
+<script type="application/ld+json">${safeJson(defaultSchema)}</script>
 <style>${CSS}</style>${EXTRA_CSS}${adsenseHead()}</head><body>
 <div class="app-shell">
   <header class="top-pill-bar">
@@ -658,7 +666,7 @@ ${robotsMeta}
 
 function renderHome(market, searchParams) {
   const { rates, ratesLive, wallets, pfTopMajor, pfTopAll, pfNacion, lastInfl, inflInteranual, inflAcumAnio } = market;
-  const initUsd = Math.max(1, Math.min(1000000, Number(searchParams?.get("usd") || 100)));
+  const initUsd = qNum(searchParams, "usd", 100, 1, 1000000);
   const initIva = searchParams?.get("iva") === "21" ? 21 : 0;
 
   // 4 escenarios reales post-cepo en Argentina (incluyendo cancelar resumen en USD al Oficial / MEP)
@@ -1206,9 +1214,9 @@ function renderBilleteras(market) {
 
   <script>
   (function() {
-    const OFFICIAL_WALLETS = ${JSON.stringify(wallets)};
-    const PF_MAJOR = ${JSON.stringify(pfMajor)};
-    const PF_OTHER = ${JSON.stringify(pfOther.slice(0, 6))};
+    const OFFICIAL_WALLETS = ${safeJson(wallets)};
+    const PF_MAJOR = ${safeJson(pfMajor)};
+    const PF_OTHER = ${safeJson(pfOther.slice(0, 6))};
     const LS_KEY = 'dolarahorro_custom_wallets_v1';
     const LS_EDITS = 'dolarahorro_tna_edits_v1';
     function loadCustom() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; } }
@@ -1370,12 +1378,12 @@ function renderNational(kind, market) {
         </div>
       </div>
       <div class="bento-card">
-        <div class="card-title">Resultado Estimado (${d0} días)</div>
+        <div class="card-title">Resultado Estimado (<span id="pf-dlbl">${d0}</span> días)</div>
         <div class="emerald-visa-card" style="margin-top:.75rem">
           <div class="visa-top"><span>PLAZO FIJO (INTERÉS SIMPLE)</span><span id="pf-breakeven">Dólar MEP equilibrio: ${fmtArs(breakeven0)}</span></div>
           <div class="visa-label">Capital final + interés nominal</div>
           <div class="visa-amount" id="pf-res">${fmtArs(cap0 + pfGain0)} (+${fmtArs(pfGain0)})</div>
-          <div class="visa-footer"><span id="pf-real">${realDiff0 >= 0 ? "Gana +" : "Pierde "}${fmtArs(realDiff0)} vs. IPC</span><span>MEP hoy: ${fmtArsDec(rates.bolsa.venta)}</span></div>
+          <div class="visa-footer"><span id="pf-real">${realDiff0 >= 0 ? "Gana +" : "Pierde "}${fmtArs(Math.abs(realDiff0))} vs. IPC</span><span>MEP hoy: ${fmtArsDec(rates.bolsa.venta)}</span></div>
         </div>
         <div class="alt-row"><div><strong>Billetera Remunerada (Capitalización diaria)</strong><div class="card-subtitle">Verificar tope remunerado de cada entidad</div></div><strong id="wal-res" style="color:var(--brand-color)">+${fmtArs(walGain0)}</strong></div>
         <div class="alt-row"><div><strong>Dólar MEP + Rendimiento USD</strong><div class="card-subtitle" id="usdt-sub">Con suba cambiaria esperada de +${fxVar0}% en el período</div></div><strong id="usdt-res" style="color:var(--brand-color)">${usdtArsGain0 >= 0 ? "+" : ""}${fmtArs(usdtArsGain0)}</strong></div>
@@ -1408,9 +1416,10 @@ function renderNational(kind, market) {
       const infLoss = Math.round(cap * (Math.pow(1 + inf / 100, d / 30) - 1));
       const realDiff = pfGain - infLoss;
       const breakeven = usdInit > 0 ? Math.round((cap + pfGain) / usdInit) : 0;
+      document.getElementById('pf-dlbl').textContent = d;
       document.getElementById('pf-res').textContent = f(cap + pfGain) + ' (+' + f(pfGain) + ')';
       document.getElementById('pf-breakeven').textContent = 'Dólar MEP equilibrio: ' + f(breakeven);
-      document.getElementById('pf-real').textContent = (realDiff >= 0 ? 'Gana +' : 'Pierde ') + f(realDiff) + ' vs. IPC';
+      document.getElementById('pf-real').textContent = (realDiff >= 0 ? 'Gana +' : 'Pierde ') + f(Math.abs(realDiff)) + ' vs. IPC';
       document.getElementById('wal-res').textContent = '+' + f(walGain);
       document.getElementById('usdt-sub').textContent = 'Con variación cambiaria esperada de ' + (fxv >= 0 ? '+' : '') + fxv + '% en ' + d + 'd';
       document.getElementById('usdt-res').textContent = (usdtArsGain >= 0 ? '+' : '') + f(usdtArsGain);
@@ -1581,11 +1590,11 @@ function renderCuotasVsContado(market, searchParams) {
   const defTna = Number(wallets[0]?.tna || pfTopMajor?.tna || 22);
   const topName = wallets[0]?.name || "Billetera ref.";
 
-  const cash0 = Math.max(100, Number(searchParams?.get("contado") || 500000));
-  const total0 = Math.max(100, Number(searchParams?.get("total") || 560000));
-  const n0 = Math.max(2, Math.min(36, Math.round(Number(searchParams?.get("cuotas") || 6))));
-  const inf0 = Math.max(0, Number(searchParams?.get("inf") || inflVal));
-  const tna0 = Math.max(0, Number(searchParams?.get("tna") || defTna));
+  const cash0 = qNum(searchParams, "contado", 500000, 100, 1e12);
+  const total0 = qNum(searchParams, "total", 560000, 100, 1e12);
+  const n0 = Math.round(qNum(searchParams, "cuotas", 6, 2, 36));
+  const inf0 = qNum(searchParams, "inf", inflVal, 0, 100);
+  const tna0 = qNum(searchParams, "tna", defTna, 0, 1000);
 
   // Pre-renderizado SSR exacto (descontando tanto por tasa de oportunidad mensual TEM como por inflación)
   const each0 = total0 / n0;
@@ -1838,7 +1847,7 @@ function renderWidget(market) {
   <div class="bento-card">
     <div class="card-title">Insertá este Widget en tu Blog, Medio o Sitio Web</div>
     <div class="card-subtitle">Copiá y pegá este bloque HTML. Apunta a <code>/embed.html</code> (página dedicada minimalista) e incluye atribución a la fuente.</div>
-    <pre id="widget-code-pre" tabindex="0" style="margin:.85rem 0;padding:1rem;background:var(--surface-soft);border-radius:14px;overflow-x:auto;font-size:.82rem;border:1px solid var(--border-color)">${escHtml(embedCode)}</pre>
+    <pre id="widget-code-pre" tabindex="0" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:.85rem 0;padding:1rem;background:var(--surface-soft);border-radius:14px;overflow-x:auto;font-size:.82rem;border:1px solid var(--border-color)">${escHtml(embedCode)}</pre>
     <span class="copy-wrap">
       <button type="button" class="cta-full copy-btn" style="max-width:320px;margin-top:0" command="--copy" commandfor="widget-code-pre">Copiar código HTML del Widget</button>
       <span class="copy-tip" role="status"></span>
@@ -2000,7 +2009,7 @@ export default {
       return Response.redirect(SITE_URL + "/" + url.search, 301);
     }
 
-    if (p === "/og-image.png" || (p !== "/robots.txt" && (p.endsWith(".png") || p.endsWith(".txt") || p.endsWith(".ico")) && env && env.ASSETS)) {
+    if (p === "/og-image.png" || (p !== "/robots.txt" && p !== "/ads.txt" && (p.endsWith(".png") || p.endsWith(".txt") || p.endsWith(".ico")) && env && env.ASSETS)) {
       if (env && env.ASSETS) {
         return env.ASSETS.fetch(request);
       }
@@ -2015,7 +2024,7 @@ export default {
     }
 
     if (p === "/robots.txt") {
-      return new Response(`User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, {
+      return new Response(`User-agent: *\nAllow: /\nDisallow: /api/planilla/\nDisallow: /descargas/planilla-pro-2026.xlsx\nSitemap: ${SITE_URL}/sitemap.xml\n`, {
         headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" }
       });
     }
@@ -2109,7 +2118,7 @@ export default {
     if (p === "/") return new Response(renderHome(market, url.searchParams), { headers: htmlH });
     if (p === "/calculadora-cuotas-vs-contado.html") return new Response(renderCuotasVsContado(market, url.searchParams), { headers: htmlH });
     if (p === "/embed.html") return new Response(renderEmbed(market), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" } });
-    if (p === "/widget.html") return new Response(renderWidget(market), { headers: htmlH });
+    if (p === "/widget.html") return new Response(renderWidget(market), { headers: thinH });
     if (p === "/billeteras-virtuales-hoy.html") return new Response(renderBilleteras(market), { headers: htmlH });
     if (p === "/kit-financiero-pro.html") return new Response(renderKitPro(market, env || {}, url.searchParams), { headers: htmlH });
     if (p === "/metodologia.html") return new Response(renderTrustPage("metodologia", market), { headers: htmlH });
