@@ -475,7 +475,7 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
     ["/calculadora-monotributo-categorias.html", "Diagnóstico de categoría de Monotributo", "🧾", "monotributo"]
   ];
   const railSecondary = [
-    ["/servicios.html", "Servicios contables", "💼", "contador"],
+    ...(MON.muro.enabled ? [["/muro.html", "El Muro del Dólar", "🧱", "muro"]] : []),
     ["/freelance/cobrar-payoneer-argentina.html", "Simuladores para Freelancers", "💳", "freelance"],
     ["/latam/index.html", "Conversores Latinoamérica", "🌎", "latam"],
     ["/widget.html", "Widget embebible para sitios web", "🧩", "widget"],
@@ -507,7 +507,7 @@ ${robotsMeta}
 <meta name="twitter:description" content="${escHtml(desc)}">
 <meta name="twitter:image" content="${SITE_URL}/og-image.png">
 <script type="application/ld+json">${JSON.stringify(defaultSchema)}</script>
-<style>${CSS}</style>${LEAD_CSS}</head><body>
+<style>${CSS}</style>${EXTRA_CSS}${adsenseHead()}</head><body>
 <div class="app-shell">
   <header class="top-pill-bar">
     <a href="/" class="brand-mark"><span class="brand-icon" aria-hidden="true">$</span><span>${escHtml(MON.siteName)}</span></a>
@@ -525,7 +525,7 @@ ${robotsMeta}
       <a href="/feed.xml" class="icon-circle-btn" aria-label="Suscribirse al Feed RSS de cotizaciones" title="Feed RSS">
         <span aria-hidden="true">📡</span>
       </a>
-      <a href="/servicios.html" class="avatar-pill"${path === "/servicios.html" ? ' aria-current="page"' : ''} style="background:var(--brand-color);color:#fff">Hablar con un contador</a>
+      ${MON.muro.enabled ? `<a href="/muro.html" class="avatar-pill"${path === "/muro.html" ? ' aria-current="page"' : ''} style="background:var(--brand-color);color:#fff">🧱 Muro del Dólar</a>` : `<a href="/kit-financiero-pro.html" class="avatar-pill"${path === "/kit-financiero-pro.html" ? ' aria-current="page"' : ''} style="background:var(--brand-color);color:#fff">Planilla Pro</a>`}
     </div>
   </header>
   <div class="workspace-layout">
@@ -559,7 +559,7 @@ ${robotsMeta}
         </div>
       </div>
       ${body}
-      ${lead ? leadCta(lead) : ""}
+      ${lead ? (MON.muro.enabled ? muroPromo() : kitPromo()) : ""}
       <footer class="site-footer">
         <div>
           <strong>${escHtml(MON.siteName)}</strong> · Herramienta independiente e informativa con datos públicos verificables:
@@ -576,7 +576,7 @@ ${robotsMeta}
           <a href="/calculadora-alquiler-icl-ipc.html">Alquileres IPC</a>
           <a href="/calculadora-aguinaldo-sac.html">Aguinaldo SAC</a>
           <a href="/calculadora-monotributo-categorias.html">Categoría Monotributo</a>
-          <a href="/servicios.html">Servicios contables</a>
+          ${MON.muro.enabled ? `<a href="/muro.html">Muro del Dólar</a>` : ""}
           <a href="/widget.html">Widget Gratis</a>
           <a href="/api/cotizaciones.json">API JSON</a>
           <a href="/metodologia.html">Metodología y Fuentes</a>
@@ -2022,7 +2022,7 @@ export default {
       const latamKeys = ["mexico", "colombia", "chile", "uruguay"];
       const entries = [
         ["/", today],
-        ["/servicios.html", staticDate],
+        ...(MON.muro.enabled ? [["/muro.html", today]] : []),
         ["/calculadora-cuotas-vs-contado.html", today],
         ["/billeteras-virtuales-hoy.html", today],
         ["/calculadora-plazo-fijo-vs-dolar.html", today],
@@ -2046,6 +2046,9 @@ export default {
         headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" }
       });
     }
+
+    const extra = await handleExtraRoutes(request, env || {}, url, p);
+    if (extra) return extra;
 
     const market = await getLiveMarketData();
     const htmlH = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" };
@@ -2104,7 +2107,7 @@ export default {
     if (p === "/embed.html") return new Response(renderEmbed(market), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" } });
     if (p === "/widget.html") return new Response(renderWidget(market), { headers: htmlH });
     if (p === "/billeteras-virtuales-hoy.html") return new Response(renderBilleteras(market), { headers: htmlH });
-    if (p === "/kit-financiero-pro.html") return new Response(renderKit(market), { headers: htmlH });
+    if (p === "/kit-financiero-pro.html") return new Response(renderKitPro(market, env || {}, url.searchParams), { headers: htmlH });
     if (p === "/metodologia.html") return new Response(renderTrustPage("metodologia", market), { headers: htmlH });
     if (p === "/sobre-nosotros.html") return new Response(renderTrustPage("sobre", market), { headers: htmlH });
     if (p === "/privacidad.html") return new Response(renderTrustPage("privacidad", market), { headers: htmlH });
@@ -2116,7 +2119,7 @@ export default {
     if (p === "/calculadora-aguinaldo-sac.html") return new Response(renderNational("aguinaldo", market), { headers: htmlH });
     if (p === "/calculadora-alquiler-icl-ipc.html") return new Response(renderNational("alquiler", market), { headers: htmlH });
     if (p === "/calculadora-monotributo-categorias.html") return new Response(renderMonotributo(market, url.searchParams), { headers: htmlH });
-    if (p === "/servicios.html" || p === "/servicios") return new Response(renderServicios(market, url.searchParams), { headers: htmlH });
+    if (MON.muro.enabled && (p === "/muro.html" || p === "/muro")) return new Response(renderMuro(market, env), { headers: htmlH });
     if (p === "/calculadora-plazo-fijo-vs-dolar.html") return new Response(renderNational("plazofijo", market), { headers: htmlH });
     if (p === "/latam/index.html" || p === "/latam" || p === "/latam/") return new Response(renderLatam(null, market), { headers: htmlH });
 

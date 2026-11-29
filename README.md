@@ -14,15 +14,14 @@ Plataforma Micro-SaaS de calculadoras financieras con **Motor de SEO Programáti
 
 ---
 
-## 💼 Captación de clientes del estudio (leadGen)
+## 💸 Ingresos automáticos
 
-El sitio funciona como imán de clientes para servicios contables:
+Ver **[ACTIVAR-INGRESOS.md](ACTIVAR-INGRESOS.md)** para los pasos (una sola vez) que activan:
 
-- **`/servicios.html`**: servicios con precio "desde", cómo trabajamos, preguntas frecuentes y formulario que abre WhatsApp (o el mail) con el mensaje listo.
-- **`/calculadora-monotributo-categorias.html`**: diagnóstico de categoría con la escala ARCA vigente (agosto 2026 a enero 2027), alertas de tope y exclusión, y botón para enviar el resultado al estudio.
-- Bloque "Pedir presupuesto" en la portada, las calculadoras de freelancers y la de aguinaldo.
-
-Para activarlo completá `leadGen` en `config/monetization.json`: `whatsapp` (solo números, con código de país, ej. `5491122334455`), `email`, `studioName`, `matricula` y los precios de `services`. La escala de monotributo está en `scripts/worker-leads.js` (`MONO_SCALE`) y hay que actualizarla cada febrero y agosto.
+- **Planilla Pro** (`/kit-financiero-pro.html`): cobro por Mercado Pago y descarga inmediata del Excel `assets/planilla-pro-2026.xlsx`, verificando el pago contra la API.
+- **AdSense**: pegando el `ca-pub-...` en `config/monetization.json` se agrega el script y `/ads.txt`.
+- **Calculadora de monotributo** con la escala ARCA vigente (`MONO_SCALE` en `scripts/worker-extra.js`).
+- **El Muro del Dólar** (`/muro.html`, apagado por defecto): grilla de 1.000.000 de píxeles a 1 dólar oficial cada uno, con pago por Mercado Pago y publicación automática.
 
 ---
 
