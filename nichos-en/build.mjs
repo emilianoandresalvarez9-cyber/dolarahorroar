@@ -207,4 +207,7 @@ fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="
 fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 if (ADS) fs.writeFileSync(path.join(DIST, "ads.txt"), `google.com, ${ADS.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync(path.join(DIST, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+// Archivos que se copian tal cual (verificación de Google Search Console, etc.)
+const STATIC = path.join(ROOT, "static");
+if (fs.existsSync(STATIC)) for (const f of fs.readdirSync(STATIC)) fs.copyFileSync(path.join(STATIC, f), path.join(DIST, f));
 console.log(`Built ${Object.keys(pages).length} pages into dist/`);
