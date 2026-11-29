@@ -462,7 +462,7 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
     ["cuotas", "Cuotas vs. Contado", "/calculadora-cuotas-vs-contado.html"],
     ["billeteras", "Tasas y TNA", "/billeteras-virtuales-hoy.html"],
     ["nacionales", "Plazo Fijo y Sueldos", "/calculadora-plazo-fijo-vs-dolar.html"],
-    ["servicios", " Servicios USD", "/calculadora/dolar-steam.html"],
+    ["laboral", "Sueldo y despido", "/calculadora-sueldo-neto.html"],
     ["freelance", "Freelancers", "/freelance/cobrar-payoneer-argentina.html"],
     ["monotributo", "Monotributo", "/calculadora-monotributo-categorias.html"]
   ];
@@ -472,7 +472,8 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
     ["/calculadora-cuotas-vs-contado.html", "Calculadora Cuotas vs. Contado", "⚖️", "cuotas"],
     ["/billeteras-virtuales-hoy.html", "Ranking Billeteras y TNA propia", "📈", "billeteras"],
     ["/calculadora-plazo-fijo-vs-dolar.html", "Plazo Fijo BCRA, Alquileres y Aguinaldo", "🏦", "nacionales"],
-    ["/calculadora-monotributo-categorias.html", "Diagnóstico de categoría de Monotributo", "🧾", "monotributo"]
+    ["/calculadora-monotributo-categorias.html", "Diagnóstico de categoría de Monotributo", "🧾", "monotributo"],
+    ["/calculadora-indemnizacion-despido.html", "Sueldo neto, indemnización y vacaciones", "💼", "laboral"]
   ];
   const railSecondary = [
     ...(MON.muro.enabled ? [["/muro.html", "El Muro del Dólar", "🧱", "muro"]] : []),
@@ -575,6 +576,9 @@ ${robotsMeta}
           <a href="/calculadora-plazo-fijo-vs-dolar.html">Plazo Fijo BCRA</a>
           <a href="/calculadora-alquiler-icl-ipc.html">Alquileres IPC</a>
           <a href="/calculadora-aguinaldo-sac.html">Aguinaldo SAC</a>
+          <a href="/calculadora-sueldo-neto.html">Sueldo neto</a>
+          <a href="/calculadora-indemnizacion-despido.html">Indemnización por despido</a>
+          <a href="/calculadora-vacaciones.html">Vacaciones</a>
           <a href="/calculadora-monotributo-categorias.html">Categoría Monotributo</a>
           ${MON.muro.enabled ? `<a href="/muro.html">Muro del Dólar</a>` : ""}
           <a href="/widget.html">Widget Gratis</a>
@@ -2022,24 +2026,21 @@ export default {
       const latamKeys = ["mexico", "colombia", "chile", "uruguay"];
       const entries = [
         ["/", today],
-        ...(MON.muro.enabled ? [["/muro.html", today]] : []),
+        ["/calculadora-monotributo-categorias.html", today],
+        ["/calculadora-sueldo-neto.html", staticDate],
+        ["/calculadora-indemnizacion-despido.html", staticDate],
+        ["/calculadora-vacaciones.html", staticDate],
+        ["/calculadora-aguinaldo-sac.html", staticDate],
         ["/calculadora-cuotas-vs-contado.html", today],
         ["/billeteras-virtuales-hoy.html", today],
         ["/calculadora-plazo-fijo-vs-dolar.html", today],
         ["/calculadora-alquiler-icl-ipc.html", today],
-        ["/calculadora-aguinaldo-sac.html", staticDate],
-        ["/calculadora-monotributo-categorias.html", today],
         ["/kit-financiero-pro.html", staticDate],
-        ["/widget.html", staticDate],
+        ...(MON.muro.enabled ? [["/muro.html", today]] : []),
         ["/metodologia.html", staticDate],
         ["/sobre-nosotros.html", staticDate],
         ["/privacidad.html", staticDate],
-        ["/terminos.html", staticDate],
-        ["/latam/index.html", today],
-        ...latamKeys.map(k => [`/latam/dolar-${k}-usdt.html`, today]),
-        ...SERVICES.map(s => [`/calculadora/${s[0]}.html`, today]),
-        ...FREELANCE.map(f => [`/freelance/${f[0]}.html`, today]),
-        ...CORE_USD_AMOUNTS.map(a => [`/cuanto-es/${a}-dolares-a-pesos.html`, today])
+        ["/terminos.html", staticDate]
       ];
       const xmlBody = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}\n</urlset>\n`;
       return new Response(xmlBody, {
@@ -2053,6 +2054,9 @@ export default {
     const market = await getLiveMarketData();
     const htmlH = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" };
     const noindexH = { ...htmlH, "X-Robots-Tag": "noindex, nofollow" };
+    // Páginas de plantilla (servicios USD, freelancers, montos, LATAM): útiles para el usuario, pero fuera del índice
+    // para no arriesgar una penalización por contenido masivo repetido.
+    const thinH = { ...htmlH, "X-Robots-Tag": "noindex, follow" };
 
     if (p === "/api/cotizaciones.json") {
       return new Response(JSON.stringify({ source: SITE_URL + "/", ...market }, null, 2), {
@@ -2120,29 +2124,31 @@ export default {
     if (p === "/calculadora-alquiler-icl-ipc.html") return new Response(renderNational("alquiler", market), { headers: htmlH });
     if (p === "/calculadora-monotributo-categorias.html") return new Response(renderMonotributo(market, url.searchParams), { headers: htmlH });
     if (MON.muro.enabled && (p === "/muro.html" || p === "/muro")) return new Response(renderMuro(market, env), { headers: htmlH });
+    if (p === "/calculadora-sueldo-neto.html") return new Response(renderLaboral("sueldo", market), { headers: htmlH });
+    if (p === "/calculadora-indemnizacion-despido.html") return new Response(renderLaboral("despido", market), { headers: htmlH });
+    if (p === "/calculadora-vacaciones.html") return new Response(renderLaboral("vacaciones", market), { headers: htmlH });
     if (p === "/calculadora-plazo-fijo-vs-dolar.html") return new Response(renderNational("plazofijo", market), { headers: htmlH });
-    if (p === "/latam/index.html" || p === "/latam" || p === "/latam/") return new Response(renderLatam(null, market), { headers: htmlH });
+    if (p === "/latam/index.html" || p === "/latam" || p === "/latam/") return new Response(renderLatam(null, market), { headers: thinH });
 
     const lm = p.match(/^\/latam\/dolar-(mexico|colombia|chile|uruguay)-usdt\.html$/);
-    if (lm) return new Response(renderLatam(lm[1], market), { headers: htmlH });
+    if (lm) return new Response(renderLatam(lm[1], market), { headers: thinH });
 
     const sm = p.match(/^\/calculadora\/([a-z0-9-]+)\.html$/);
     if (sm) {
       const found = SERVICES.find(x => x[0] === sm[1]);
-      if (found) return new Response(renderService(found, market), { headers: htmlH });
+      if (found) return new Response(renderService(found, market), { headers: thinH });
     }
 
     const fm = p.match(/^\/freelance\/([a-z0-9-]+)\.html$/);
     if (fm) {
       const found = FREELANCE.find(x => x[0] === fm[1]);
-      if (found) return new Response(renderFreelance(found, market), { headers: htmlH });
+      if (found) return new Response(renderFreelance(found, market), { headers: thinH });
     }
 
     const am = p.match(/^\/cuanto-es\/(\d+)-dolares-a-pesos\.html$/);
     if (am) {
       const num = Math.min(1000000, Math.max(1, Number(am[1])));
-      const isCore = CORE_USD_AMOUNTS.includes(num);
-      return new Response(renderUsdAmount(num, market), { headers: isCore ? htmlH : noindexH });
+      return new Response(renderUsdAmount(num, market), { headers: thinH });
     }
 
     return new Response(renderHome(market, url.searchParams), { status: 404, headers: noindexH });

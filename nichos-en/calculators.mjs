@@ -1,0 +1,387 @@
+// Each calculator: inputs (imperial-first, how US DIYers measure), a compute() body run in the browser,
+// and original explanatory content. compute receives v (input values) and returns [{label, value, main?}].
+export const GROUPS = [
+  ["concrete", "Concrete, gravel & landscaping"],
+  ["walls", "Walls, floors & paint"],
+  ["water", "Pools & aquariums"],
+  ["wood", "Wood & building"],
+  ["craft", "Resin, candles & crafts"],
+  ["energy", "Energy & bills"]
+];
+
+export const CALCS = [
+  {
+    slug: "concrete-slab-calculator", short: "Cubic yards and premix bags for slabs and patios", group: "concrete",
+    name: "Concrete slab calculator",
+    title: "Concrete Slab Calculator: Cubic Yards and 60/80 lb Bags",
+    desc: "Work out how much concrete a slab, patio or footing needs in cubic yards, plus how many 60 lb or 80 lb premix bags to buy, with a waste allowance.",
+    inputs: [
+      { id: "l", label: "Length", unit: "ft", value: 10, step: 0.5 },
+      { id: "w", label: "Width", unit: "ft", value: 10, step: 0.5 },
+      { id: "d", label: "Thickness", unit: "in", value: 4, step: 0.5 },
+      { id: "waste", label: "Extra for waste and uneven ground", unit: "%", value: 10, step: 1 }
+    ],
+    compute: `const cf=v.l*v.w*(v.d/12)*(1+v.waste/100);const cy=cf/27;
+      return [{label:"Concrete needed",value:fmt(cy,2)+" yd³",main:true},{label:"Cubic feet",value:fmt(cf,1)+" ft³"},
+      {label:"80 lb bags (0.60 ft³ each)",value:ceil(cf/0.6)},{label:"60 lb bags (0.45 ft³ each)",value:ceil(cf/0.45)},{label:"Cubic meters",value:fmt(cy*0.764555,2)+" m³"}];`,
+    body: [
+      "Concrete is sold by the cubic yard when it comes off a truck and by the bag when you mix it yourself. Both start from the same number: the volume of the slab. Multiply length by width by thickness, keeping everything in feet, and divide the cubic feet by 27 to get cubic yards.",
+      "Thickness is where most estimates go wrong. A 4 inch patio is 0.333 ft thick, not 0.4. A driveway that will carry a car is usually 5 to 6 inches, and a shed base or walkway is 4 inches. Measure the depth of your forms at a few points, because dug ground is rarely flat, and use the deepest reading.",
+      "Add 5 to 10 percent for spillage, form bulging and the uneven subgrade. Running short in the middle of a pour leaves a cold joint that can crack, so rounding up is cheaper than a second delivery. Ready-mix companies usually have a minimum order around one yard; below about one yard, bags are often the better deal."
+    ],
+    faqs: [
+      ["How many 80 lb bags make a cubic yard?", "About 45. One 80 lb bag of premix yields roughly 0.60 cubic feet, and a cubic yard is 27 cubic feet."],
+      ["How thick should a concrete slab be?", "4 inches for patios, walkways and shed floors, 5 to 6 inches for driveways and garage floors, and thicker with rebar for heavy equipment."],
+      ["Should I order extra concrete?", "Yes. Plan for 5 to 10 percent more than the exact volume to cover spills, uneven ground and forms that flex under the weight."]
+    ]
+  },
+  {
+    slug: "gravel-calculator", short: "Tons of stone for driveways, paths and bases", group: "concrete",
+    name: "Gravel calculator",
+    title: "Gravel Calculator: Tons and Cubic Yards for Driveways and Paths",
+    desc: "Estimate how many tons and cubic yards of gravel or crushed stone you need for a driveway, path or base layer, from length, width and depth.",
+    inputs: [
+      { id: "l", label: "Length", unit: "ft", value: 50, step: 1 },
+      { id: "w", label: "Width", unit: "ft", value: 10, step: 0.5 },
+      { id: "d", label: "Depth", unit: "in", value: 4, step: 0.5 },
+      { id: "dens", label: "Density (crushed stone ≈ 1.4)", unit: "tons/yd³", value: 1.4, step: 0.05 }
+    ],
+    compute: `const cy=v.l*v.w*(v.d/12)/27;const t=cy*v.dens;
+      return [{label:"Gravel needed",value:fmt(t,2)+" tons",main:true},{label:"Cubic yards",value:fmt(cy,2)+" yd³"},{label:"Pounds",value:fmt(t*2000,0)+" lb"},{label:"Metric tonnes",value:fmt(t*0.907185,2)+" t"}];`,
+    body: [
+      "Quarries sell gravel by weight, but you measure your project by area and depth. This calculator turns the volume into tons using the density of the stone, which is about 1.4 tons per cubic yard for crushed stone and pea gravel. River rock and larger stone can run up to 1.5.",
+      "For a new gravel driveway, plan on three layers: about 4 inches of large base stone, 4 inches of medium stone and 2 inches of surface gravel. Calculate each layer separately, because they are often different products at different prices. Paths and patios usually need 2 to 3 inches over compacted soil and landscape fabric.",
+      "Compaction makes gravel settle by roughly 10 to 15 percent, so if the depth you entered is the finished depth, order a little extra. Ask the supplier how they measure a load, since some sell by the loose cubic yard and others by the ton."
+    ],
+    faqs: [
+      ["How much does a cubic yard of gravel weigh?", "Roughly 2,400 to 3,000 lb (1.2 to 1.5 tons), depending on the stone size and how damp it is."],
+      ["How deep should gravel be for a driveway?", "Around 8 to 12 inches in total across base, middle and top layers, with 2 to 3 inches of finishing gravel on top."],
+      ["How much area does a ton of gravel cover?", "At 2 inches deep, one ton covers about 100 square feet. At 4 inches, about 50 square feet."]
+    ]
+  },
+  {
+    slug: "mulch-calculator", short: "Cubic yards and bags for garden beds", group: "concrete",
+    name: "Mulch calculator",
+    title: "Mulch Calculator: Cubic Yards and 2 cu ft Bags for Garden Beds",
+    desc: "Find out how much mulch you need for a garden bed in cubic yards and in 2 or 3 cubic foot bags, based on bed area and depth.",
+    inputs: [
+      { id: "a", label: "Bed area", unit: "ft²", value: 200, step: 5 },
+      { id: "d", label: "Mulch depth", unit: "in", value: 3, step: 0.5 }
+    ],
+    compute: `const cf=v.a*v.d/12;const cy=cf/27;
+      return [{label:"Mulch needed",value:fmt(cy,2)+" yd³",main:true},{label:"2 ft³ bags",value:ceil(cf/2)},{label:"3 ft³ bags",value:ceil(cf/3)},{label:"Cubic feet",value:fmt(cf,1)+" ft³"}];`,
+    body: [
+      "Mulch is sold loose by the cubic yard or in bags measured in cubic feet, usually 2 or 3 cubic feet. Measure the bed area, choose a depth and the calculator converts it to both. For an odd-shaped bed, split it into rectangles and circles, add up the areas, then enter the total.",
+      "Two to three inches is the sweet spot for most beds: enough to block weeds and hold moisture, not so much that it smothers roots. Refreshing an existing layer usually needs only an inch. Keep mulch a few inches away from tree trunks and plant stems so the bark can breathe.",
+      "One cubic yard covers about 108 square feet at 3 inches deep. If you need more than about 3 yards, bulk delivery is usually cheaper than bags, and a lot less plastic to carry."
+    ],
+    faqs: [
+      ["How many bags of mulch are in a yard?", "13.5 bags of 2 cubic feet, or 9 bags of 3 cubic feet."],
+      ["How deep should mulch be?", "2 to 3 inches for most garden beds, 3 to 4 inches around trees (kept off the trunk), and about 1 inch to top up last year's layer."],
+      ["How much does one yard of mulch cover?", "About 324 ft² at 1 inch, 162 ft² at 2 inches and 108 ft² at 3 inches."]
+    ]
+  },
+  {
+    slug: "paint-calculator", short: "Gallons for a room, minus doors and windows", group: "walls",
+    name: "Paint calculator",
+    title: "Paint Calculator: How Many Gallons for a Room",
+    desc: "Calculate how many gallons of paint you need for a room from wall size, doors, windows and number of coats, with quart rounding for small jobs.",
+    inputs: [
+      { id: "p", label: "Room perimeter (total wall length)", unit: "ft", value: 48, step: 1 },
+      { id: "h", label: "Wall height", unit: "ft", value: 8, step: 0.5 },
+      { id: "doors", label: "Doors", unit: "count", value: 1, step: 1 },
+      { id: "win", label: "Windows", unit: "count", value: 2, step: 1 },
+      { id: "coats", label: "Coats", unit: "count", value: 2, step: 1 },
+      { id: "cov", label: "Coverage per gallon", unit: "ft²", value: 350, step: 10 }
+    ],
+    compute: `const area=Math.max(0,v.p*v.h-v.doors*21-v.win*15);const gal=area*v.coats/v.cov;
+      return [{label:"Paint needed",value:fmt(gal,2)+" gal",main:true},{label:"Buy",value:(q=>Math.floor(q/4)+" gal"+(q%4?" + "+(q%4)+" qt":""))(ceil(gal*4))},{label:"Paintable wall area",value:fmt(area,0)+" ft²"},{label:"Liters",value:fmt(gal*3.78541,1)+" L"}];`,
+    body: [
+      "A gallon of interior paint covers 350 to 400 square feet per coat on smooth, primed drywall. Textured walls, bare drywall and dramatic color changes soak up more, so drop the coverage to about 300 for those. The calculator subtracts about 21 ft² for each standard door and 15 ft² for each window.",
+      "To get the perimeter, add the lengths of all walls. A 12 by 12 foot room has a perimeter of 48 feet. Two coats is the norm for even color, especially when going from dark to light or when using a paint-and-primer product over patched areas.",
+      "Ceilings are a separate job: multiply room length by width and use ceiling paint coverage. Leftover paint is worth keeping for touch-ups, so the extra quart from rounding up is rarely wasted."
+    ],
+    faqs: [
+      ["How much does a gallon of paint cover?", "Typically 350 to 400 square feet per coat on smooth, primed walls, and less on textured or porous surfaces."],
+      ["Do I really need two coats?", "Usually yes. One coat can look patchy, and two coats give uniform color and better durability."],
+      ["How much paint for a 12x12 room?", "With 8 foot ceilings, one door, two windows and two coats, about 2 gallons."]
+    ]
+  },
+  {
+    slug: "tile-calculator", short: "Tiles and boxes, with grout and cut waste", group: "walls",
+    name: "Tile calculator",
+    title: "Tile Calculator: How Many Tiles and Boxes for a Floor or Wall",
+    desc: "Calculate how many tiles and boxes you need for a floor or wall, using tile size, grout gap and a waste allowance for cuts.",
+    inputs: [
+      { id: "l", label: "Area length", unit: "ft", value: 10, step: 0.5 },
+      { id: "w", label: "Area width", unit: "ft", value: 8, step: 0.5 },
+      { id: "tl", label: "Tile length", unit: "in", value: 12, step: 1 },
+      { id: "tw", label: "Tile width", unit: "in", value: 12, step: 1 },
+      { id: "gap", label: "Grout joint", unit: "in", value: 0.125, step: 0.0625 },
+      { id: "waste", label: "Waste (10% straight, 15% diagonal)", unit: "%", value: 10, step: 1 },
+      { id: "box", label: "Tiles per box", unit: "count", value: 10, step: 1 }
+    ],
+    compute: `const area=v.l*v.w*144;const t=(v.tl+v.gap)*(v.tw+v.gap);const n=ceil(area/t*(1+v.waste/100));
+      return [{label:"Tiles needed",value:n,main:true},{label:"Boxes",value:ceil(n/Math.max(1,v.box))},{label:"Area",value:fmt(v.l*v.w,1)+" ft²"},{label:"Area in m²",value:fmt(v.l*v.w*0.092903,2)+" m²"}];`,
+    body: [
+      "The tile count comes from dividing the area by the footprint of one tile including its grout joint, then adding a waste allowance. Cuts at the edges, around toilets and at doorways always eat tiles, and a few will break or have defects.",
+      "Use 10 percent extra for a straight lay in a simple room and 15 percent or more for diagonal patterns, herringbone or rooms with lots of corners. Large-format tiles create more waste per cut, so lean toward the higher number with anything over 24 inches.",
+      "Buy all your tile from the same lot number so the color matches, and keep a spare box. If a tile cracks in five years, finding the same shade again can be impossible."
+    ],
+    faqs: [
+      ["How much extra tile should I buy?", "10 percent for straight layouts and 15 to 20 percent for diagonal or herringbone patterns."],
+      ["Does grout width matter in the count?", "Slightly. Wider joints mean each tile covers a bit more area, so you need fewer tiles. It matters more with small tiles."],
+      ["How many 12x12 tiles do I need for 100 square feet?", "About 100 tiles before waste, or around 110 with a 10 percent allowance."]
+    ]
+  },
+  {
+    slug: "drywall-calculator", short: "Sheets, screws, mud and tape", group: "walls",
+    name: "Drywall calculator",
+    title: "Drywall Calculator: Sheets, Screws, Mud and Tape",
+    desc: "Estimate how many drywall sheets you need for a room, plus screws, joint compound and tape, for 4x8 or 4x12 panels.",
+    inputs: [
+      { id: "p", label: "Room perimeter", unit: "ft", value: 48, step: 1 },
+      { id: "h", label: "Wall height", unit: "ft", value: 8, step: 0.5 },
+      { id: "ceil", label: "Ceiling area (0 to skip)", unit: "ft²", value: 0, step: 10 },
+      { id: "sheet", label: "Sheet size", type: "select", options: [[32, "4 × 8 ft"], [48, "4 × 12 ft"], [40, "4 × 10 ft"]], value: 32 },
+      { id: "waste", label: "Waste", unit: "%", value: 10, step: 1 }
+    ],
+    compute: `const area=v.p*v.h+v.ceil;const s=ceil(area/v.sheet*(1+v.waste/100));
+      return [{label:"Drywall sheets",value:s,main:true},{label:"Screws (≈ 1 per ft²)",value:ceil(area).toLocaleString("en-US")+" (≈ "+fmt(area/300,1)+" lb)"},{label:"Joint compound (3 coats)",value:fmt(area/100,1)+" gal"},{label:"Paper tape",value:ceil(area*0.37)+" ft"}];`,
+    body: [
+      "Drywall comes in 4 by 8 foot sheets (32 ft²) and 4 by 12 foot sheets (48 ft²). Longer sheets mean fewer seams to tape, but they are heavy and hard to carry through doorways and up stairs. The calculator doesn't subtract doors and windows, because the offcuts are rarely usable and the extra covers mistakes.",
+      "Joint compound and tape scale with area. A common rule of thumb is about one gallon of premixed mud per 100 square feet of board for three coats, and about 0.37 feet of tape per square foot. Plan on roughly one screw per square foot.",
+      "Use 1/2 inch board for most walls, 5/8 inch on ceilings with wider joist spacing or where fire rating is required, and moisture-resistant board in bathrooms."
+    ],
+    faqs: [
+      ["How many sheets of drywall for a 12x12 room?", "With 8 foot walls, about 12 to 13 sheets of 4x8 for the walls, plus 5 for the ceiling."],
+      ["Should I subtract doors and windows?", "Usually not. The cut-out pieces are too small to reuse, and the margin protects you from breakage."],
+      ["How much joint compound do I need?", "Roughly one gallon of premixed compound per 100 square feet of drywall for three coats on seams and screws."]
+    ]
+  },
+  {
+    slug: "wallpaper-calculator", short: "Rolls needed, with pattern repeat", group: "walls",
+    name: "Wallpaper calculator",
+    title: "Wallpaper Calculator: How Many Rolls With Pattern Repeat",
+    desc: "Work out how many rolls of wallpaper you need for a room, accounting for the pattern repeat, roll size and openings.",
+    inputs: [
+      { id: "p", label: "Wall width to cover", unit: "ft", value: 40, step: 1 },
+      { id: "h", label: "Wall height", unit: "ft", value: 8, step: 0.5 },
+      { id: "rw", label: "Roll width", unit: "in", value: 20.5, step: 0.5 },
+      { id: "rl", label: "Roll length", unit: "ft", value: 33, step: 1 },
+      { id: "rep", label: "Pattern repeat (0 for none)", unit: "in", value: 21, step: 0.5 }
+    ],
+    compute: `const drop=v.h*12+v.rep+2;const per=Math.floor(v.rl*12/drop);const strips=ceil(v.p*12/v.rw);const rolls=ceil(strips/Math.max(1,per));
+      return [{label:"Rolls needed",value:rolls,main:true},{label:"Strips (drops)",value:strips},{label:"Strips per roll",value:per},{label:"Length per strip",value:fmt(drop,0)+" in"}];`,
+    body: [
+      "Wallpaper is hung in vertical strips called drops. Each drop is the wall height plus a trim allowance, plus up to one pattern repeat so the design lines up with the strip next to it. The calculator works out how many full drops you can cut from a roll, then how many rolls cover the width of your walls.",
+      "This drop-by-drop method is more accurate than dividing square footage, because leftover pieces shorter than a full drop are waste. A large pattern repeat can cut the number of drops per roll from four to three, which is a 33 percent jump in rolls.",
+      "Measure the width of each wall and add them up. Leave doors and windows in unless they're very wide; the strips above and below them still need full rolls to match. Buy everything from one batch, and one extra roll for repairs."
+    ],
+    faqs: [
+      ["What is a pattern repeat?", "The vertical distance before the design repeats. You need up to one repeat of extra paper per strip to match the pattern across seams."],
+      ["How big is a standard wallpaper roll?", "In the US, a double roll is usually about 20.5 inches wide and 33 feet long. European rolls are about 21 inches by 33 feet."],
+      ["Should I subtract windows and doors?", "Only for very large openings. Strips around openings still use most of a full drop."]
+    ]
+  },
+  {
+    slug: "square-footage-calculator", short: "Room area from feet and inches", group: "walls",
+    name: "Square footage calculator",
+    title: "Square Footage Calculator for Rooms, With Cost per Square Foot",
+    desc: "Calculate the square footage of a room or area from feet and inches, convert to square meters and estimate material cost per square foot.",
+    inputs: [
+      { id: "lf", label: "Length (feet)", unit: "ft", value: 12, step: 1 },
+      { id: "li", label: "Length (inches)", unit: "in", value: 6, step: 1 },
+      { id: "wf", label: "Width (feet)", unit: "ft", value: 10, step: 1 },
+      { id: "wi", label: "Width (inches)", unit: "in", value: 0, step: 1 },
+      { id: "price", label: "Price per square foot (optional)", unit: "$", value: 0, step: 0.25 }
+    ],
+    compute: `const a=(v.lf+v.li/12)*(v.wf+v.wi/12);const r=[{label:"Area",value:fmt(a,2)+" ft²",main:true},{label:"Square meters",value:fmt(a*0.092903,2)+" m²"},{label:"Square yards",value:fmt(a/9,2)+" yd²"}];
+      if(v.price>0)r.push({label:"Material cost",value:"$"+fmt(a*v.price,2)});return r;`,
+    body: [
+      "Square footage is length times width, both in feet. The trick is the inches: 12 feet 6 inches is 12.5 feet, not 12.6. This calculator takes feet and inches separately so you can type exactly what the tape measure says.",
+      "For an L-shaped room, split it into two rectangles, calculate each one and add them. For flooring, carpet and tile, add the waste allowance your installer recommends, usually 5 to 10 percent.",
+      "Carpet is often priced per square yard. Divide square feet by 9 to convert, which the calculator does for you."
+    ],
+    faqs: [
+      ["How do I convert inches to feet for square footage?", "Divide the inches by 12 and add them to the feet. 10 feet 9 inches is 10.75 feet."],
+      ["How do I measure an L-shaped room?", "Split it into two rectangles, find each area, and add them together."],
+      ["How many square feet are in a square meter?", "About 10.764 square feet."]
+    ]
+  },
+  {
+    slug: "aquarium-volume-calculator", short: "Gallons, real water volume and tank weight", group: "water",
+    name: "Aquarium volume calculator",
+    title: "Aquarium Volume Calculator: Gallons, Liters and Water Weight",
+    desc: "Calculate how many gallons and liters your fish tank holds, its real water volume after substrate, and how much the filled tank weighs.",
+    inputs: [
+      { id: "l", label: "Length", unit: "in", value: 36, step: 0.5 },
+      { id: "w", label: "Width (front to back)", unit: "in", value: 18, step: 0.5 },
+      { id: "h", label: "Height", unit: "in", value: 16, step: 0.5 },
+      { id: "sub", label: "Substrate depth", unit: "in", value: 2, step: 0.5 },
+      { id: "gap", label: "Gap below the rim", unit: "in", value: 1, step: 0.5 }
+    ],
+    compute: `const gross=v.l*v.w*v.h/231;const water=v.l*v.w*Math.max(0,v.h-v.sub-v.gap)/231;
+      return [{label:"Tank size",value:fmt(gross,1)+" gal",main:true},{label:"Actual water",value:fmt(water,1)+" gal"},{label:"Liters (actual)",value:fmt(water*3.78541,0)+" L"},{label:"Water weight",value:fmt(water*8.34,0)+" lb"},{label:"Est. filled weight with substrate",value:fmt(water*8.34+v.l*v.w*v.sub/1728*95+gross*1.2,0)+" lb"}];`,
+    body: [
+      "A US gallon is 231 cubic inches, so tank volume is length times width times height in inches, divided by 231. That's the size printed on the box. The water actually inside is less, because substrate, rocks and the gap below the rim take up space.",
+      "Real water volume is what matters for dosing medication, water conditioner and fertilizer, and for sizing heaters and filters. Overdosing by 20 percent because you used the nominal size can stress fish and shrimp.",
+      "Water weighs about 8.34 lb per gallon. A filled 55 gallon tank with gravel and glass is around 600 lb, so make sure the stand and floor can take it, especially on upper floors."
+    ],
+    faqs: [
+      ["How many gallons is a 36x18x16 tank?", "About 44.9 gallons in total, and around 37 gallons of actual water with 2 inches of substrate."],
+      ["How much does a filled aquarium weigh?", "Roughly 10 to 12 lb per gallon once you include glass, substrate and decorations."],
+      ["Should I dose medication by tank size or water volume?", "By actual water volume, which is usually 10 to 20 percent less than the nominal tank size."]
+    ]
+  },
+  {
+    slug: "pool-volume-calculator", short: "Gallons for rectangular and round pools", group: "water",
+    name: "Pool volume calculator",
+    title: "Pool Volume Calculator: Gallons for Rectangular and Round Pools",
+    desc: "Find how many gallons your swimming pool holds, for rectangular or round pools with a shallow and deep end, plus the cost to fill it.",
+    inputs: [
+      { id: "shape", label: "Pool shape", type: "select", options: [[1, "Rectangle"], [2, "Round"]], value: 1 },
+      { id: "l", label: "Length (or diameter for round)", unit: "ft", value: 32, step: 0.5 },
+      { id: "w", label: "Width (ignored for round)", unit: "ft", value: 16, step: 0.5 },
+      { id: "sd", label: "Shallow end depth", unit: "ft", value: 3.5, step: 0.5 },
+      { id: "dd", label: "Deep end depth", unit: "ft", value: 6, step: 0.5 },
+      { id: "rate", label: "Water price per 1,000 gal (optional)", unit: "$", value: 0, step: 0.5 }
+    ],
+    compute: `const avg=(v.sd+v.dd)/2;const cf=v.shape===2?Math.PI*Math.pow(v.l/2,2)*avg:v.l*v.w*avg;const g=cf*7.48052;
+      const r=[{label:"Pool volume",value:fmt(g,0)+" gal",main:true},{label:"Liters",value:fmt(g*3.78541,0)+" L"},{label:"Average depth",value:fmt(avg,2)+" ft"}];
+      if(v.rate>0)r.push({label:"Cost to fill",value:"$"+fmt(g/1000*v.rate,2)});return r;`,
+    body: [
+      "A cubic foot holds 7.48 US gallons. Multiply the surface area by the average depth to get cubic feet, then convert. For a pool with a shallow and deep end, the average of the two depths is a good approximation when the floor slopes evenly.",
+      "Knowing the volume is essential for chemistry. Chlorine, shock, pH adjusters and salt are all dosed per 10,000 gallons, and a guess that's off by a third leads to cloudy water or irritated eyes.",
+      "Choose Round for an above-ground or round pool and put the diameter in the length field. For a kidney or freeform pool, a rectangle using the longest length and average width usually overestimates by about 10 to 15 percent."
+    ],
+    faqs: [
+      ["How many gallons are in a cubic foot?", "7.48 US gallons."],
+      ["How many gallons is a 32x16 pool?", "With a 3.5 ft shallow end and 6 ft deep end, about 18,200 gallons."],
+      ["How do I calculate a round pool's volume?", "π × radius² × average depth × 7.48. For a 24 ft round pool 4 ft deep, that's about 13,500 gallons."]
+    ]
+  },
+  {
+    slug: "board-foot-calculator", short: "Board feet and price for hardwood", group: "wood",
+    name: "Board foot calculator",
+    title: "Board Foot Calculator for Lumber and Hardwood Pricing",
+    desc: "Calculate board feet for hardwood and lumber from thickness, width and length, for any number of boards, and the total price.",
+    inputs: [
+      { id: "t", label: "Thickness", unit: "in", value: 1, step: 0.25 },
+      { id: "w", label: "Width", unit: "in", value: 6, step: 0.25 },
+      { id: "l", label: "Length", unit: "ft", value: 8, step: 0.5 },
+      { id: "n", label: "Number of boards", unit: "count", value: 5, step: 1 },
+      { id: "price", label: "Price per board foot (optional)", unit: "$", value: 0, step: 0.25 }
+    ],
+    compute: `const bf=v.t*v.w*v.l/12*v.n;const r=[{label:"Total board feet",value:fmt(bf,2)+" BF",main:true},{label:"Per board",value:fmt(bf/Math.max(1,v.n),2)+" BF"},{label:"Cubic meters",value:fmt(bf*0.00235974,3)+" m³"}];
+      if(v.price>0)r.push({label:"Total price",value:"$"+fmt(bf*v.price,2)});return r;`,
+    body: [
+      "A board foot is a volume of wood 12 inches by 12 inches by 1 inch: 144 cubic inches. Hardwood dealers price by the board foot because rough lumber comes in random widths and lengths. The formula is thickness in inches times width in inches times length in feet, divided by 12.",
+      "Hardwood thickness is described in quarters: 4/4 is 1 inch, 5/4 is 1.25 inches and 8/4 is 2 inches, measured rough before planing. Use the rough thickness for pricing, even though the finished board will be thinner.",
+      "Plan for 20 to 30 percent waste on furniture projects for knots, checks, defects and grain matching. Dimensional softwood like 2x4s is usually sold per piece, not by the board foot."
+    ],
+    faqs: [
+      ["What is a board foot?", "144 cubic inches of wood, equal to a board 1 inch thick, 12 inches wide and 12 inches long."],
+      ["How many board feet in a 2x4x8?", "Using nominal sizes, 2 × 4 × 8 / 12 = 5.33 board feet."],
+      ["What does 4/4 or 8/4 mean?", "Thickness in quarter inches of rough lumber: 4/4 is 1 inch and 8/4 is 2 inches."]
+    ]
+  },
+  {
+    slug: "fence-calculator", short: "Posts, rails, pickets and concrete", group: "wood",
+    name: "Fence calculator",
+    title: "Fence Calculator: Posts, Rails, Pickets and Concrete",
+    desc: "Estimate the posts, rails, pickets and bags of concrete you need for a wood picket or privacy fence from its length and spacing.",
+    inputs: [
+      { id: "len", label: "Total fence length", unit: "ft", value: 100, step: 1 },
+      { id: "sp", label: "Post spacing", unit: "ft", value: 8, step: 0.5 },
+      { id: "rails", label: "Rails per section", unit: "count", value: 3, step: 1 },
+      { id: "pw", label: "Picket width", unit: "in", value: 5.5, step: 0.25 },
+      { id: "pg", label: "Gap between pickets (0 for privacy)", unit: "in", value: 0, step: 0.25 },
+      { id: "bags", label: "Concrete bags per post", unit: "count", value: 2, step: 1 }
+    ],
+    compute: `const sec=ceil(v.len/v.sp);const posts=sec+1;const pick=ceil(v.len*12/(v.pw+v.pg));
+      return [{label:"Posts",value:posts,main:true},{label:"Sections",value:sec},{label:"Rails",value:sec*v.rails},{label:"Pickets",value:pick},{label:"Concrete bags",value:posts*v.bags}];`,
+    body: [
+      "Fence materials follow from the post spacing. Divide the total length by the spacing to get the number of sections, round up, and add one post for the end. Corners and gates each need an extra post, so add those by hand if your fence turns or has a gate.",
+      "Eight feet is the standard spacing for wood fences because rails come in 8 foot lengths. Six feet is stronger in windy areas or for tall privacy fences. Most 6 foot privacy fences use three rails; a 4 foot picket fence uses two.",
+      "Set posts about one third of their above-ground height into the ground, below the frost line in cold climates, and use one to two 50 lb bags of concrete per post depending on hole size."
+    ],
+    faqs: [
+      ["How far apart should fence posts be?", "6 to 8 feet. Eight feet is standard for wood rails, and closer spacing is stronger."],
+      ["How many pickets for a 100 ft fence?", "With 5.5 inch boards and no gap, about 219 pickets."],
+      ["How much concrete per fence post?", "Usually one or two 50 lb bags, depending on post size and hole diameter."]
+    ]
+  },
+  {
+    slug: "epoxy-resin-calculator", short: "Resin and hardener for river tables and coatings", group: "craft",
+    name: "Epoxy resin calculator",
+    title: "Epoxy Resin Calculator: How Much Resin for a River Table or Coating",
+    desc: "Calculate how much epoxy resin you need for a river table, deep pour or tabletop coating in gallons, liters and ounces, split into resin and hardener.",
+    inputs: [
+      { id: "l", label: "Length", unit: "in", value: 48, step: 0.5 },
+      { id: "w", label: "Width of the pour", unit: "in", value: 8, step: 0.5 },
+      { id: "d", label: "Depth", unit: "in", value: 1, step: 0.0625 },
+      { id: "waste", label: "Extra for leaks and mixing cups", unit: "%", value: 10, step: 1 },
+      { id: "ra", label: "Mix ratio: resin parts", unit: "", value: 1, step: 0.5 },
+      { id: "rb", label: "Mix ratio: hardener parts", unit: "", value: 1, step: 0.5 }
+    ],
+    compute: `const ci=v.l*v.w*v.d*(1+v.waste/100);const gal=ci/231;const oz=gal*128;const tot=v.ra+v.rb;
+      return [{label:"Epoxy needed",value:fmt(gal,2)+" gal",main:true},{label:"Fluid ounces",value:fmt(oz,0)+" fl oz"},{label:"Liters",value:fmt(gal*3.78541,2)+" L"},{label:"Resin (part A)",value:fmt(oz*v.ra/tot,0)+" fl oz"},{label:"Hardener (part B)",value:fmt(oz*v.rb/tot,0)+" fl oz"}];`,
+    body: [
+      "Epoxy needed is simply the volume of the space you're filling: length times width times depth. In inches, divide cubic inches by 231 for US gallons. For a river table, the width is the average width of the river channel, not the whole table.",
+      "Deep-pour epoxies can usually go 1 to 2 inches per layer; tabletop coatings are poured about 1/8 inch thick. Pouring a coating deeper than its rated depth makes it overheat, yellow or crack, so check the product sheet and split a deep project into layers.",
+      "Add 10 percent for resin that soaks into the wood, leaks through the mold and stays in the mixing cups. Most coating epoxies mix 1:1 by volume and many deep-pour products mix 2:1, so enter your product's ratio to see how much of each part to buy."
+    ],
+    faqs: [
+      ["How much epoxy for a river table?", "For a 48 inch long river averaging 8 inches wide and 1 inch deep, about 1.8 gallons including 10 percent extra."],
+      ["How thick can I pour epoxy?", "Coating epoxy about 1/8 inch per layer, deep-pour epoxy 1 to 2 inches or more depending on the product. Always check the label."],
+      ["How much does epoxy cover as a coating?", "One gallon covers about 12 square feet at 1/8 inch thick."]
+    ]
+  },
+  {
+    slug: "candle-wax-calculator", short: "Wax and fragrance oil per batch of jars", group: "craft",
+    name: "Candle wax calculator",
+    title: "Candle Wax Calculator: Wax and Fragrance Oil per Container",
+    desc: "Work out how much wax and fragrance oil you need for your candle jars, by container volume, number of candles and fragrance load.",
+    inputs: [
+      { id: "vol", label: "Container capacity (water)", unit: "fl oz", value: 8, step: 0.5 },
+      { id: "n", label: "Number of candles", unit: "count", value: 12, step: 1 },
+      { id: "fl", label: "Fragrance load", unit: "%", value: 8, step: 0.5 }
+    ],
+    compute: `const waxPer=v.vol*0.86;const total=waxPer*v.n;const wax=total/(1+v.fl/100);const fo=total-wax;
+      return [{label:"Wax",value:fmt(wax,1)+" oz",main:true},{label:"Fragrance oil",value:fmt(fo,1)+" oz"},{label:"Wax in pounds",value:fmt(wax/16,2)+" lb"},{label:"Wax in grams",value:fmt(wax*28.3495,0)+" g"},{label:"Per candle (wax + oil)",value:fmt(waxPer,2)+" oz"}];`,
+    body: [
+      "Containers are sold by how much water they hold, in fluid ounces, but wax is weighed in ounces. Melted soy and paraffin wax are lighter than water, so a jar holds about 86 percent of its water volume in wax by weight. An 8 oz jar takes roughly 6.9 oz of wax and fragrance together.",
+      "Fragrance load is the oil weight as a percentage of the wax weight. Six to ten percent is typical, and most waxes have a maximum around 10 or 12 percent. More oil isn't always a stronger scent; past the wax's limit, oil sweats out of the candle.",
+      "Weigh everything on a kitchen scale rather than measuring by volume, and leave about half an inch of headspace at the top of the jar. Make one test candle before a batch, since wicks behave differently in every jar size."
+    ],
+    faqs: [
+      ["How much wax for an 8 oz candle jar?", "About 6.9 oz of wax and fragrance combined, because wax is lighter than water."],
+      ["What fragrance load should I use?", "Usually 6 to 10 percent of the wax weight. Check your wax's maximum."],
+      ["How many candles does a pound of wax make?", "About two 8 oz jars, or a little more with fragrance oil added."]
+    ]
+  },
+  {
+    slug: "electricity-cost-calculator", short: "What an appliance costs per month", group: "energy",
+    name: "Electricity cost calculator",
+    title: "Electricity Cost Calculator: What an Appliance Costs to Run",
+    desc: "Calculate how much an appliance costs to run per hour, day, month and year from its wattage, hours of use and your electricity rate.",
+    inputs: [
+      { id: "w", label: "Power", unit: "watts", value: 1500, step: 10 },
+      { id: "h", label: "Hours used per day", unit: "h", value: 4, step: 0.5 },
+      { id: "r", label: "Electricity rate", unit: "¢/kWh", value: 17, step: 0.5 }
+    ],
+    compute: `const kwhDay=v.w*v.h/1000;const d=kwhDay*v.r/100;
+      return [{label:"Cost per month",value:"$"+fmt(d*30.42,2),main:true},{label:"Per day",value:"$"+fmt(d,2)},{label:"Per year",value:"$"+fmt(d*365,2)},{label:"Per hour",value:"$"+fmt(v.w/1000*v.r/100,3)},{label:"Energy per month",value:fmt(kwhDay*30.42,1)+" kWh"}];`,
+    body: [
+      "Your bill charges for kilowatt-hours: one kilowatt running for one hour. Multiply an appliance's watts by the hours it runs, divide by 1,000 and multiply by your rate. A 1,500 watt space heater running 4 hours a day uses 6 kWh a day.",
+      "The wattage is on the label or in the manual. Devices that cycle on and off, like fridges, air conditioners and heaters with thermostats, rarely draw full power all the time, so this gives an upper bound. A plug-in energy meter tells you the real use.",
+      "Your rate is on your electricity bill, usually in cents per kWh. The US average is around 16 to 18 cents, but it ranges from about 11 cents to over 30 depending on the state and time of day."
+    ],
+    faqs: [
+      ["How much does it cost to run a 1,500 watt heater?", "At 17¢/kWh, about 25.5 cents per hour, or around $31 a month at 4 hours a day."],
+      ["How do I find an appliance's wattage?", "Check the label on the back or bottom, or multiply volts by amps if only those are listed."],
+      ["What is a kWh?", "A kilowatt-hour: 1,000 watts used for one hour. It's the unit on your electric bill."]
+    ]
+  }
+];

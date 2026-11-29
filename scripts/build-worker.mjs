@@ -117,16 +117,12 @@ async function main() {
   const siteBase = (mon.siteUrl || 'https://dolarahorroar.pages.dev').replace(/\/+$/, '');
   const today = new Date().toISOString().split('T')[0];
   const coreUrls = [
-    '/', ...(monCompact.muro.enabled ? ['/muro.html'] : []), '/calculadora-cuotas-vs-contado.html', '/billeteras-virtuales-hoy.html',
-    '/calculadora-plazo-fijo-vs-dolar.html', '/calculadora-alquiler-icl-ipc.html',
-    '/calculadora-aguinaldo-sac.html', '/calculadora-monotributo-categorias.html',
-    '/kit-financiero-pro.html', '/widget.html', '/metodologia.html',
-    '/sobre-nosotros.html', '/privacidad.html', '/terminos.html', '/latam/index.html',
-    '/latam/dolar-mexico-usdt.html', '/latam/dolar-colombia-usdt.html',
-    '/latam/dolar-chile-usdt.html', '/latam/dolar-uruguay-usdt.html',
-    ...servicesCompact.map((s) => `/calculadora/${s[0]}.html`),
-    ...freelanceCompact.map((f) => `/freelance/${f[0]}.html`),
-    ...[1, 5, 10, 15, 20, 25, 50, 100, 150, 200, 250, 300, 400, 500, 1000, 2000, 5000, 10000].map((a) => `/cuanto-es/${a}-dolares-a-pesos.html`)
+    '/', '/calculadora-monotributo-categorias.html', '/calculadora-sueldo-neto.html',
+    '/calculadora-indemnizacion-despido.html', '/calculadora-vacaciones.html', '/calculadora-aguinaldo-sac.html',
+    '/calculadora-cuotas-vs-contado.html', '/billeteras-virtuales-hoy.html', '/calculadora-plazo-fijo-vs-dolar.html',
+    '/calculadora-alquiler-icl-ipc.html', '/kit-financiero-pro.html',
+    ...(monCompact.muro.enabled ? ['/muro.html'] : []),
+    '/metodologia.html', '/sobre-nosotros.html', '/privacidad.html', '/terminos.html'
   ];
   const cleanSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${coreUrls.map((u) => `  <url><loc>${siteBase}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
   await fs.writeFile(path.join(DIST, 'sitemap.xml'), cleanSitemap, 'utf8');

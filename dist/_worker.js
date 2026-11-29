@@ -470,7 +470,7 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
     ["cuotas", "Cuotas vs. Contado", "/calculadora-cuotas-vs-contado.html"],
     ["billeteras", "Tasas y TNA", "/billeteras-virtuales-hoy.html"],
     ["nacionales", "Plazo Fijo y Sueldos", "/calculadora-plazo-fijo-vs-dolar.html"],
-    ["servicios", " Servicios USD", "/calculadora/dolar-steam.html"],
+    ["laboral", "Sueldo y despido", "/calculadora-sueldo-neto.html"],
     ["freelance", "Freelancers", "/freelance/cobrar-payoneer-argentina.html"],
     ["monotributo", "Monotributo", "/calculadora-monotributo-categorias.html"]
   ];
@@ -480,7 +480,8 @@ function layout({ title, desc, path, nav = "dashboard", g1 = "Cotizaciones Hoy",
     ["/calculadora-cuotas-vs-contado.html", "Calculadora Cuotas vs. Contado", "⚖️", "cuotas"],
     ["/billeteras-virtuales-hoy.html", "Ranking Billeteras y TNA propia", "📈", "billeteras"],
     ["/calculadora-plazo-fijo-vs-dolar.html", "Plazo Fijo BCRA, Alquileres y Aguinaldo", "🏦", "nacionales"],
-    ["/calculadora-monotributo-categorias.html", "Diagnóstico de categoría de Monotributo", "🧾", "monotributo"]
+    ["/calculadora-monotributo-categorias.html", "Diagnóstico de categoría de Monotributo", "🧾", "monotributo"],
+    ["/calculadora-indemnizacion-despido.html", "Sueldo neto, indemnización y vacaciones", "💼", "laboral"]
   ];
   const railSecondary = [
     ...(MON.muro.enabled ? [["/muro.html", "El Muro del Dólar", "🧱", "muro"]] : []),
@@ -583,6 +584,9 @@ ${robotsMeta}
           <a href="/calculadora-plazo-fijo-vs-dolar.html">Plazo Fijo BCRA</a>
           <a href="/calculadora-alquiler-icl-ipc.html">Alquileres IPC</a>
           <a href="/calculadora-aguinaldo-sac.html">Aguinaldo SAC</a>
+          <a href="/calculadora-sueldo-neto.html">Sueldo neto</a>
+          <a href="/calculadora-indemnizacion-despido.html">Indemnización por despido</a>
+          <a href="/calculadora-vacaciones.html">Vacaciones</a>
           <a href="/calculadora-monotributo-categorias.html">Categoría Monotributo</a>
           ${MON.muro.enabled ? `<a href="/muro.html">Muro del Dólar</a>` : ""}
           <a href="/widget.html">Widget Gratis</a>
@@ -2030,24 +2034,21 @@ export default {
       const latamKeys = ["mexico", "colombia", "chile", "uruguay"];
       const entries = [
         ["/", today],
-        ...(MON.muro.enabled ? [["/muro.html", today]] : []),
+        ["/calculadora-monotributo-categorias.html", today],
+        ["/calculadora-sueldo-neto.html", staticDate],
+        ["/calculadora-indemnizacion-despido.html", staticDate],
+        ["/calculadora-vacaciones.html", staticDate],
+        ["/calculadora-aguinaldo-sac.html", staticDate],
         ["/calculadora-cuotas-vs-contado.html", today],
         ["/billeteras-virtuales-hoy.html", today],
         ["/calculadora-plazo-fijo-vs-dolar.html", today],
         ["/calculadora-alquiler-icl-ipc.html", today],
-        ["/calculadora-aguinaldo-sac.html", staticDate],
-        ["/calculadora-monotributo-categorias.html", today],
         ["/kit-financiero-pro.html", staticDate],
-        ["/widget.html", staticDate],
+        ...(MON.muro.enabled ? [["/muro.html", today]] : []),
         ["/metodologia.html", staticDate],
         ["/sobre-nosotros.html", staticDate],
         ["/privacidad.html", staticDate],
-        ["/terminos.html", staticDate],
-        ["/latam/index.html", today],
-        ...latamKeys.map(k => [`/latam/dolar-${k}-usdt.html`, today]),
-        ...SERVICES.map(s => [`/calculadora/${s[0]}.html`, today]),
-        ...FREELANCE.map(f => [`/freelance/${f[0]}.html`, today]),
-        ...CORE_USD_AMOUNTS.map(a => [`/cuanto-es/${a}-dolares-a-pesos.html`, today])
+        ["/terminos.html", staticDate]
       ];
       const xmlBody = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}\n</urlset>\n`;
       return new Response(xmlBody, {
@@ -2061,6 +2062,9 @@ export default {
     const market = await getLiveMarketData();
     const htmlH = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" };
     const noindexH = { ...htmlH, "X-Robots-Tag": "noindex, nofollow" };
+    // Páginas de plantilla (servicios USD, freelancers, montos, LATAM): útiles para el usuario, pero fuera del índice
+    // para no arriesgar una penalización por contenido masivo repetido.
+    const thinH = { ...htmlH, "X-Robots-Tag": "noindex, follow" };
 
     if (p === "/api/cotizaciones.json") {
       return new Response(JSON.stringify({ source: SITE_URL + "/", ...market }, null, 2), {
@@ -2128,29 +2132,31 @@ export default {
     if (p === "/calculadora-alquiler-icl-ipc.html") return new Response(renderNational("alquiler", market), { headers: htmlH });
     if (p === "/calculadora-monotributo-categorias.html") return new Response(renderMonotributo(market, url.searchParams), { headers: htmlH });
     if (MON.muro.enabled && (p === "/muro.html" || p === "/muro")) return new Response(renderMuro(market, env), { headers: htmlH });
+    if (p === "/calculadora-sueldo-neto.html") return new Response(renderLaboral("sueldo", market), { headers: htmlH });
+    if (p === "/calculadora-indemnizacion-despido.html") return new Response(renderLaboral("despido", market), { headers: htmlH });
+    if (p === "/calculadora-vacaciones.html") return new Response(renderLaboral("vacaciones", market), { headers: htmlH });
     if (p === "/calculadora-plazo-fijo-vs-dolar.html") return new Response(renderNational("plazofijo", market), { headers: htmlH });
-    if (p === "/latam/index.html" || p === "/latam" || p === "/latam/") return new Response(renderLatam(null, market), { headers: htmlH });
+    if (p === "/latam/index.html" || p === "/latam" || p === "/latam/") return new Response(renderLatam(null, market), { headers: thinH });
 
     const lm = p.match(/^\/latam\/dolar-(mexico|colombia|chile|uruguay)-usdt\.html$/);
-    if (lm) return new Response(renderLatam(lm[1], market), { headers: htmlH });
+    if (lm) return new Response(renderLatam(lm[1], market), { headers: thinH });
 
     const sm = p.match(/^\/calculadora\/([a-z0-9-]+)\.html$/);
     if (sm) {
       const found = SERVICES.find(x => x[0] === sm[1]);
-      if (found) return new Response(renderService(found, market), { headers: htmlH });
+      if (found) return new Response(renderService(found, market), { headers: thinH });
     }
 
     const fm = p.match(/^\/freelance\/([a-z0-9-]+)\.html$/);
     if (fm) {
       const found = FREELANCE.find(x => x[0] === fm[1]);
-      if (found) return new Response(renderFreelance(found, market), { headers: htmlH });
+      if (found) return new Response(renderFreelance(found, market), { headers: thinH });
     }
 
     const am = p.match(/^\/cuanto-es\/(\d+)-dolares-a-pesos\.html$/);
     if (am) {
       const num = Math.min(1000000, Math.max(1, Number(am[1])));
-      const isCore = CORE_USD_AMOUNTS.includes(num);
-      return new Response(renderUsdAmount(num, market), { headers: isCore ? htmlH : noindexH });
+      return new Response(renderUsdAmount(num, market), { headers: thinH });
     }
 
     return new Response(renderHome(market, url.searchParams), { status: 404, headers: noindexH });
@@ -2992,5 +2998,205 @@ function renderKitPro(market, env, searchParams) {
     g2: "Argentina 2026",
     market,
     body
+  });
+}
+
+// ───────────────────────── Calculadoras laborales (LCT) ─────────────────────────
+// Fórmulas estables de la Ley de Contrato de Trabajo; no dependen de datos mensuales.
+
+function laboralFaq(items) {
+  return `<div class="bento-card"><div class="card-title">Preguntas frecuentes</div>${items.map(([q, a]) => `<details class="faq-item"><summary>${escHtml(q)}</summary><p>${escHtml(a)}</p></details>`).join("")}</div>`;
+}
+
+function laboralLinks(current) {
+  const links = [
+    ["/calculadora-sueldo-neto.html", "Sueldo neto"],
+    ["/calculadora-indemnizacion-despido.html", "Indemnización por despido"],
+    ["/calculadora-vacaciones.html", "Vacaciones"],
+    ["/calculadora-aguinaldo-sac.html", "Aguinaldo"],
+    ["/calculadora-monotributo-categorias.html", "Monotributo"]
+  ].filter(([h]) => h !== current);
+  return `<div class="bento-card"><div class="card-title">Otras calculadoras laborales</div><div class="link-chip-grid">${links.map(([h, l]) => `<a class="link-chip" href="${h}">${l}</a>`).join("")}</div></div>`;
+}
+
+const LABORAL_JS_FMT = `const $=id=>document.getElementById(id);const f=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Math.round(n));const num=id=>Math.max(0,Number($(id).value||0));`;
+
+function renderLaboral(kind, market) {
+  if (kind === "sueldo") {
+    const faqs = [
+      ["¿Cuánto me descuentan del sueldo bruto?", "Como empleado en relación de dependencia te descuentan 11% de jubilación, 3% de PAMI (Ley 19.032) y 3% de obra social: 17% en total. Si estás afiliado al sindicato puede haber una cuota sindical extra, normalmente entre 2% y 3%."],
+      ["¿Qué es el tope de aportes?", "ARCA fija cada mes una base imponible máxima. Si tu bruto la supera, los aportes se calculan solo hasta ese tope. Si sabés el valor vigente, cargalo en el campo opcional."],
+      ["¿Y el impuesto a las Ganancias?", "Si tu sueldo supera el mínimo no imponible, el empleador también te retiene Ganancias. Esta calculadora no lo incluye porque depende de tus deducciones personales."],
+      ["¿El aguinaldo tiene descuentos?", "Sí, el aguinaldo tiene los mismos aportes del 17%. Podés calcularlo en la calculadora de aguinaldo."]
+    ];
+    const body = `
+    <div class="bento-2col">
+      <div class="bento-card">
+        <div class="card-title">Datos de tu sueldo</div>
+        <label class="card-subtitle" for="s-bruto" style="display:block;margin-top:.7rem">Sueldo bruto mensual (ARS):</label>
+        <div class="calc-input-row"><strong>ARS $</strong><input id="s-bruto" type="number" min="0" step="1000" value="1500000" inputmode="numeric"></div>
+        <label class="card-subtitle" for="s-sind">Cuota sindical (%, 0 si no estás afiliado):</label>
+        <div class="calc-input-row"><input id="s-sind" type="number" min="0" max="10" step="0.5" value="0"><strong>%</strong></div>
+        <label class="card-subtitle" for="s-tope">Tope de base imponible vigente (ARS, opcional):</label>
+        <div class="calc-input-row"><strong>ARS $</strong><input id="s-tope" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+      </div>
+      <div class="bento-card" aria-live="polite">
+        <div class="card-title">Lo que cobrás</div>
+        <div class="emerald-visa-card" style="margin-top:.75rem"><div class="visa-top"><span>SUELDO NETO ESTIMADO</span><span>POR MES</span></div><div class="visa-amount" id="s-neto">—</div><div class="visa-footer"><span id="s-pct">—</span><span id="s-usd">—</span></div></div>
+        <div class="alt-row"><span>Jubilación (11%)</span><strong id="s-jub">—</strong></div>
+        <div class="alt-row"><span>PAMI, Ley 19.032 (3%)</span><strong id="s-pami">—</strong></div>
+        <div class="alt-row"><span>Obra social (3%)</span><strong id="s-os">—</strong></div>
+        <div class="alt-row"><span>Cuota sindical</span><strong id="s-sin">—</strong></div>
+        <p class="meta-source">No incluye la retención de Ganancias ni descuentos particulares de tu recibo.</p>
+      </div>
+    </div>
+    ${laboralLinks("/calculadora-sueldo-neto.html")}
+    ${laboralFaq(faqs)}
+    <script>(function(){${LABORAL_JS_FMT}
+      function calc(){const b=num('s-bruto'),t=num('s-tope'),base=t>0?Math.min(b,t):b,sp=num('s-sind')/100;
+        const jub=base*.11,pami=base*.03,os=base*.03,sin=b*sp,neto=b-jub-pami-os-sin;
+        $('s-jub').textContent='- '+f(jub);$('s-pami').textContent='- '+f(pami);$('s-os').textContent='- '+f(os);$('s-sin').textContent=sin?'- '+f(sin):'$ 0';
+        $('s-neto').textContent=f(neto);$('s-pct').textContent=b?('Descuentos: '+((1-neto/b)*100).toFixed(1)+'%'):'—';
+        $('s-usd').textContent='US$ '+new Intl.NumberFormat('es-AR').format(Math.round(neto/window.__RATES__.oficial.venta))+' oficial';}
+      ['s-bruto','s-sind','s-tope'].forEach(id=>$(id).addEventListener('input',calc));calc();})();</script>`;
+    return layout({
+      title: "Calculadora de Sueldo Neto Argentina: de Bruto a Neto (Descuentos 17%)",
+      desc: "Pasá tu sueldo bruto a neto: jubilación 11%, PAMI 3%, obra social 3% y cuota sindical opcional. Con tope de aportes y equivalente en dólares.",
+      path: "/calculadora-sueldo-neto.html", nav: "laboral", g1: "Calculadora de", g2: "sueldo neto", market, body,
+      schemaJson: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
+    });
+  }
+
+  if (kind === "vacaciones") {
+    const faqs = [
+      ["¿Cuántos días de vacaciones me corresponden?", "Según la antigüedad al 31 de diciembre: 14 días corridos con menos de 5 años, 21 días de 5 a 10 años, 28 días de 10 a 20 años y 35 días con más de 20 años (art. 150 de la LCT)."],
+      ["¿Cómo se pagan las vacaciones?", "Cada día de vacaciones se paga dividiendo el sueldo mensual por 25, no por 30 (art. 155 de la LCT). Por eso el mes en que te tomás vacaciones cobrás un poco más."],
+      ["¿Y si trabajé menos de medio año?", "Si no trabajaste al menos la mitad de los días hábiles del año, te corresponde 1 día de vacaciones cada 20 días trabajados (art. 153 de la LCT)."],
+      ["¿Cuándo me las tienen que pagar?", "Al comienzo de las vacaciones, antes de que empiecen (art. 155 de la LCT)."]
+    ];
+    const body = `
+    <div class="bento-2col">
+      <div class="bento-card">
+        <div class="card-title">Tus datos</div>
+        <label class="card-subtitle" for="v-sueldo" style="display:block;margin-top:.7rem">Sueldo bruto mensual (ARS):</label>
+        <div class="calc-input-row"><strong>ARS $</strong><input id="v-sueldo" type="number" min="0" step="1000" value="1500000" inputmode="numeric"></div>
+        <label class="card-subtitle" for="v-ant">Antigüedad al 31 de diciembre (años):</label>
+        <div class="calc-input-row"><input id="v-ant" type="number" min="0" max="60" step="1" value="3"><strong>años</strong></div>
+        <label class="card-subtitle" for="v-dias">Días que te vas a tomar (dejá vacío para usar todos):</label>
+        <div class="calc-input-row"><input id="v-dias" type="number" min="0" max="35" step="1" placeholder="Todos"><strong>días</strong></div>
+      </div>
+      <div class="bento-card" aria-live="polite">
+        <div class="card-title">Resultado</div>
+        <div class="mono-result">
+          <div class="mono-kpi"><span>Días que te corresponden</span><strong id="v-corr">—</strong></div>
+          <div class="mono-kpi"><span>Valor de cada día</span><strong id="v-dia">—</strong></div>
+        </div>
+        <div class="emerald-visa-card"><div class="visa-top"><span>PAGO DE VACACIONES</span><span>BRUTO</span></div><div class="visa-amount" id="v-total">—</div><div class="visa-footer"><span id="v-plus">—</span><span>Sueldo ÷ 25</span></div></div>
+        <p class="meta-source">Montos brutos: se les aplican los mismos descuentos que al sueldo.</p>
+      </div>
+    </div>
+    ${laboralLinks("/calculadora-vacaciones.html")}
+    ${laboralFaq(faqs)}
+    <script>(function(){${LABORAL_JS_FMT}
+      function calc(){const s=num('v-sueldo'),a=num('v-ant');const corr=a<5?14:a<10?21:a<20?28:35;
+        const raw=$('v-dias').value;const d=raw===''?corr:Math.min(corr,num('v-dias'));
+        const dia=s/25,total=dia*d,normal=s/30*d;
+        $('v-corr').textContent=corr+' días';$('v-dia').textContent=f(dia);$('v-total').textContent=f(total);
+        $('v-plus').textContent='+'+f(total-normal)+' vs. días comunes';}
+      ['v-sueldo','v-ant','v-dias'].forEach(id=>$(id).addEventListener('input',calc));calc();})();</script>`;
+    return layout({
+      title: "Calculadora de Vacaciones Argentina: Días y Cuánto Cobrás (Sueldo ÷ 25)",
+      desc: "Calculá cuántos días de vacaciones te corresponden por antigüedad y cuánto cobrás: cada día vale el sueldo dividido 25, según la Ley de Contrato de Trabajo.",
+      path: "/calculadora-vacaciones.html", nav: "laboral", g1: "Calculadora de", g2: "vacaciones", market, body,
+      schemaJson: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
+    });
+  }
+
+  // despido
+  const faqs = [
+    ["¿Cómo se calcula la indemnización por antigüedad?", "Un sueldo por cada año trabajado o fracción mayor a 3 meses, tomando la mejor remuneración mensual, normal y habitual del último año (art. 245 de la LCT). Nunca puede ser menor a un sueldo."],
+    ["¿Qué entra en la mejor remuneración?", "Los conceptos que se pagan todos los meses. No se incluyen el aguinaldo, las vacaciones ni los premios que no son mensuales."],
+    ["¿Existe un tope?", "Sí: la base no puede superar 3 veces el promedio del convenio colectivo. Pero el tope nunca puede reducir la base por debajo del 67% de tu mejor remuneración. Si conocés el tope de tu convenio, cargalo."],
+    ["¿Qué es el preaviso?", "Si te despiden sin avisarte con anticipación, te deben 1 mes de sueldo con hasta 5 años de antigüedad y 2 meses con más de 5 años. En período de prueba son 15 días y no hay indemnización por antigüedad."],
+    ["¿Qué es la integración del mes de despido?", "Si te despiden sin preaviso antes de fin de mes, te pagan los días que faltan para completar ese mes."],
+    ["¿Cambió algo con la reforma laboral de 2026?", "La reforma redefinió qué conceptos entran en la base y creó un Fondo de Asistencia Laboral. Parte de sus cambios estuvo suspendida por una medida cautelar, así que conviene confirmar tu caso con un abogado laboralista. La estructura del cálculo (años, preaviso e integración) es la misma."]
+  ];
+  const today = new Date();
+  const iso = d => d.toISOString().slice(0, 10);
+  const ingreso0 = new Date(Date.UTC(today.getUTCFullYear() - 4, 2, 1));
+  const body = `
+  <div class="bento-2col">
+    <div class="bento-card">
+      <div class="card-title">Datos del despido</div>
+      <label class="card-subtitle" for="d-sueldo" style="display:block;margin-top:.7rem">Mejor sueldo bruto mensual del último año (ARS):</label>
+      <div class="calc-input-row"><strong>ARS $</strong><input id="d-sueldo" type="number" min="0" step="1000" value="1500000" inputmode="numeric"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem">
+        <div><label class="card-subtitle" for="d-in">Fecha de ingreso</label><div class="calc-input-row"><input id="d-in" type="date" value="${iso(ingreso0)}"></div></div>
+        <div><label class="card-subtitle" for="d-out">Fecha de despido</label><div class="calc-input-row"><input id="d-out" type="date" value="${iso(today)}"></div></div>
+      </div>
+      <label class="card-subtitle" for="d-tope">Tope del convenio (ARS, opcional):</label>
+      <div class="calc-input-row"><strong>ARS $</strong><input id="d-tope" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+      <label style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem;font-size:.9rem"><input type="checkbox" id="d-prev"> Me avisaron con preaviso</label>
+      <label style="display:flex;gap:.5rem;align-items:center;margin-top:.4rem;font-size:.9rem"><input type="checkbox" id="d-prueba"> Estaba en período de prueba</label>
+      <label style="display:flex;gap:.5rem;align-items:center;margin-top:.4rem;font-size:.9rem"><input type="checkbox" id="d-vac" checked> No me tomé las vacaciones de este año</label>
+    </div>
+    <div class="bento-card" aria-live="polite">
+      <div class="card-title">Liquidación final estimada</div>
+      <div class="emerald-visa-card" style="margin-top:.75rem"><div class="visa-top"><span>TOTAL BRUTO ESTIMADO</span><span id="d-anios">—</span></div><div class="visa-amount" id="d-total">—</div><div class="visa-footer"><span id="d-usd">—</span><span>Despido sin causa</span></div></div>
+      <div id="d-rows"></div>
+      <p class="meta-source">Estimación orientativa. No incluye multas, horas extra adeudadas ni intereses. Ante un despido, consultá con un abogado laboralista o el Ministerio de Trabajo antes de firmar.</p>
+    </div>
+  </div>
+  ${laboralLinks("/calculadora-indemnizacion-despido.html")}
+  ${laboralFaq(faqs)}
+  <script>(function(){${LABORAL_JS_FMT}
+    const DAY=86400000;
+    function calc(){
+      const s=num('d-sueldo'),tope=num('d-tope');
+      const a=new Date($('d-in').value+'T00:00:00Z'),b=new Date($('d-out').value+'T00:00:00Z');
+      if(isNaN(a)||isNaN(b)||b<a){$('d-rows').innerHTML='<div class="mono-alert warn">Revisá las fechas.</div>';$('d-total').textContent='—';return;}
+      let y=b.getUTCFullYear()-a.getUTCFullYear(),m=b.getUTCMonth()-a.getUTCMonth(),dd=b.getUTCDate()-a.getUTCDate();
+      if(dd<0)m--; if(m<0){y--;m+=12;}
+      const restoDias=(b-new Date(Date.UTC(a.getUTCFullYear()+y,a.getUTCMonth(),a.getUTCDate())))/DAY;
+      const anios=y+(restoDias>91?1:0);
+      const prueba=$('d-prueba').checked,prev=$('d-prev').checked;
+      const base=tope>0?Math.max(Math.min(s,tope),s*.67):s;
+      const rows=[];
+      const indem=prueba?0:Math.max(1,anios)*base;
+      if(!prueba)rows.push(['Indemnización por antigüedad ('+Math.max(1,anios)+(Math.max(1,anios)===1?' sueldo':' sueldos')+')',indem]);
+      const dm=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate(),dia=b.getUTCDate();
+      let preav=0,integ=0;
+      if(!prev){
+        const totalAnt=(b-a)/DAY/365.25;
+        preav=prueba?s/2:(totalAnt>5?2*s:s);
+        rows.push(['Preaviso ('+(prueba?'15 días':totalAnt>5?'2 meses':'1 mes')+')',preav]);
+        rows.push(['Aguinaldo sobre preaviso',preav/12]);
+        if(dia<dm){integ=s/dm*(dm-dia);rows.push(['Integración mes de despido ('+(dm-dia)+' días)',integ]);rows.push(['Aguinaldo sobre integración',integ/12]);}
+      }
+      rows.push(['Días trabajados del mes ('+dia+')',s/dm*dia]);
+      const semStart=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()<6?0:6,1));
+      const semDays=b.getUTCMonth()<6?181:184,from=a>semStart?a:semStart;
+      const diasSem=Math.max(0,(b-from)/DAY+1);
+      rows.push(['Aguinaldo proporcional del semestre',s/2*Math.min(1,diasSem/semDays)]);
+      if($('d-vac').checked){
+        const antDic=y+(restoDias>182?1:0);
+        const corr=antDic<5?14:antDic<10?21:antDic<20?28:35;
+        const yStart=new Date(Date.UTC(b.getUTCFullYear(),0,1)),fromY=a>yStart?a:yStart;
+        const diasY=(b-fromY)/DAY+1;
+        const vac=s/25*corr*Math.min(1,diasY/365);
+        rows.push(['Vacaciones no gozadas proporcionales',vac]);rows.push(['Aguinaldo sobre vacaciones',vac/12]);
+      }
+      const total=rows.reduce((t,r)=>t+r[1],0);
+      $('d-rows').innerHTML=(tope>0&&s>tope?'<div class="mono-alert warn">Se aplicó el tope del convenio con el piso del 67%: base '+f(base)+'.</div>':'')+rows.map(r=>'<div class="alt-row"><span>'+r[0]+'</span><strong>'+f(r[1])+'</strong></div>').join('');
+      $('d-total').textContent=f(total);$('d-anios').textContent=y+' años y '+m+' meses';
+      $('d-usd').textContent='US$ '+new Intl.NumberFormat('es-AR').format(Math.round(total/window.__RATES__.oficial.venta))+' oficial';
+    }
+    ['d-sueldo','d-in','d-out','d-tope','d-prev','d-prueba','d-vac'].forEach(id=>$(id).addEventListener('input',calc));calc();
+  })();</script>`;
+  return layout({
+    title: "Calculadora de Indemnización por Despido 2026: Liquidación Final Sin Causa",
+    desc: "Calculá tu indemnización por despido sin causa: antigüedad (art. 245), preaviso, integración del mes, aguinaldo y vacaciones proporcionales. Con tope de convenio y piso del 67%.",
+    path: "/calculadora-indemnizacion-despido.html", nav: "laboral", g1: "Calculadora de", g2: "indemnización por despido", market, body,
+    schemaJson: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }
   });
 }
