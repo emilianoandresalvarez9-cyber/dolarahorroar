@@ -49,8 +49,8 @@ export const TAX_CALCS = [
   {
     slug: "car-loan-interest-deduction-calculator", short: "Does your car qualify? VIN check and deduction", group: "tax",
     name: "Car loan interest deduction calculator",
-    title: "Car Loan Interest Deduction Calculator 2026 + VIN Check (Made in USA)",
-    desc: "Check whether your car loan interest is deductible under the new rule for 2025 to 2028: look up where your car was assembled by VIN, then estimate your deduction and tax savings.",
+    title: "Car Loan Interest Deduction Calculator + VIN Check (Made in USA)",
+    desc: "Is your car loan interest deductible for 2025 to 2028? Check where your car was assembled by VIN, then estimate your deduction and tax savings.",
     note: TAX_NOTE,
     extra: VIN_WIDGET,
     inputs: [
@@ -61,12 +61,12 @@ export const TAX_CALCS = [
       BRACKET("22")
     ],
     compute: `const th=v.fs==2?200000:100000;const over=Math.max(0,v.magi-th);
-      const cap=Math.max(0,10000-200*Math.ceil(over/1000-1e-9));const ded=v.q==1?Math.min(v.int,cap):0;
-      const status=v.q!=1?"Vehicle doesn't qualify":(cap===0?"Phased out by income":(cap<10000?"Partly phased out":"Full limit available"));
-      return [{label:"Your deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Your limit after the income phase-out",value:"$"+fmt(cap,0)},{label:"Status",value:status}];`,
+      const capped=Math.min(v.int,10000);const red=200*Math.ceil(over/1000-1e-9);const ded=v.q==1?Math.max(0,capped-red):0;
+      const status=v.q!=1?"Vehicle doesn't qualify":(capped===0?"No interest entered":(ded===0?"Phased out by income":(red>0?"Partly phased out":"Full amount deductible")));
+      return [{label:"Your deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Interest counted (max $10,000)",value:"$"+fmt(capped,0)},{label:"Income phase-out reduction",value:"$"+fmt(red,0)},{label:"Status",value:status}];`,
     body: [
       "For tax years 2025 through 2028 you can deduct up to $10,000 a year of interest on a loan used to buy a new car, SUV, minivan, van, pickup or motorcycle for personal use. The vehicle must have its final assembly in the United States and weigh under 14,000 pounds. The loan must be taken out after December 31, 2024 and secured by a lien on the vehicle. Used vehicles, leases and business vehicles don't qualify.",
-      "The $10,000 limit shrinks by $200 for each $1,000 (or part of $1,000) of modified adjusted gross income above $100,000, or $200,000 if you file jointly. At $150,000 single income the deduction is gone. You don't need to itemize: it's claimed on the new Schedule 1-A, and you must report the vehicle's VIN on your return.",
+      "Your deduction, after the $10,000 cap, shrinks by $200 for each $1,000 (or part of $1,000) of modified adjusted gross income above $100,000, or $200,000 if you file jointly. The cut comes off the interest you actually paid, so $1,800 of interest is fully phased out once single MAGI passes $108,000, and even the full $10,000 is gone above $150,000. You don't need to itemize: it's claimed on the new Schedule 1-A, and you must report the vehicle's VIN on your return.",
       "To check final assembly, look at the \"Final assembly point\" on the window sticker or decode the VIN, which shows the plant of manufacture. The same model can be built in different countries depending on trim and year, so check your own vehicle rather than the model in general. A deduction lowers taxable income, so the tax you save is roughly the deduction times your tax bracket."
     ],
     faqs: [
@@ -87,12 +87,12 @@ export const TAX_CALCS = [
       FILING,
       BRACKET("12")
     ],
-    compute: `const th=v.fs==2?300000:150000;const cap=Math.max(0,25000-100*Math.floor(Math.max(0,v.magi-th)/1000));
-      const ded=Math.min(v.tips,cap);
-      return [{label:"Your tip deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated federal income tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Your limit after the income phase-out",value:"$"+fmt(cap,0)},{label:"Tips still taxed",value:"$"+fmt(Math.max(0,v.tips-ded),0)}];`,
+    compute: `const th=v.fs==2?300000:150000;const red=100*Math.floor(Math.max(0,v.magi-th)/1000);
+      const ded=Math.max(0,Math.min(v.tips,25000)-red);
+      return [{label:"Your tip deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated federal income tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Income phase-out reduction",value:"$"+fmt(red,0)},{label:"Tips still taxed",value:"$"+fmt(Math.max(0,v.tips-ded),0)}];`,
     body: [
       "For tax years 2025 through 2028, workers in jobs that customarily receive tips can deduct up to $25,000 of qualified tips per return. Qualified tips are voluntary cash or card tips, reported on your W-2, a 1099 or Form 4137. The occupation has to be on the IRS list of jobs that customarily received tips on or before December 31, 2024.",
-      "The $25,000 limit drops by $100 for each $1,000 of modified adjusted gross income above $150,000, or $300,000 for married couples filing jointly. Married couples must file jointly to claim it, and the person who earned the tips needs a Social Security number valid for work.",
+      "Your deduction, after the $25,000 cap, drops by $100 for each full $1,000 of modified adjusted gross income above $150,000, or $300,000 for married couples filing jointly. The cut comes off the tips you can actually deduct, so $18,000 of tips is fully phased out once single MAGI reaches $330,000. Married couples must file jointly to claim it, and the person who earned the tips needs a Social Security number valid for work.",
       "The deduction only lowers federal income tax. Social Security and Medicare taxes are still withheld from tips, and state income tax depends on your state. You don't need to itemize: the deduction goes on Schedule 1-A."
     ],
     faqs: [
@@ -105,7 +105,7 @@ export const TAX_CALCS = [
     slug: "no-tax-on-overtime-calculator", short: "Which part of overtime pay is deductible", group: "tax",
     name: "No tax on overtime calculator",
     title: "No Tax on Overtime Calculator: How Much Overtime Is Deductible",
-    desc: "Work out the deductible part of your overtime pay under the new rule for 2025 to 2028: only the extra half of time-and-a-half counts, up to $12,500 or $25,000 for couples.",
+    desc: "Work out the deductible part of your overtime pay for 2025 to 2028: only the extra half of time-and-a-half counts, up to $12,500 ($25,000 joint).",
     note: TAX_NOTE,
     inputs: [
       { id: "rate", label: "Regular hourly rate", unit: "$/h", value: 24, step: 0.5 },
@@ -116,11 +116,11 @@ export const TAX_CALCS = [
       BRACKET("12")
     ],
     compute: `const hrs=v.oth*v.wk;const prem=0.5*v.rate*hrs;const th=v.fs==2?300000:150000;
-      const cap=Math.max(0,(v.fs==2?25000:12500)-100*Math.floor(Math.max(0,v.magi-th)/1000));const ded=Math.min(prem,cap);
-      return [{label:"Your overtime deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated federal income tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Total overtime pay (1.5×)",value:"$"+fmt(1.5*v.rate*hrs,0)},{label:"Deductible \\"half\\" premium",value:"$"+fmt(prem,0)},{label:"Your limit after the income phase-out",value:"$"+fmt(cap,0)}];`,
+      const red=100*Math.floor(Math.max(0,v.magi-th)/1000);const ded=Math.max(0,Math.min(prem,v.fs==2?25000:12500)-red);
+      return [{label:"Your overtime deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated federal income tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Total overtime pay (1.5×)",value:"$"+fmt(1.5*v.rate*hrs,0)},{label:"Deductible \\"half\\" premium",value:"$"+fmt(prem,0)},{label:"Income phase-out reduction",value:"$"+fmt(red,0)}];`,
     body: [
       "For tax years 2025 through 2028, you can deduct qualified overtime pay: the part of overtime required by the Fair Labor Standards Act that is above your regular rate. If you earn time-and-a-half, only the extra half counts. At $24 an hour, each overtime hour pays $36, and $12 of it is deductible.",
-      "The maximum deduction is $12,500 a year, or $25,000 for married couples filing jointly. It drops by $100 for each $1,000 of modified adjusted gross income above $150,000, or $300,000 for joint filers. Married couples must file jointly, and the worker needs a Social Security number valid for work.",
+      "The maximum deduction is $12,500 a year, or $25,000 for married couples filing jointly. Your deduction, after that cap, drops by $100 for each full $1,000 of modified adjusted gross income above $150,000, or $300,000 for joint filers. Married couples must file jointly, and the worker needs a Social Security number valid for work.",
       "Overtime that your employer pays voluntarily or under a union contract, beyond what the FLSA requires, generally doesn't count. Exempt salaried employees usually aren't owed FLSA overtime, so they usually can't claim it. The deduction lowers federal income tax only; Social Security and Medicare still apply."
     ],
     faqs: [
@@ -146,7 +146,7 @@ export const TAX_CALCS = [
       return [{label:"Your senior deduction",value:"$"+fmt(ded,0),main:true},{label:"Estimated tax saved",value:"$"+fmt(ded*v.br/100,0)},{label:"Per person after the phase-out",value:"$"+fmt(each,0)},{label:"People counted",value:String(people)}];`,
     body: [
       "For tax years 2025 through 2028, each person aged 65 or older by the end of the year can deduct an extra $6,000, or $12,000 for a married couple when both qualify. It comes on top of the additional standard deduction that seniors already get, and you can claim it whether you itemize or not.",
-      "The deduction is reduced by 6% of modified adjusted gross income above $75,000, or $150,000 for joint filers. A single 70-year-old with $80,000 of income loses $300 and keeps $5,700. Each qualifying person needs a valid Social Security number on the return, and married couples must file jointly.",
+      "The deduction is reduced by 6% of modified adjusted gross income above $75,000, or $150,000 for joint filers. A single 70-year-old with $80,000 of income loses $300 and keeps $5,700. On a joint return where both spouses qualify, each spouse's $6,000 is reduced by that same amount, so a couple at $160,000 keeps $5,400 each. Each qualifying person needs a valid Social Security number on the return, and married couples must file jointly.",
       "It's claimed on Schedule 1-A. The deduction lowers taxable income, so the tax saved is roughly the deduction times your bracket. Many retirees with low taxable income may already pay little federal tax, so the saving can be smaller."
     ],
     faqs: [

@@ -58,7 +58,7 @@ export const CALCS = [
     faqs: [
       ["How much does a cubic yard of gravel weigh?", "Roughly 2,400 to 3,000 lb (1.2 to 1.5 tons), depending on the stone size and how damp it is."],
       ["How deep should gravel be for a driveway?", "Around 8 to 12 inches in total across base, middle and top layers, with 2 to 3 inches of finishing gravel on top."],
-      ["How much area does a ton of gravel cover?", "At 2 inches deep, one ton covers about 100 square feet. At 4 inches, about 50 square feet."]
+      ["How much area does a ton of gravel cover?", "At 1.4 tons per cubic yard, one ton covers about 115 square feet at 2 inches deep and about 58 square feet at 4 inches."]
     ]
   },
   {
@@ -97,7 +97,7 @@ export const CALCS = [
       { id: "cov", label: "Coverage per gallon", unit: "ft²", value: 350, step: 10 }
     ],
     compute: `const area=Math.max(0,v.p*v.h-v.doors*21-v.win*15);const gal=area*v.coats/v.cov;
-      return [{label:"Paint needed",value:fmt(gal,2)+" gal",main:true},{label:"Buy",value:(q=>Math.floor(q/4)+" gal"+(q%4?" + "+(q%4)+" qt":""))(ceil(gal*4))},{label:"Paintable wall area",value:fmt(area,0)+" ft²"},{label:"Liters",value:fmt(gal*3.78541,1)+" L"}];`,
+      return [{label:"Paint needed",value:fmt(gal,2)+" gal",main:true},{label:"Buy",value:(q=>!Number.isFinite(q)?"–":(q>=4?Math.floor(q/4)+" gal":"")+(q%4?(q>=4?" + ":"")+(q%4)+" qt":"")||"0 gal")(ceil(gal*4))},{label:"Paintable wall area",value:fmt(area,0)+" ft²"},{label:"Liters",value:fmt(gal*3.78541,1)+" L"}];`,
     body: [
       "A gallon of interior paint covers 350 to 400 square feet per coat on smooth, primed drywall. Textured walls, bare drywall and dramatic color changes soak up more, so drop the coverage to about 300 for those. The calculator subtracts about 21 ft² for each standard door and 15 ft² for each window.",
       "To get the perimeter, add the lengths of all walls. A 12 by 12 foot room has a perimeter of 48 feet. Two coats is the norm for even color, especially when going from dark to light or when using a paint-and-primer product over patched areas.",
@@ -149,14 +149,14 @@ export const CALCS = [
       { id: "waste", label: "Waste", unit: "%", value: 10, step: 1 }
     ],
     compute: `const area=v.p*v.h+v.ceil;const s=ceil(area/v.sheet*(1+v.waste/100));
-      return [{label:"Drywall sheets",value:s,main:true},{label:"Screws (≈ 1 per ft²)",value:ceil(area).toLocaleString("en-US")+" (≈ "+fmt(area/300,1)+" lb)"},{label:"Joint compound (3 coats)",value:fmt(area/100,1)+" gal"},{label:"Paper tape",value:ceil(area*0.37)+" ft"}];`,
+      return [{label:"Drywall sheets",value:s,main:true},{label:"Screws (≈ 1 per ft²)",value:fmt(ceil(area),0)+" (≈ "+fmt(area/300,1)+" lb)"},{label:"Joint compound (3 coats)",value:fmt(area/100,1)+" gal"},{label:"Paper tape",value:ceil(area*0.37)+" ft"}];`,
     body: [
       "Drywall comes in 4 by 8 foot sheets (32 ft²) and 4 by 12 foot sheets (48 ft²). Longer sheets mean fewer seams to tape, but they are heavy and hard to carry through doorways and up stairs. The calculator doesn't subtract doors and windows, because the offcuts are rarely usable and the extra covers mistakes.",
       "Joint compound and tape scale with area. A common rule of thumb is about one gallon of premixed mud per 100 square feet of board for three coats, and about 0.37 feet of tape per square foot. Plan on roughly one screw per square foot.",
       "Use 1/2 inch board for most walls, 5/8 inch on ceilings with wider joist spacing or where fire rating is required, and moisture-resistant board in bathrooms."
     ],
     faqs: [
-      ["How many sheets of drywall for a 12x12 room?", "With 8 foot walls, about 12 to 13 sheets of 4x8 for the walls, plus 5 for the ceiling."],
+      ["How many sheets of drywall for a 12x12 room?", "With 8 foot walls, 12 sheets of 4x8 for the walls before waste, or 14 with 10 percent extra, plus about 5 for the ceiling."],
       ["Should I subtract doors and windows?", "Usually not. The cut-out pieces are too small to reuse, and the margin protects you from breakage."],
       ["How much joint compound do I need?", "Roughly one gallon of premixed compound per 100 square feet of drywall for three coats on seams and screws."]
     ]
@@ -173,7 +173,7 @@ export const CALCS = [
       { id: "rl", label: "Roll length", unit: "ft", value: 33, step: 1 },
       { id: "rep", label: "Pattern repeat (0 for none)", unit: "in", value: 21, step: 0.5 }
     ],
-    compute: `const drop=v.h*12+v.rep+2;const per=Math.floor(v.rl*12/drop);const strips=ceil(v.p*12/v.rw);const rolls=ceil(strips/Math.max(1,per));
+    compute: `const drop=v.h*12+v.rep+2;const per=Math.floor(v.rl*12/drop);const strips=ceil(v.p*12/v.rw);const rolls=per>0?ceil(strips/per):"Roll shorter than one strip";
       return [{label:"Rolls needed",value:rolls,main:true},{label:"Strips (drops)",value:strips},{label:"Strips per roll",value:per},{label:"Length per strip",value:fmt(drop,0)+" in"}];`,
     body: [
       "Wallpaper is hung in vertical strips called drops. Each drop is the wall height plus a trim allowance, plus up to one pattern repeat so the design lines up with the strip next to it. The calculator works out how many full drops you can cut from a roll, then how many rolls cover the width of your walls.",
@@ -231,7 +231,7 @@ export const CALCS = [
       "Water weighs about 8.34 lb per gallon. A filled 55 gallon tank with gravel and glass is around 600 lb, so make sure the stand and floor can take it, especially on upper floors."
     ],
     faqs: [
-      ["How many gallons is a 36x18x16 tank?", "About 44.9 gallons in total, and around 37 gallons of actual water with 2 inches of substrate."],
+      ["How many gallons is a 36x18x16 tank?", "About 44.9 gallons in total, and around 36.5 gallons of actual water with 2 inches of substrate and the water 1 inch below the rim."],
       ["How much does a filled aquarium weigh?", "Roughly 10 to 12 lb per gallon once you include glass, substrate and decorations."],
       ["Should I dose medication by tank size or water volume?", "By actual water volume, which is usually 10 to 20 percent less than the nominal tank size."]
     ]
@@ -317,7 +317,7 @@ export const CALCS = [
   {
     slug: "epoxy-resin-calculator", short: "Resin and hardener for river tables and coatings", group: "craft",
     name: "Epoxy resin calculator",
-    title: "Epoxy Resin Calculator: How Much Resin for a River Table or Coating",
+    title: "Epoxy Resin Calculator: Resin for River Tables and Coatings",
     desc: "Calculate how much epoxy resin you need for a river table, deep pour or tabletop coating in gallons, liters and ounces, split into resin and hardener.",
     inputs: [
       { id: "l", label: "Length", unit: "in", value: 48, step: 0.5 },
@@ -337,7 +337,7 @@ export const CALCS = [
     faqs: [
       ["How much epoxy for a river table?", "For a 48 inch long river averaging 8 inches wide and 1 inch deep, about 1.8 gallons including 10 percent extra."],
       ["How thick can I pour epoxy?", "Coating epoxy about 1/8 inch per layer, deep-pour epoxy 1 to 2 inches or more depending on the product. Always check the label."],
-      ["How much does epoxy cover as a coating?", "One gallon covers about 12 square feet at 1/8 inch thick."]
+      ["How much does epoxy cover as a coating?", "One gallon covers about 12.8 square feet at 1/8 inch thick."]
     ]
   },
   {
@@ -425,14 +425,14 @@ export const CALCS = [
       { id: "waste", label: "Waste", unit: "%", value: 10, step: 1 }
     ],
     compute: `const rows=ceil(v.w*12/(v.bw+v.gap));const lf=rows*v.l;const boards=ceil(lf*(1+v.waste/100)/Math.max(1,v.bl));const joists=ceil(v.l*12/v.oc)+1;
-      return [{label:"Deck boards",value:boards,main:true},{label:"Rows of boards",value:rows},{label:"Linear feet of decking",value:fmt(lf,0)+" ft"},{label:"Joists (across the length)",value:joists},{label:"Deck screws (2 per joist crossing)",value:(rows*joists*2).toLocaleString("en-US")}];`,
+      return [{label:"Deck boards",value:boards,main:true},{label:"Rows of boards",value:rows},{label:"Linear feet of decking",value:fmt(lf,0)+" ft"},{label:"Joists (across the length)",value:joists},{label:"Deck screws (2 per joist crossing)",value:rows*joists*2}];`,
     body: [
       "Decking is laid in rows across the joists. The number of rows is the width of the deck divided by the board width plus the gap. Multiply rows by the deck length to get linear feet, then divide by the board length you're buying.",
       "Composite decking usually needs a gap of 3/16 to 1/4 inch. Wet pressure-treated boards shrink as they dry, so many builders butt them tight. Choose board lengths that match the deck length or split evenly over a joist to avoid weak joints.",
       "Joists at 16 inches on center suit most wood and composite decking. Diagonal layouts and some composite brands require 12 inch spacing; check the manufacturer's span chart. Each board gets two screws at every joist."
     ],
     faqs: [
-      ["How many deck boards do I need for a 12x16 deck?", "With 5.5 inch boards, a 3/16 inch gap and 16 foot boards, about 25 rows, so 28 boards including 10 percent waste."],
+      ["How many deck boards do I need for a 12x16 deck?", "With 5.5 inch boards, a 3/16 inch gap and 16 foot boards, 26 rows, so 29 boards including 10 percent waste."],
       ["How far apart should deck joists be?", "16 inches on center is standard. Diagonal decking and some composites need 12 inches."],
       ["How many screws per deck board?", "Two at each joist. A 16 foot board over 16 inch joists takes about 26 screws."]
     ]
@@ -447,8 +447,8 @@ export const CALCS = [
       { id: "max", label: "Maximum riser height (IRC 7.75 in)", unit: "in", value: 7.75, step: 0.125 },
       { id: "tread", label: "Tread depth (run per step, IRC min 10 in)", unit: "in", value: 10.5, step: 0.25 }
     ],
-    compute: `const n=ceil(v.rise/Math.max(0.1,v.max));const r=v.rise/n;const treads=n-1;const run=treads*v.tread;const str=Math.sqrt(v.rise*v.rise+run*run);const ang=Math.atan(r/v.tread)*180/Math.PI;
-      return [{label:"Number of risers",value:n,main:true},{label:"Riser height",value:fmt(r,2)+" in"},{label:"Treads",value:treads},{label:"Total run",value:fmt(run,1)+" in ("+fmt(run/12,2)+" ft)"},{label:"Stringer length",value:fmt(str/12,2)+" ft"},{label:"Stair angle",value:fmt(ang,1)+"°"}];`,
+    compute: `const n=Math.max(1,ceil(v.rise/Math.max(0.1,v.max)));const r=v.rise/n;const treads=n-1;const run=treads*v.tread;const str=Math.sqrt(v.rise*v.rise+run*run);const ang=Math.atan(r/v.tread)*180/Math.PI;
+      return [{label:"Number of risers",value:n,main:true},{label:"Riser height",value:fmt(r,2)+" in"},{label:"Treads",value:treads},{label:"Total run",value:fmt(run,1)+" in ("+fmt(run/12,2)+" ft)"},{label:"Stringer length",value:fmt(str/12,2)+" ft"},{label:"Stair angle",value:fmt(ang,1)+"°"},{label:"IRC check (riser ≤ 7.75 in, tread ≥ 10 in)",value:r<=7.75+1e-9&&v.tread>=10?"Meets":"Doesn't meet"}];`,
     body: [
       "Start with the total rise: the vertical distance from the finished floor at the bottom to the finished floor at the top. Divide it by the maximum riser height allowed and round up to get the number of risers, then divide the rise by that number for the exact height of each step.",
       "There is always one less tread than risers, because the top floor acts as the last step. The total run is the number of treads times the tread depth. The stringer, the diagonal board that carries the steps, is the hypotenuse of rise and run.",
@@ -496,7 +496,7 @@ export const CALCS = [
     ],
     compute: `const T=[[150,5000],[250,6000],[300,7000],[350,8000],[400,9000],[450,10000],[550,12000],[700,14000],[1000,18000],[1200,21000],[1400,23000],[1500,24000],[2000,30000],[2500,34000]];
       const row=T.find(t=>v.a<=t[0]);let b=row?row[1]:34000+Math.ceil((v.a-2500)/500)*4000;b*=v.sun;b+=Math.max(0,v.ppl-2)*600;if(v.kit)b+=4000;
-      return [{label:"Recommended capacity",value:Math.round(b/100)*100+" BTU/h",main:true},{label:"In tons of cooling",value:fmt(b/12000,2)+" tons"},{label:"In kilowatts",value:fmt(b*0.000293071,2)+" kW"}];`,
+      return [{label:"Recommended capacity",value:(Math.round(b/100)*100).toLocaleString("en-US")+" BTU/h",main:true},{label:"In tons of cooling",value:fmt(b/12000,2)+" tons"},{label:"In kilowatts",value:fmt(b*0.000293071,2)+" kW"}];`,
     body: [
       "Air conditioners are rated in BTU per hour. Too small and it runs constantly without cooling the room; too big and it cools so fast that it shuts off before removing humidity, leaving the room cold and clammy. This calculator uses the Energy Star room air conditioner sizing chart.",
       "The chart assumes two people and average sun. Energy Star recommends reducing capacity by 10 percent for a heavily shaded room, increasing it by 10 percent for a very sunny one, adding 600 BTU for each person beyond two, and adding 4,000 BTU if the unit cools a kitchen.",
