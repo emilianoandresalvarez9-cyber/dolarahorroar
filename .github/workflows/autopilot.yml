@@ -30,24 +30,14 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Auto-expandir base de datos SEO y generar sitio con cotizaciones en vivo
-        run: npm run expand
+      - name: Generar sitio con cotizaciones en vivo (sin auto-expansión de páginas)
+        run: npm run build
 
       - name: Publicar resumen diario automático en Telegram (si secrets configurados)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/autopost-telegram.mjs
-
-      - name: Guardar expansión progresiva en el repositorio (Drip SEO)
-        run: |
-          git config user.name "finanzas-ar-autopilot[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n $(git status --porcelain data/seo-database.json) ]]; then
-            git add data/seo-database.json
-            git commit -m "chore(autopilot): auto-expandir nuevas calculadoras SEO"
-            git push
-          fi
 
       - name: Subir artefacto para GitHub Pages
         uses: actions/upload-pages-artifact@v3
