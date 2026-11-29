@@ -65,6 +65,15 @@ article.prose p{margin:.85rem 0}
 .faq p{margin-top:.5rem;color:var(--graphite)}
 .related{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:8px}
 .related a{font-weight:600}
+.vin{margin-top:28px;max-width:720px}
+.vin h2{margin-top:0}
+.vin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.vin-row .field{flex:1 1 240px;border:0;padding:0}
+.vin-row input{text-transform:uppercase;letter-spacing:.06em}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:6px;border:0;background:var(--tape);color:var(--tape-ink);box-shadow:inset 0 -4px 0 var(--tape-deep);cursor:pointer}
+#vin-out{margin-top:14px}
+#vin-out .verdict{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;line-height:1.2}
+#vin-out p{margin:.4rem 0}
 /* home */
 .hero{padding:26px 0 8px}
 .hero h1{max-width:16ch}
@@ -123,9 +132,10 @@ function calcPage(c) {
     <div class="results" aria-live="polite">
       <div class="tape"><div class="tape-inner"><div class="tape-label" id="r-main-label">Result</div><div class="tape-value" id="r-main">–</div></div></div>
       <dl id="r-list"></dl>
-      <p class="note">Estimates for planning and shopping. Check product labels and local building codes before you buy.</p>
+      <p class="note">${esc(c.note || "Estimates for planning and shopping. Check product labels and local building codes before you buy.")}</p>
     </div>
   </section>
+  ${c.extra || ""}
   <article class="prose"><h2>How it works</h2>${c.body.map((p) => `<p>${esc(p)}</p>`).join("")}</article>
   <section class="faq"><h2>Questions</h2>${c.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
   <section><h2>Related calculators</h2><div class="related">${[...related, ...others].map((x) => `<a href="/${x.slug}.html">${esc(x.name)}</a>`).join("")}</div></section>
