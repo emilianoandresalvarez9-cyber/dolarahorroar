@@ -80,7 +80,21 @@ async function main() {
         url: sanitizeUrl(mon.affiliates.exchangePrimary.url)
       }
     },
-    kitUrl: sanitizeUrl(mon.digitalProduct.checkoutUrl)
+    kitUrl: sanitizeUrl(mon.digitalProduct.checkoutUrl),
+    kit: { title: mon.digitalProduct.title, price: Number(mon.digitalProduct.priceArs) || 3500, cta: mon.digitalProduct.ctaText },
+    ads: { adsenseClient: (mon.adNetwork && mon.adNetwork.adsenseClientId) || '' },
+    muro: (() => {
+      const w = mon.pixelWall || {};
+      return {
+        enabled: w.enabled === true,
+        name: w.name || 'El Muro del Dólar',
+        usdPerPixel: Number(w.usdPerPixel) || 1,
+        cell: Number(w.cell) || 10,
+        width: Number(w.width) || 1000,
+        height: Number(w.height) || 1000,
+        reportsToHide: Number(w.reportsToHide) || 3
+      };
+    })()
   };
 
   const header = [
@@ -90,10 +104,12 @@ async function main() {
     'const SERVICES = ' + JSON.stringify(servicesCompact) + ';',
     'const FREELANCE = ' + JSON.stringify(freelanceCompact) + ';',
     'const USD_AMOUNTS = ' + JSON.stringify(amountsCompact) + ';',
+    'const PLANILLA_B64 = ' + JSON.stringify((await fs.readFile(path.join(ROOT, 'assets', 'planilla-pro-2026.xlsx'))).toString('base64')) + ';',
     ''
   ].join('\n');
   const src = await fs.readFile(path.join(__dirname, 'worker-src.js'), 'utf8');
-  const workerTemplate = header + '\n' + src;
+  const extraSrc = await fs.readFile(path.join(__dirname, 'worker-extra.js'), 'utf8');
+  const workerTemplate = header + '\n' + src + '\n' + extraSrc;
 
   await fs.mkdir(DIST, { recursive: true });
   await fs.writeFile(path.join(DIST, '_worker.js'), workerTemplate, 'utf8');
@@ -101,7 +117,7 @@ async function main() {
   const siteBase = (mon.siteUrl || 'https://dolarahorroar.pages.dev').replace(/\/+$/, '');
   const today = new Date().toISOString().split('T')[0];
   const coreUrls = [
-    '/', '/calculadora-cuotas-vs-contado.html', '/billeteras-virtuales-hoy.html',
+    '/', ...(monCompact.muro.enabled ? ['/muro.html'] : []), '/calculadora-cuotas-vs-contado.html', '/billeteras-virtuales-hoy.html',
     '/calculadora-plazo-fijo-vs-dolar.html', '/calculadora-alquiler-icl-ipc.html',
     '/calculadora-aguinaldo-sac.html', '/calculadora-monotributo-categorias.html',
     '/kit-financiero-pro.html', '/widget.html', '/metodologia.html',

@@ -50,12 +50,13 @@
     }
   },
   "digitalProduct": {
-    "title": "Planilla Pro: Control de Dólar, Tarjetas, Monotributo y Billeteras 2026",
-    "description": "Plantilla lista para Google Sheets y Excel con simuladores editables de gastos en moneda extranjera, tasas TNA propias e inflación.",
+    "title": "Planilla Pro Argentina 2026: Monotributo, Gastos en USD, Plazo Fijo y Presupuesto",
+    "description": "Planilla para Excel y Google Sheets con control de categoría de monotributo, costo real de tus suscripciones en dólares, plazo fijo vs. billetera contra inflación y presupuesto mensual.",
     "priceArs": 3500,
-    "ctaText": "Obtener Planilla Pro en Cafecito ($3.500 ARS)",
+    "ctaText": "Comprar Planilla Pro ($3.500) · descarga inmediata",
     "checkoutUrl": "https://cafecito.app/dolarahorrarar",
-    "freePreviewUrl": "/descargas/planilla-pro-completa-2026.csv"
+    "freePreviewUrl": "/descargas/planilla-pro-completa-2026.csv",
+    "_comentario": "Con el secreto MP_ACCESS_TOKEN configurado en Cloudflare, se cobra por Mercado Pago y la descarga es automática. Sin él, el botón lleva a checkoutUrl (Cafecito)."
   },
   "adNetwork": {
     "enabled": false,
@@ -63,5 +64,15 @@
     "aadsUnitId": "",
     "adsenseClientId": "",
     "sponsorBannerHtml": "Simulador informativo con fuentes públicas (DolarApi, ArgentinaDatos, BCRA e INDEC). Verificá siempre comisiones e impuestos aplicables con tu entidad."
+  },
+  "pixelWall": {
+    "enabled": false,
+    "_comentario": "Muro de píxeles. Para cobrar: en Cloudflare Pages agregá el KV namespace con binding MURO y los secretos MP_ACCESS_TOKEN (Mercado Pago) y ADMIN_TOKEN. Sin MP_ACCESS_TOKEN el muro se muestra pero las ventas quedan cerradas.",
+    "name": "El Muro del Dólar",
+    "usdPerPixel": 1,
+    "cell": 10,
+    "width": 1000,
+    "height": 1000,
+    "reportsToHide": 3
   }
 }

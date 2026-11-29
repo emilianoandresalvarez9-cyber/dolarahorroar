@@ -1280,9 +1280,8 @@ export function renderBentoLayout({
         <a href="/calculadora-monotributo-categorias.html" class="icon-circle-btn" title="Calculadoras Nacionales (Aguinaldo, Alquiler, Monotributo)" aria-label="Calculadoras Nacionales">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </a>
-        <a href="/panel-ingresos.html" class="avatar-pill" title="Abrir Panel de Ingresos $100k - $5M ARS/mes">
-          <span class="avatar-dot">AR</span>
-          <span>Panel $100k+</span>
+        <a href="/kit-financiero-pro.html" class="avatar-pill" title="Planilla Pro">
+          <span>Planilla Pro</span>
         </a>
       </div>
     </header>
@@ -1353,7 +1352,7 @@ export function renderBentoLayout({
             <a href="/calculadora-plazo-fijo-vs-dolar.html">Plazo Fijo</a>
             <a href="/kit-financiero-pro.html">Kit Pro</a>
             <a href="/latam/index.html">LATAM</a>
-            <a href="/panel-ingresos.html">Panel $100k+</a>
+            <a href="/kit-financiero-pro.html">Planilla Pro</a>
             <a href="/feed.xml">RSS</a>
             <a href="/api/cotizaciones.json">API</a>
             <a href="/sitemap.xml">Sitemap</a>

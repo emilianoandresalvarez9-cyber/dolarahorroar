@@ -14,6 +14,17 @@ Plataforma Micro-SaaS de calculadoras financieras con **Motor de SEO Programáti
 
 ---
 
+## 💸 Ingresos automáticos
+
+Ver **[ACTIVAR-INGRESOS.md](ACTIVAR-INGRESOS.md)** para los pasos (una sola vez) que activan:
+
+- **Planilla Pro** (`/kit-financiero-pro.html`): cobro por Mercado Pago y descarga inmediata del Excel `assets/planilla-pro-2026.xlsx`, verificando el pago contra la API.
+- **AdSense**: pegando el `ca-pub-...` en `config/monetization.json` se agrega el script y `/ads.txt`.
+- **Calculadora de monotributo** con la escala ARCA vigente (`MONO_SCALE` en `scripts/worker-extra.js`).
+- **El Muro del Dólar** (`/muro.html`, apagado por defecto): grilla de 1.000.000 de píxeles a 1 dólar oficial cada uno, con pago por Mercado Pago y publicación automática.
+
+---
+
 ## 🛠️ Activación en 3 Pasos (Una sola vez, 10 minutos)
 
 ### Paso 1: Poné tus propios links de referido
